@@ -1,0 +1,14 @@
+[
+  {
+    "Path": "D:\\dev\\Pokemon\\artifacts\\windows\\LivingEmerald.Game.exe",
+    "Hash": "48725EF49B0D7E5C0BE1D7FCA7EC7F7738C7F11DB423B50CAB3920EAB2AE16C4"
+  },
+  {
+    "Path": "D:\\dev\\Pokemon\\artifacts\\windows\\LivingEmerald.Game.dll",
+    "Hash": "590C192E9617852289BE7DB27CBCCA7B6AD29BB7B121EF09319CC46CBED96F39"
+  },
+  {
+    "Path": "D:\\dev\\Pokemon\\artifacts\\windows\\LivingEmerald.Core.dll",
+    "Hash": "F1F494AE5E89A0DA0B9E4647831AF40D67EA6715ED860C2A47A9815E590AAC08"
+  }
+]

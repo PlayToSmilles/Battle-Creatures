@@ -1,0 +1,527 @@
+[
+  {
+    "name": "0000",
+    "size": 0,
+    "download_url": null
+  },
+  {
+    "name": "AnimData.xml",
+    "size": 11593,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/AnimData.xml"
+  },
+  {
+    "name": "Attack-Anim.png",
+    "size": 16131,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Attack-Anim.png"
+  },
+  {
+    "name": "Attack-Offsets.png",
+    "size": 2367,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Attack-Offsets.png"
+  },
+  {
+    "name": "Attack-Shadow.png",
+    "size": 4793,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Attack-Shadow.png"
+  },
+  {
+    "name": "Charge-Anim.png",
+    "size": 5517,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Charge-Anim.png"
+  },
+  {
+    "name": "Charge-Offsets.png",
+    "size": 861,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Charge-Offsets.png"
+  },
+  {
+    "name": "Charge-Shadow.png",
+    "size": 1954,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Charge-Shadow.png"
+  },
+  {
+    "name": "Cringe-Anim.png",
+    "size": 656,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Cringe-Anim.png"
+  },
+  {
+    "name": "Cringe-Offsets.png",
+    "size": 115,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Cringe-Offsets.png"
+  },
+  {
+    "name": "Cringe-Shadow.png",
+    "size": 192,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Cringe-Shadow.png"
+  },
+  {
+    "name": "DeepBreath-Anim.png",
+    "size": 1117,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/DeepBreath-Anim.png"
+  },
+  {
+    "name": "DeepBreath-Offsets.png",
+    "size": 174,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/DeepBreath-Offsets.png"
+  },
+  {
+    "name": "DeepBreath-Shadow.png",
+    "size": 277,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/DeepBreath-Shadow.png"
+  },
+  {
+    "name": "Double-Anim.png",
+    "size": 17425,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Double-Anim.png"
+  },
+  {
+    "name": "Double-Offsets.png",
+    "size": 2788,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Double-Offsets.png"
+  },
+  {
+    "name": "Double-Shadow.png",
+    "size": 6228,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Double-Shadow.png"
+  },
+  {
+    "name": "Eat-Anim.png",
+    "size": 907,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Eat-Anim.png"
+  },
+  {
+    "name": "Eat-Offsets.png",
+    "size": 141,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Eat-Offsets.png"
+  },
+  {
+    "name": "Eat-Shadow.png",
+    "size": 176,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Eat-Shadow.png"
+  },
+  {
+    "name": "EventSleep-Anim.png",
+    "size": 1832,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/EventSleep-Anim.png"
+  },
+  {
+    "name": "EventSleep-Offsets.png",
+    "size": 291,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/EventSleep-Offsets.png"
+  },
+  {
+    "name": "EventSleep-Shadow.png",
+    "size": 487,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/EventSleep-Shadow.png"
+  },
+  {
+    "name": "Faint-Anim.png",
+    "size": 4111,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Faint-Anim.png"
+  },
+  {
+    "name": "Faint-Offsets.png",
+    "size": 573,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Faint-Offsets.png"
+  },
+  {
+    "name": "Faint-Shadow.png",
+    "size": 769,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Faint-Shadow.png"
+  },
+  {
+    "name": "Float-Anim.png",
+    "size": 2410,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Float-Anim.png"
+  },
+  {
+    "name": "Float-Offsets.png",
+    "size": 476,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Float-Offsets.png"
+  },
+  {
+    "name": "Float-Shadow.png",
+    "size": 895,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Float-Shadow.png"
+  },
+  {
+    "name": "Head-Anim.png",
+    "size": 823,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Head-Anim.png"
+  },
+  {
+    "name": "Head-Offsets.png",
+    "size": 181,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Head-Offsets.png"
+  },
+  {
+    "name": "Head-Shadow.png",
+    "size": 239,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Head-Shadow.png"
+  },
+  {
+    "name": "HitGround-Anim.png",
+    "size": 1983,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/HitGround-Anim.png"
+  },
+  {
+    "name": "HitGround-Offsets.png",
+    "size": 204,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/HitGround-Offsets.png"
+  },
+  {
+    "name": "HitGround-Shadow.png",
+    "size": 266,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/HitGround-Shadow.png"
+  },
+  {
+    "name": "Hop-Anim.png",
+    "size": 16820,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Hop-Anim.png"
+  },
+  {
+    "name": "Hop-Offsets.png",
+    "size": 1688,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Hop-Offsets.png"
+  },
+  {
+    "name": "Hop-Shadow.png",
+    "size": 1620,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Hop-Shadow.png"
+  },
+  {
+    "name": "Hurt-Anim.png",
+    "size": 4764,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Hurt-Anim.png"
+  },
+  {
+    "name": "Hurt-Offsets.png",
+    "size": 407,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Hurt-Offsets.png"
+  },
+  {
+    "name": "Hurt-Shadow.png",
+    "size": 787,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Hurt-Shadow.png"
+  },
+  {
+    "name": "Idle-Anim.png",
+    "size": 7956,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Idle-Anim.png"
+  },
+  {
+    "name": "Idle-Offsets.png",
+    "size": 893,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Idle-Offsets.png"
+  },
+  {
+    "name": "Idle-Shadow.png",
+    "size": 791,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Idle-Shadow.png"
+  },
+  {
+    "name": "Laying-Anim.png",
+    "size": 1071,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Laying-Anim.png"
+  },
+  {
+    "name": "Laying-Offsets.png",
+    "size": 174,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Laying-Offsets.png"
+  },
+  {
+    "name": "Laying-Shadow.png",
+    "size": 296,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Laying-Shadow.png"
+  },
+  {
+    "name": "LeapForth-Anim.png",
+    "size": 1695,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/LeapForth-Anim.png"
+  },
+  {
+    "name": "LeapForth-Offsets.png",
+    "size": 190,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/LeapForth-Offsets.png"
+  },
+  {
+    "name": "LeapForth-Shadow.png",
+    "size": 353,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/LeapForth-Shadow.png"
+  },
+  {
+    "name": "LookUp-Anim.png",
+    "size": 775,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/LookUp-Anim.png"
+  },
+  {
+    "name": "LookUp-Offsets.png",
+    "size": 115,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/LookUp-Offsets.png"
+  },
+  {
+    "name": "LookUp-Shadow.png",
+    "size": 171,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/LookUp-Shadow.png"
+  },
+  {
+    "name": "LostBalance-Anim.png",
+    "size": 764,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/LostBalance-Anim.png"
+  },
+  {
+    "name": "LostBalance-Offsets.png",
+    "size": 114,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/LostBalance-Offsets.png"
+  },
+  {
+    "name": "LostBalance-Shadow.png",
+    "size": 171,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/LostBalance-Shadow.png"
+  },
+  {
+    "name": "Nod-Anim.png",
+    "size": 3093,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Nod-Anim.png"
+  },
+  {
+    "name": "Nod-Offsets.png",
+    "size": 420,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Nod-Offsets.png"
+  },
+  {
+    "name": "Nod-Shadow.png",
+    "size": 476,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Nod-Shadow.png"
+  },
+  {
+    "name": "Pain-Anim.png",
+    "size": 16109,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Pain-Anim.png"
+  },
+  {
+    "name": "Pain-Offsets.png",
+    "size": 1230,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Pain-Offsets.png"
+  },
+  {
+    "name": "Pain-Shadow.png",
+    "size": 1784,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Pain-Shadow.png"
+  },
+  {
+    "name": "Pose-Anim.png",
+    "size": 1984,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Pose-Anim.png"
+  },
+  {
+    "name": "Pose-Offsets.png",
+    "size": 316,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Pose-Offsets.png"
+  },
+  {
+    "name": "Pose-Shadow.png",
+    "size": 412,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Pose-Shadow.png"
+  },
+  {
+    "name": "Pull-Anim.png",
+    "size": 1142,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Pull-Anim.png"
+  },
+  {
+    "name": "Pull-Offsets.png",
+    "size": 162,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Pull-Offsets.png"
+  },
+  {
+    "name": "Pull-Shadow.png",
+    "size": 218,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Pull-Shadow.png"
+  },
+  {
+    "name": "Rotate-Anim.png",
+    "size": 16162,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Rotate-Anim.png"
+  },
+  {
+    "name": "Rotate-Offsets.png",
+    "size": 1088,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Rotate-Offsets.png"
+  },
+  {
+    "name": "Rotate-Shadow.png",
+    "size": 946,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Rotate-Shadow.png"
+  },
+  {
+    "name": "Shoot-Anim.png",
+    "size": 11798,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Shoot-Anim.png"
+  },
+  {
+    "name": "Shoot-Offsets.png",
+    "size": 1342,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Shoot-Offsets.png"
+  },
+  {
+    "name": "Shoot-Shadow.png",
+    "size": 2547,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Shoot-Shadow.png"
+  },
+  {
+    "name": "Sink-Anim.png",
+    "size": 1647,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Sink-Anim.png"
+  },
+  {
+    "name": "Sink-Offsets.png",
+    "size": 254,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Sink-Offsets.png"
+  },
+  {
+    "name": "Sink-Shadow.png",
+    "size": 225,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Sink-Shadow.png"
+  },
+  {
+    "name": "Sit-Anim.png",
+    "size": 845,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Sit-Anim.png"
+  },
+  {
+    "name": "Sit-Offsets.png",
+    "size": 129,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Sit-Offsets.png"
+  },
+  {
+    "name": "Sit-Shadow.png",
+    "size": 174,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Sit-Shadow.png"
+  },
+  {
+    "name": "Sleep-Anim.png",
+    "size": 624,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Sleep-Anim.png"
+  },
+  {
+    "name": "Sleep-Offsets.png",
+    "size": 113,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Sleep-Offsets.png"
+  },
+  {
+    "name": "Sleep-Shadow.png",
+    "size": 167,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Sleep-Shadow.png"
+  },
+  {
+    "name": "Swing-Anim.png",
+    "size": 23579,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Swing-Anim.png"
+  },
+  {
+    "name": "Swing-Offsets.png",
+    "size": 2700,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Swing-Offsets.png"
+  },
+  {
+    "name": "Swing-Shadow.png",
+    "size": 5079,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Swing-Shadow.png"
+  },
+  {
+    "name": "Trip-Anim.png",
+    "size": 4824,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Trip-Anim.png"
+  },
+  {
+    "name": "Trip-Offsets.png",
+    "size": 645,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Trip-Offsets.png"
+  },
+  {
+    "name": "Trip-Shadow.png",
+    "size": 797,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Trip-Shadow.png"
+  },
+  {
+    "name": "Tumble-Anim.png",
+    "size": 1839,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Tumble-Anim.png"
+  },
+  {
+    "name": "Tumble-Offsets.png",
+    "size": 185,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Tumble-Offsets.png"
+  },
+  {
+    "name": "Tumble-Shadow.png",
+    "size": 205,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Tumble-Shadow.png"
+  },
+  {
+    "name": "TumbleBack-Anim.png",
+    "size": 2261,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/TumbleBack-Anim.png"
+  },
+  {
+    "name": "TumbleBack-Offsets.png",
+    "size": 218,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/TumbleBack-Offsets.png"
+  },
+  {
+    "name": "TumbleBack-Shadow.png",
+    "size": 420,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/TumbleBack-Shadow.png"
+  },
+  {
+    "name": "Wake-Anim.png",
+    "size": 5464,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Wake-Anim.png"
+  },
+  {
+    "name": "Wake-Offsets.png",
+    "size": 706,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Wake-Offsets.png"
+  },
+  {
+    "name": "Wake-Shadow.png",
+    "size": 797,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Wake-Shadow.png"
+  },
+  {
+    "name": "Walk-Anim.png",
+    "size": 5656,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Walk-Anim.png"
+  },
+  {
+    "name": "Walk-Offsets.png",
+    "size": 555,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Walk-Offsets.png"
+  },
+  {
+    "name": "Walk-Shadow.png",
+    "size": 502,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Walk-Shadow.png"
+  },
+  {
+    "name": "Withdraw-Anim.png",
+    "size": 2158,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Withdraw-Anim.png"
+  },
+  {
+    "name": "Withdraw-Offsets.png",
+    "size": 493,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Withdraw-Offsets.png"
+  },
+  {
+    "name": "Withdraw-Shadow.png",
+    "size": 887,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Withdraw-Shadow.png"
+  },
+  {
+    "name": "credits.txt",
+    "size": 285,
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/credits.txt"
+  }
+]

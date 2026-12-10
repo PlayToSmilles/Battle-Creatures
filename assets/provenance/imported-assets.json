@@ -1,0 +1,232 @@
+[
+  {
+    "path": "assets/sprites/0007/AnimData.xml",
+    "sha256": "CD5137917A3D4FCF7131AD9B395EDAE4C0CC69A926C1ECFCD0E3B3CBB173BFC7",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/AnimData.xml"
+  },
+  {
+    "path": "assets/sprites/0007/Attack-Anim.png",
+    "sha256": "30F303366CF48558BED41D2A65FCE9C9BF25D1CEF57B3020E317B881AF655DDB",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Attack-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0007/Attack-Offsets.png",
+    "sha256": "DFE408E27558206E010C3CB9717B4CC8A38B34275ADB62F0C3539046251FB461",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Attack-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0007/Attack-Shadow.png",
+    "sha256": "7CCDAB0A54973AD8DFAB7F0C2D78A641291E58CBA72BB71CE2D53A89AAB454E6",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Attack-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0007/Charge-Anim.png",
+    "sha256": "425ED361B57AB65936D603EF40A0DB50EB0CC49169E79764E18C50A4FE7B5797",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Charge-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0007/Charge-Offsets.png",
+    "sha256": "88D3B0AA992B9BA3D32F2BFB8849B8A0AFC648EE3C7AA808050A106327348E64",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Charge-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0007/Charge-Shadow.png",
+    "sha256": "1F0302F6D8C705AC278F3C4529BC7B791DA3D91D177D47F9FEFCF28330DDD8C8",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Charge-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0007/credits.txt",
+    "sha256": "B21862E27005032445B4C380713439F4908E72FBD2C6F881C9585931B03AF0FB",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/credits.txt"
+  },
+  {
+    "path": "assets/sprites/0007/Faint-Anim.png",
+    "sha256": "18B34AA87F97EBA28370BEFEA902FBF2EE7FE335C30FEBF7B34E10B93DF63F57",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Faint-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0007/Faint-Offsets.png",
+    "sha256": "D8A716F51C3EACD0DEE634B65D3555EEC15827C340AE3702C4A91CD619A97F1F",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Faint-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0007/Faint-Shadow.png",
+    "sha256": "D9208FE7ED886F95051D7A7ED0E7FFD156C18C2EA03FC4BE37FED687C9C044D6",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Faint-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0007/Hurt-Anim.png",
+    "sha256": "B08CD8679617DF5CA9D1E87ED773A8B3265EAE46EF945F4BEC2C9153B645ECEB",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Hurt-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0007/Hurt-Offsets.png",
+    "sha256": "0877E1E6F038D0F484093D949873109EEDF228714D1295DBCBAC4C1B81A39C8A",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Hurt-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0007/Hurt-Shadow.png",
+    "sha256": "C598A4C3FC9B723E5936BD5ED74086C34AF796AA188D84466B4472B3FB8EB99C",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Hurt-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0007/Idle-Anim.png",
+    "sha256": "D796B3B94475E4E2A5089BF10F392559989D4104D29C2FE387CFE003BCBA5447",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Idle-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0007/Idle-Offsets.png",
+    "sha256": "CB097F6680F708A232E44131828E29075913A35FD1E35D5F8006386721F134CE",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Idle-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0007/Idle-Shadow.png",
+    "sha256": "3E55AF3971CD731D2AFD16AECC8C4A8740BEE977600CEDD4B6AE689AA7E836F2",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Idle-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0007/Shoot-Anim.png",
+    "sha256": "0FDA6308174A800E100B56DF4A197DF981EBA1FE98C39D36EF706BD2D8B53FBA",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Shoot-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0007/Shoot-Offsets.png",
+    "sha256": "9F9822E2A27BB7A7C2D7FC1F0250917472A678FB1A1E6E3829242EB31A12A193",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Shoot-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0007/Shoot-Shadow.png",
+    "sha256": "E4F57DEF2375E751F81F833D4E9F96B8E8A5C9E5C283EFD8C4D4803992CF9E5F",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Shoot-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0007/Walk-Anim.png",
+    "sha256": "0E71A8BF34299CF73E59ECCEBC0B9FC16DFB9BD9554D8009B2323C8E3C00504F",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Walk-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0007/Walk-Offsets.png",
+    "sha256": "FBE187E0E8A00D041C380EC57F9C0EBDB6A5AD6AF00F91343D8291190BB18231",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Walk-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0007/Walk-Shadow.png",
+    "sha256": "986ED7E027135DB592E146107BFF26DAC9AB00E787F7E4002BCCA92696FC54B3",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0007/Walk-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0258/AnimData.xml",
+    "sha256": "7E0F93ED47AB1F9E935920342057862622663D7923CF34C44FD6232C161B6734",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/AnimData.xml"
+  },
+  {
+    "path": "assets/sprites/0258/Attack-Anim.png",
+    "sha256": "9FB65AD66825A8FBB9DBB891389D7131205AB04724C7ADC2BC0D01FF4F82B827",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Attack-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0258/Attack-Offsets.png",
+    "sha256": "A31BED777F9AFE2628FC4F106472F8AE6D0A6BB5E2CC450DFB08D5A2F9A77EC7",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Attack-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0258/Attack-Shadow.png",
+    "sha256": "ACE806B9BC891B762E63AF3E7C5A95EC2256F00FC7337A973C662D82CDEA9064",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Attack-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0258/Charge-Anim.png",
+    "sha256": "DE752FC3613095EB7826197D0E1FDF8121A67539FA25DAD61F56A8908470FEEF",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Charge-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0258/Charge-Offsets.png",
+    "sha256": "F5A35D2C0AA7B9B499D990ADCC4AAFF45FB8F71E82148BEE5383DD8914E31CE8",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Charge-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0258/Charge-Shadow.png",
+    "sha256": "CFF6B41D21845DFDB13691040DC03BEF0C3E41F242191A2FE743A3972BDC1AD5",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Charge-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0258/credits.txt",
+    "sha256": "116D58438BD492875B61A675CD400B5DA82EBF86E35BD90FECD9A92E32BDE0B1",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/credits.txt"
+  },
+  {
+    "path": "assets/sprites/0258/Faint-Anim.png",
+    "sha256": "A7D0950965180ED6760255EE6D0DA12AAD106ACD75817E71B09CE51F0B1B8BDF",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Faint-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0258/Faint-Offsets.png",
+    "sha256": "AAF719FC7D798E2B39F6B4732F1B5D7B3454E6003AB45E10F1D2B84D8365EE2D",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Faint-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0258/Faint-Shadow.png",
+    "sha256": "802E4276381CC8F777EA35721731CF1760B3F4810AB176E611772B306AE2FA0B",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Faint-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0258/Hurt-Anim.png",
+    "sha256": "277BC4B0391768C6FEE9C471359ACC2E89A20C5F08043C578557F1760D66432D",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Hurt-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0258/Hurt-Offsets.png",
+    "sha256": "6A8BCE951D2E6198B574A0B21AEA2A1D74D64CB693F891975D32097A5F640E25",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Hurt-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0258/Hurt-Shadow.png",
+    "sha256": "4973734D088AD25A7F3A2FE09949B183BC8BA0BC0CFC627E93EF21675F194521",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Hurt-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0258/Idle-Anim.png",
+    "sha256": "35BEA5D9906C19F41850D4BB7F47BDEA8C8CFD844DA69145CBEB1262791893E0",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Idle-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0258/Idle-Offsets.png",
+    "sha256": "8F8C69C42BD7C5D6A18674321722711A4BBA48EEFBF4CFF8AB676E9D43399776",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Idle-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0258/Idle-Shadow.png",
+    "sha256": "D5843EB36F8BA8A7911D95CB4EBA6BBDFA40307D37F02575102EEC7F080ED8D7",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Idle-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0258/Shoot-Anim.png",
+    "sha256": "E54B78B7C23661B722FE0AF8F5A2B435984D6399D79A567FAAE66DFBC065B710",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Shoot-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0258/Shoot-Offsets.png",
+    "sha256": "2DFB6AEBBBDF02F8D43E86FA68F3343AC5D9DE3A99FDBCB7394170ABAEBD6DBF",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Shoot-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0258/Shoot-Shadow.png",
+    "sha256": "0AC31390A3D2250015D2709889956772318ABB183A838FBF7A8117711463F957",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Shoot-Shadow.png"
+  },
+  {
+    "path": "assets/sprites/0258/Walk-Anim.png",
+    "sha256": "7D58E47F24A65DB9188F50036A5E83B5680B8CF443576BE9764E43B2456A15C6",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Walk-Anim.png"
+  },
+  {
+    "path": "assets/sprites/0258/Walk-Offsets.png",
+    "sha256": "6736D65EA8EA7182FA6A8FAA8DC2224A72FB2028A2C9272BCB49B0DB3338E67E",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Walk-Offsets.png"
+  },
+  {
+    "path": "assets/sprites/0258/Walk-Shadow.png",
+    "sha256": "F10B25220810710E7980B07922687E6CFCF7BB68F9E6046AC757DAD899B20B2D",
+    "source": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/d7cc48410e8df57b904372170c11e2156671b4eb/sprite/0258/Walk-Shadow.png"
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "name": "bubble_burst.png",
+    "width": 16,
+    "height": 112,
+    "colors": 3,
+    "transparent_pixels": 0,
+    "pixel_format": "Format4bppIndexed",
+    "sha256": "611B447D91D3B1FC3D4EE3280F710A0A478CAAE657E08586A01B0BBE55CDD4FF"
+  },
+  {
+    "name": "bubble.png",
+    "width": 16,
+    "height": 48,
+    "colors": 4,
+    "transparent_pixels": 0,
+    "pixel_format": "Format4bppIndexed",
+    "sha256": "DE27DF738F681BCF962F36DD991F95FE4099C07AD9C36DBACFA72B2C847C3900"
+  },
+  {
+    "name": "mud_sand_0.png",
+    "width": 8,
+    "height": 8,
+    "colors": 4,
+    "transparent_pixels": 0,
+    "pixel_format": "Format4bppIndexed",
+    "sha256": "B351C0EC5219E9BD12AB37A4CA9CCB61B5FD096F8FE0A0067F1E6877B4E2C739"
+  },
+  {
+    "name": "small_bubbles.png",
+    "width": 16,
+    "height": 40,
+    "colors": 6,
+    "transparent_pixels": 0,
+    "pixel_format": "Format4bppIndexed",
+    "sha256": "26D441082A5BC09AC38B6D37813DF5A012464F402DC604D5276D38E8D5F2DFE2"
+  },
+  {
+    "name": "water_impact.png",
+    "width": 32,
+    "height": 32,
+    "colors": 5,
+    "transparent_pixels": 0,
+    "pixel_format": "Format4bppIndexed",
+    "sha256": "6B3C7506300D794A87BBB618C97BCD9DE74B00C6C85168EF689AFCE2EAE820AF"
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "path": "tests\\LivingEmerald.Tests\\AnimationTests.cs",
+    "unchanged": true
+  },
+  {
+    "path": "tests\\LivingEmerald.Tests\\CombatTests.cs",
+    "unchanged": true
+  },
+  {
+    "path": "tests\\LivingEmerald.Tests\\ManualControlTests.cs",
+    "unchanged": true
+  }
+]

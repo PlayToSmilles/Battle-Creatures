@@ -1,0 +1,58 @@
+  LivingEmerald.Core -> D:\dev\Pokemon\src\LivingEmerald.Core\bin\Release\net10.0\LivingEmerald.Core.dll
+  LivingEmerald.Game -> D:\dev\Pokemon\src\LivingEmerald.Game\bin\Release\net10.0\LivingEmerald.Game.dll
+  LivingEmerald.Tests -> D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll
+Execução de teste para D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+[xUnit.net 00:00:00.38]     LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 192, y: 192, dx: 1, dy: 1) [FAIL]
+  Com falha LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 192, y: 192, dx: 1, dy: 1) [98 ms]
+  Mensagem de erro:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Rastreamento de pilha:
+     at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 171
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.39]     LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 8, y: 8, dx: -1, dy: -1) [FAIL]
+[xUnit.net 00:00:00.39]     LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 192, y: 8, dx: 1, dy: -1) [FAIL]
+[xUnit.net 00:00:00.39]     LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 8, y: 192, dx: -1, dy: 1) [FAIL]
+  Com falha LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 8, y: 8, dx: -1, dy: -1) [2 ms]
+  Mensagem de erro:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Rastreamento de pilha:
+     at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 171
+   at InvokeStub_ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 192, y: 8, dx: 1, dy: -1) [3 ms]
+  Mensagem de erro:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Rastreamento de pilha:
+     at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 171
+   at InvokeStub_ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Com falha LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 8, y: 192, dx: -1, dy: 1) [2 ms]
+  Mensagem de erro:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Rastreamento de pilha:
+     at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 171
+   at InvokeStub_ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.48]     LivingEmerald.Tests.ManualControlTests.AutonomousNavigationEscapesBlockedObstacle [FAIL]
+  Com falha LivingEmerald.Tests.ManualControlTests.AutonomousNavigationEscapesBlockedObstacle [2 ms]
+  Mensagem de erro:
+   Assert.True() Failure
+Expected: True
+Actual:   False
+  Rastreamento de pilha:
+     at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationEscapesBlockedObstacle() in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 180
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Arquivo de resultados: D:\dev\Pokemon\docs\evidence\ple003-3\tests\preserved.trx
+
+Com falha! – Com falha:     5, Aprovado:    88, Ignorado:     0, Total:    93, Duração: 358 ms - LivingEmerald.Tests.dll (net10.0)

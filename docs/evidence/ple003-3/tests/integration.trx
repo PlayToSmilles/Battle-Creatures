@@ -1,0 +1,1047 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c28b747b-c29e-4d76-9c95-dbd22a878de8" name="trans@ISRAEL 2026-12-10 16:53:41" runUser="ISRAEL\trans" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T16:53:41.3038127-03:00" queuing="2026-12-10T16:53:41.3038132-03:00" start="2026-12-10T16:53:40.2931619-03:00" finish="2026-12-10T16:53:41.6039197-03:00" />
+  <TestSettings name="default" id="66b28b7c-9e83-4ee3-aac9-03bf2d900ee0">
+    <Deployment runDeploymentRoot="trans_ISRAEL_2026-12-10_16_53_41" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b4f37df4-abcd-4148-9855-4d3f5e67bda7" testId="e62c7770-329e-fab3-7310-1e9aa089cdd2" testName="LivingEmerald.Tests.CombatTests.ObstaclesStopProjectiles" computerName="ISRAEL" duration="00:00:00.0079517" startTime="2026-12-10T16:53:41.2960683-03:00" endTime="2026-12-10T16:53:41.3037306-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4f37df4-abcd-4148-9855-4d3f5e67bda7" />
+    <UnitTestResult executionId="f18875ed-fdd0-4fda-985f-534cc0afad73" testId="d42045f4-04e3-9cf7-fb94-303e6e219102" testName="LivingEmerald.Tests.ManualControlTests.ManualOrdersNeverApproachOrAutoAimAtDistantEnemy(slot: 3)" computerName="ISRAEL" duration="00:00:00.0036380" startTime="2026-12-10T16:53:41.3621214-03:00" endTime="2026-12-10T16:53:41.3632191-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f18875ed-fdd0-4fda-985f-534cc0afad73" />
+    <UnitTestResult executionId="22d7b9fb-bc8c-45a5-9ff6-0450c995e033" testId="62d054cb-15e1-c817-26fd-c95ecde067fd" testName="LivingEmerald.Tests.ManualControlTests.SecondToggleCancelsOnlyRequestedModeChange" computerName="ISRAEL" duration="00:00:00.0022787" startTime="2026-12-10T16:53:41.4237726-03:00" endTime="2026-12-10T16:53:41.4259586-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22d7b9fb-bc8c-45a5-9ff6-0450c995e033" />
+    <UnitTestResult executionId="189a66a0-1815-41b4-8815-fb66d27ed3dd" testId="f4484b13-b9e5-d16f-cd75-99236d1cbf85" testName="LivingEmerald.Tests.EffectsTests.AttributeWavesDoNotInventSuccessfulDebuffs(move: &quot;growl&quot;, kind: &quot;sound&quot;)" computerName="ISRAEL" duration="00:00:00.0004329" startTime="2026-12-10T16:53:41.3691987-03:00" endTime="2026-12-10T16:53:41.3695139-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="189a66a0-1815-41b4-8815-fb66d27ed3dd" />
+    <UnitTestResult executionId="695b5f9a-4ac0-4780-9164-6f2651748967" testId="8f3a0af5-adeb-9a6d-0028-f504f42e3d62" testName="LivingEmerald.Tests.VisualRegressionTests.OriginalCombatReplayRemainsUnchanged" computerName="ISRAEL" duration="00:00:00.2204025" startTime="2026-12-10T16:53:41.1151215-03:00" endTime="2026-12-10T16:53:41.3511312-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="695b5f9a-4ac0-4780-9164-6f2651748967">
+      <Output>
+        <StdOut>22F4E483F76720769D905A3CEAE8209DA901B403333B28F745886180A8EC31D9</StdOut>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ&#xD;
+           ↓ (pos 0)&#xD;
+Expected: "9E37A68EF54B538764AE7538B64775633396DBCCB"···&#xD;
+Actual:   "22F4E483F76720769D905A3CEAE8209DA901B4033"···&#xD;
+           ↑ (pos 0)</Message>
+          <StackTrace>   at LivingEmerald.Tests.VisualRegressionTests.OriginalCombatReplayRemainsUnchanged() in D:\dev\Pokemon\tests\LivingEmerald.Tests\VisualRegressionTests.cs:line 16&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2fec0ef8-d7f4-40b1-90c0-7bd37995169a" testId="dfd53d56-0ff0-2c1e-2004-fc30ab0020eb" testName="LivingEmerald.Tests.ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(slot: 1)" computerName="ISRAEL" duration="00:00:00.0019795" startTime="2026-12-10T16:53:41.4473238-03:00" endTime="2026-12-10T16:53:41.4493251-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2fec0ef8-d7f4-40b1-90c0-7bd37995169a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: &lt;200. 150&gt;&#xD;
+Actual:   &lt;213,64008. 150&gt;</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(Int32 slot) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 89&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="dbf03242-d804-43d3-94e8-10dc8eff1d77" testId="fb063ec2-e633-e684-2157-f2f1e805847f" testName="LivingEmerald.Tests.ImpactTests.DiagonalPushAtCornerCannotLeaveMapOrOverlap(x: 1, y: 1)" computerName="ISRAEL" duration="00:00:00.0023089" startTime="2026-12-10T16:53:41.3805333-03:00" endTime="2026-12-10T16:53:41.3827360-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dbf03242-d804-43d3-94e8-10dc8eff1d77" />
+    <UnitTestResult executionId="af08941c-f3c8-4efb-afc3-faa771b01488" testId="5d7f46ac-071e-0a0f-7175-9fd556b0753d" testName="LivingEmerald.Tests.CombatTests.OrderDoesNotDealInstantDamageOrConsumePp" computerName="ISRAEL" duration="00:00:00.0053063" startTime="2026-12-10T16:53:41.3569016-03:00" endTime="2026-12-10T16:53:41.3597138-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af08941c-f3c8-4efb-afc3-faa771b01488" />
+    <UnitTestResult executionId="38d67fa9-b0de-4ca7-841c-d4c1708b1539" testId="4d05642f-7571-6ba1-1335-c81fbb8cdd01" testName="LivingEmerald.Tests.ManualControlTests.ResetRestoresDefaultManualAndClearsDeferredModeAndMovement" computerName="ISRAEL" duration="00:00:00.0025109" startTime="2026-12-10T16:53:41.3701374-03:00" endTime="2026-12-10T16:53:41.3728260-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="38d67fa9-b0de-4ca7-841c-d4c1708b1539" />
+    <UnitTestResult executionId="349c337a-bbaf-4e46-a8dc-3c243e0d1603" testId="bde3fb5f-b114-97a4-6745-1cada12b00a5" testName="LivingEmerald.Tests.ImpactTests.LethalDamageReportsOnlyLostHpAndFinishedBattleCannotMoveOrHitAgain" computerName="ISRAEL" duration="00:00:00.0040477" startTime="2026-12-10T16:53:41.3839710-03:00" endTime="2026-12-10T16:53:41.3875714-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="349c337a-bbaf-4e46-a8dc-3c243e0d1603">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Exception : Expected actual impact</Message>
+          <StackTrace>   at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 31&#xD;
+   at LivingEmerald.Tests.ImpactTests.LethalDamageReportsOnlyLostHpAndFinishedBattleCannotMoveOrHitAgain() in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 146&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e01d3563-738c-48fa-ad47-d5d984ce9715" testId="d1532f62-3494-5874-4450-4af3ed46afa0" testName="LivingEmerald.Tests.CombatTests.ProjectileCanMissAfterAimIsLocked" computerName="ISRAEL" duration="00:00:00.0060354" startTime="2026-12-10T16:53:41.3455829-03:00" endTime="2026-12-10T16:53:41.3533808-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e01d3563-738c-48fa-ad47-d5d984ce9715" />
+    <UnitTestResult executionId="3b251638-fed3-4e0d-92df-a8d37aaaf71b" testId="f3cc2fa7-7164-fba4-11dd-49ea0ac70a78" testName="LivingEmerald.Tests.EffectsTests.EffectsExpireAndResetClearsMarksAndBursts" computerName="ISRAEL" duration="00:00:00.0003556" startTime="2026-12-10T16:53:41.3688591-03:00" endTime="2026-12-10T16:53:41.3690452-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b251638-fed3-4e0d-92df-a8d37aaaf71b" />
+    <UnitTestResult executionId="ccff6289-f51c-48ed-8328-63fc1e7ba71d" testId="7cf02d77-e7c6-3810-77cb-7a51a1df262d" testName="LivingEmerald.Tests.ImpactTests.PushRespectsWallStoneAndOtherBody(situation: 0)" computerName="ISRAEL" duration="00:00:00.0017748" startTime="2026-12-10T16:53:41.3063033-03:00" endTime="2026-12-10T16:53:41.3063625-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ccff6289-f51c-48ed-8328-63fc1e7ba71d" />
+    <UnitTestResult executionId="6ad5b950-f8e9-4b80-bfa6-5fd2175561a3" testId="0ec26372-3d4c-93c4-f1d7-c2a900cff440" testName="LivingEmerald.Tests.CombatTests.RepeatedOrderWhileBusyCannotSpendPpTwice" computerName="ISRAEL" duration="00:00:00.0018577" startTime="2026-12-10T16:53:41.5440109-03:00" endTime="2026-12-10T16:53:41.5457649-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ad5b950-f8e9-4b80-bfa6-5fd2175561a3" />
+    <UnitTestResult executionId="defc1b0d-7aa0-4a83-97cd-036b33a58a8d" testId="186dab58-39f9-fdda-890e-1e95a07e4320" testName="LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(ms: 33, frames: 2)" computerName="ISRAEL" duration="00:00:00.0037112" startTime="2026-12-10T16:53:41.3440245-03:00" endTime="2026-12-10T16:53:41.3441357-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="defc1b0d-7aa0-4a83-97cd-036b33a58a8d">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Exception : Expected actual impact</Message>
+          <StackTrace>   at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 31&#xD;
+   at LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(Single ms, Int32 frames) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 120&#xD;
+   at InvokeStub_ImpactTests.HitstopUsesBoundedWholeUpdates(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c75d2c10-b714-4d24-a8c9-97017d9aac05" testId="cd8799e8-6382-d22e-0553-d74bbc6b81a3" testName="LivingEmerald.Tests.EffectsTests.LaunchProducesOnlyMuzzleEffectWithOriginalMoveIdentity(move: &quot;bubble&quot;)" computerName="ISRAEL" duration="00:00:00.0034344" startTime="2026-12-10T16:53:41.2364005-03:00" endTime="2026-12-10T16:53:41.2367124-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c75d2c10-b714-4d24-a8c9-97017d9aac05" />
+    <UnitTestResult executionId="57df0c35-73cc-4b61-805b-ffa0a92917eb" testId="26b3ff16-7f07-c745-96a3-c53e3e962d3b" testName="LivingEmerald.Tests.CombatTests.RangeBoundaryIsInclusive" computerName="ISRAEL" duration="00:00:00.0015697" startTime="2026-12-10T16:53:41.4132235-03:00" endTime="2026-12-10T16:53:41.4146897-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57df0c35-73cc-4b61-805b-ffa0a92917eb" />
+    <UnitTestResult executionId="b3e6290d-52cb-4838-b394-768eb65b82b7" testId="6168bc28-99bb-212e-7ac8-df541d5814ed" testName="LivingEmerald.Tests.ManualControlTests.ManualOrdersNeverApproachOrAutoAimAtDistantEnemy(slot: 1)" computerName="ISRAEL" duration="00:00:00.0025421" startTime="2026-12-10T16:53:41.3639424-03:00" endTime="2026-12-10T16:53:41.3658457-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b3e6290d-52cb-4838-b394-768eb65b82b7" />
+    <UnitTestResult executionId="467a2e33-6766-4db3-87c6-22ad7941761d" testId="870ae26e-f978-a3d7-6fe3-cdfb51c7660f" testName="LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 192, y: 8, dx: 1, dy: -1)" computerName="ISRAEL" duration="00:00:00.0023323" startTime="2026-12-10T16:53:41.3596450-03:00" endTime="2026-12-10T16:53:41.3608582-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="467a2e33-6766-4db3-87c6-22ad7941761d">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 171&#xD;
+   at InvokeStub_ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="66664712-d5f8-4027-a31b-888f259c1704" testId="dd7d8070-3e39-5797-d651-ab52b7ba91aa" testName="LivingEmerald.Tests.CombatTests.ZeroPpRejectsOrder" computerName="ISRAEL" duration="00:00:00.1766414" startTime="2026-12-10T16:53:41.1150860-03:00" endTime="2026-12-10T16:53:41.2957743-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66664712-d5f8-4027-a31b-888f259c1704" />
+    <UnitTestResult executionId="66b244f2-3dbb-49c7-8b8f-a3cc537806bd" testId="e140e557-a025-b1b6-394e-fe46ba4c61d3" testName="LivingEmerald.Tests.CombatTests.ActualPrototypeMapAllowsVictoryWithOrdinaryOrders" computerName="ISRAEL" duration="00:00:00.1132211" startTime="2026-12-10T16:53:41.4206018-03:00" endTime="2026-12-10T16:53:41.5339291-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66b244f2-3dbb-49c7-8b8f-a3cc537806bd">
+      <Output>
+        <StdOut>1,0,2: 46/0; 0,1,2: 17/0; 3,0,1,2: 58/0; 2,0,1: 42/0</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="52715761-c8da-469b-b9f5-5c2e26e5a702" testId="77c2f7bc-327d-a19b-b8a0-3d3cf05668ef" testName="LivingEmerald.Tests.CombatTests.SweptHitTestDetectsFastShotsAndRejectsNearMisses" computerName="ISRAEL" duration="00:00:00.0001220" startTime="2026-12-10T16:53:41.4167048-03:00" endTime="2026-12-10T16:53:41.4167448-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="52715761-c8da-469b-b9f5-5c2e26e5a702" />
+    <UnitTestResult executionId="2a99f37b-ce4c-4dea-9073-1b7df0f66947" testId="598b2cfb-6b24-bd61-b402-59f28faa6317" testName="LivingEmerald.Tests.CombatTests.LongBattleHasAutonomousMovementNoOverlapAndNoUnorderedPlayerAttacks" computerName="ISRAEL" duration="00:00:00.0392780" startTime="2026-12-10T16:53:41.3738817-03:00" endTime="2026-12-10T16:53:41.4130652-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2a99f37b-ce4c-4dea-9073-1b7df0f66947" />
+    <UnitTestResult executionId="391dd344-2efc-460b-b9a6-0e5aa2a96f4d" testId="775cc123-748a-6be9-ad6d-34c3a68453b7" testName="LivingEmerald.Tests.EffectsTests.AttributeWavesDoNotInventSuccessfulDebuffs(move: &quot;tail-whip&quot;, kind: &quot;arc&quot;)" computerName="ISRAEL" duration="00:00:00.0002096" startTime="2026-12-10T16:53:41.3696230-03:00" endTime="2026-12-10T16:53:41.3697574-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="391dd344-2efc-460b-b9a6-0e5aa2a96f4d" />
+    <UnitTestResult executionId="059b51d8-e55b-4a46-923e-65472b2b9034" testId="33b5706d-189a-e74d-f9bc-78bdd341446b" testName="LivingEmerald.Tests.ManualControlTests.DefaultManualWaitsForMovementAndRetainsFacing" computerName="ISRAEL" duration="00:00:00.0040613" startTime="2026-12-10T16:53:41.4331260-03:00" endTime="2026-12-10T16:53:41.4370564-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="059b51d8-e55b-4a46-923e-65472b2b9034" />
+    <UnitTestResult executionId="5e3521bd-363d-4689-a93d-147a7ba6e5d1" testId="93f32cd3-e1a0-147f-d089-764bc51fdefa" testName="LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(slot: 0)" computerName="ISRAEL" duration="00:00:00.0153489" startTime="2026-12-10T16:53:41.3753909-03:00" endTime="2026-12-10T16:53:41.3905960-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e3521bd-363d-4689-a93d-147a7ba6e5d1" />
+    <UnitTestResult executionId="b793c1a6-00a4-43ce-bd38-96ab0b7bbbd8" testId="7673b91f-0366-b7bf-9f2e-15f620efaf9a" testName="LivingEmerald.Tests.ImpactTests.MissesAndAttributeChangesHaveNoPhysicalFeedback" computerName="ISRAEL" duration="00:00:00.0095745" startTime="2026-12-10T16:53:41.3622299-03:00" endTime="2026-12-10T16:53:41.3716803-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b793c1a6-00a4-43ce-bd38-96ab0b7bbbd8" />
+    <UnitTestResult executionId="ba1258a8-85b4-4eaf-87f7-7402736f1310" testId="dfe0454c-5d44-949e-ac6d-604265266d19" testName="LivingEmerald.Tests.EffectsTests.ConsumingEffectsCannotAlterSimulationTrajectoryDamageOrTimers" computerName="ISRAEL" duration="00:00:00.1430366" startTime="2026-12-10T16:53:41.2683092-03:00" endTime="2026-12-10T16:53:41.3686718-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba1258a8-85b4-4eaf-87f7-7402736f1310" />
+    <UnitTestResult executionId="3bceec0b-6620-48a6-993c-176b708bbaa3" testId="1f7d310b-4f63-831a-8f95-0aaabb0b7905" testName="LivingEmerald.Tests.ImpactTests.VisualConsumersCannotChangeEnabledImpactSimulation" computerName="ISRAEL" duration="00:00:00.0593317" startTime="2026-12-10T16:53:41.3885184-03:00" endTime="2026-12-10T16:53:41.4469864-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3bceec0b-6620-48a6-993c-176b708bbaa3" />
+    <UnitTestResult executionId="210c37d4-b00b-4a0d-9e3e-e0d7f53a8a09" testId="656d52e8-773b-e024-e281-e350d0c86485" testName="LivingEmerald.Tests.CombatTests.MovementCannotTunnelThroughWallsOrOverlapOtherCreature" computerName="ISRAEL" duration="00:00:00.0002480" startTime="2026-12-10T16:53:41.4203384-03:00" endTime="2026-12-10T16:53:41.4204988-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="210c37d4-b00b-4a0d-9e3e-e0d7f53a8a09" />
+    <UnitTestResult executionId="5a45d1ff-c390-404d-b827-56925631c7a0" testId="40ae874e-824a-7ec8-f5c3-019c441e971a" testName="LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(state: Preparing)" computerName="ISRAEL" duration="00:00:00.2195311" startTime="2026-12-10T16:53:41.1151033-03:00" endTime="2026-12-10T16:53:41.3503002-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5a45d1ff-c390-404d-b827-56925631c7a0">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: &lt;200. 150&gt;&#xD;
+Actual:   &lt;200,36667. 150&gt;</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(BrainState state) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 116&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7876c5aa-a946-4b2d-8389-522d6ec9d355" testId="e9ddb23a-5bb0-118f-79ec-1a48e8a05dee" testName="LivingEmerald.Tests.ImpactTests.ResetClearsAllImpactStateAndPresentation" computerName="ISRAEL" duration="00:00:00.0040660" startTime="2026-12-10T16:53:41.4702213-03:00" endTime="2026-12-10T16:53:41.4741520-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7876c5aa-a946-4b2d-8389-522d6ec9d355">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Exception : Expected actual impact</Message>
+          <StackTrace>   at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 31&#xD;
+   at LivingEmerald.Tests.ImpactTests.ResetClearsAllImpactStateAndPresentation() in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 157&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="903591c8-d2bb-4903-8ebc-026460b94840" testId="a998e06e-324e-d7e7-533d-4704de36fcdb" testName="LivingEmerald.Tests.ImpactTests.PerMoveConfigurationChangesOnlyImpulseStrength" computerName="ISRAEL" duration="00:00:00.0026886" startTime="2026-12-10T16:53:41.4471533-03:00" endTime="2026-12-10T16:53:41.4501584-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="903591c8-d2bb-4903-8ebc-026460b94840">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Exception : Expected actual impact</Message>
+          <StackTrace>   at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 31&#xD;
+   at LivingEmerald.Tests.ImpactTests.PerMoveConfigurationChangesOnlyImpulseStrength() in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 53&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0f2b2e16-7b93-491d-ae33-0c4c0203647c" testId="a3a711c4-3e1e-6695-94f2-ec8b89eb3860" testName="LivingEmerald.Tests.ManualControlTests.ManualOrdersNeverApproachOrAutoAimAtDistantEnemy(slot: 0)" computerName="ISRAEL" duration="00:00:00.0039584" startTime="2026-12-10T16:53:41.3659953-03:00" endTime="2026-12-10T16:53:41.3699819-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0f2b2e16-7b93-491d-ae33-0c4c0203647c" />
+    <UnitTestResult executionId="8009b323-5f5f-4f9b-bf88-11239f965694" testId="cc3ffd95-1097-f3dd-292a-423eea0962ed" testName="LivingEmerald.Tests.ManualControlTests.ManualDiagonalSpeedMatchesCardinalSpeed" computerName="ISRAEL" duration="00:00:00.0062478" startTime="2026-12-10T16:53:41.4065271-03:00" endTime="2026-12-10T16:53:41.4105060-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8009b323-5f5f-4f9b-bf88-11239f965694" />
+    <UnitTestResult executionId="0c23ea3e-63e6-49e2-9d43-71d5f00882f2" testId="480b9f32-0fa2-c0c8-7661-11380a1c9c5f" testName="LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(state: Executing)" computerName="ISRAEL" duration="00:00:00.0019910" startTime="2026-12-10T16:53:41.3533153-03:00" endTime="2026-12-10T16:53:41.3537331-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c23ea3e-63e6-49e2-9d43-71d5f00882f2">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: &lt;200. 150&gt;&#xD;
+Actual:   &lt;200,25667. 150&gt;</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(BrainState state) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 116&#xD;
+   at InvokeStub_ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="675e227f-ed4b-46c6-b8f8-7afcc66fd1fd" testId="5d01eb1d-2813-8956-7d08-d21060cfe5af" testName="LivingEmerald.Tests.EffectsTests.LaunchProducesOnlyMuzzleEffectWithOriginalMoveIdentity(move: &quot;mud-slap&quot;)" computerName="ISRAEL" duration="00:00:00.0002119" startTime="2026-12-10T16:53:41.2677031-03:00" endTime="2026-12-10T16:53:41.2677664-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="675e227f-ed4b-46c6-b8f8-7afcc66fd1fd" />
+    <UnitTestResult executionId="1db9d20b-4853-4d1d-a0bc-00264ec8c035" testId="ebb3ff36-51cd-7471-5ab9-264694c7993c" testName="LivingEmerald.Tests.ImpactTests.OpposingInputCannotCancelPushButStrafingRemainsAvailable" computerName="ISRAEL" duration="00:00:00.0761478" startTime="2026-12-10T16:53:41.2366533-03:00" endTime="2026-12-10T16:53:41.3012097-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1db9d20b-4853-4d1d-a0bc-00264ec8c035" />
+    <UnitTestResult executionId="7f23a76f-8424-46aa-a771-36b54db412f9" testId="a83a9955-1415-f89d-dcbc-2762eb1a960a" testName="LivingEmerald.Tests.ImpactTests.ChangingModeDuringHitstopWaitsForResume" computerName="ISRAEL" duration="00:00:00.0069298" startTime="2026-12-10T16:53:41.3619083-03:00" endTime="2026-12-10T16:53:41.3621510-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f23a76f-8424-46aa-a771-36b54db412f9" />
+    <UnitTestResult executionId="b14e8f1d-0eb2-42ea-8762-e061cce29a92" testId="5014aa0c-fbec-f84d-9912-22c2504ebd27" testName="LivingEmerald.Tests.EffectsTests.LaunchProducesOnlyMuzzleEffectWithOriginalMoveIdentity(move: &quot;water-gun&quot;)" computerName="ISRAEL" duration="00:00:00.0000090" startTime="2026-12-10T16:53:41.2680944-03:00" endTime="2026-12-10T16:53:41.2681319-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b14e8f1d-0eb2-42ea-8762-e061cce29a92" />
+    <UnitTestResult executionId="42b4da84-8ff6-4a28-890a-f75ae8dec5fb" testId="078cbbca-efa1-9deb-d30b-0455db675a38" testName="LivingEmerald.Tests.AnimationTests.ImportedAnimationsMatchOriginalDimensionsAndHaveEightDirections(species: &quot;0007&quot;)" computerName="ISRAEL" duration="00:00:00.0090277" startTime="2026-12-10T16:53:41.2363628-03:00" endTime="2026-12-10T16:53:41.2683480-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="42b4da84-8ff6-4a28-890a-f75ae8dec5fb" />
+    <UnitTestResult executionId="d13849d8-4fa4-4e5a-b9d2-15fa6b41029a" testId="56770d61-7994-9c1d-547e-eebffe13e85e" testName="LivingEmerald.Tests.ImpactTests.ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport(x: 0, y: -1)" computerName="ISRAEL" duration="00:00:00.0045212" startTime="2026-12-10T16:53:41.3567009-03:00" endTime="2026-12-10T16:53:41.3569493-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d13849d8-4fa4-4e5a-b9d2-15fa6b41029a" />
+    <UnitTestResult executionId="4ec48724-bad9-44ce-ac16-f57698100e72" testId="a6e72488-c2f0-1753-d32f-b77c6bef77f8" testName="LivingEmerald.Tests.ImpactTests.MouseWorldConversionCancelsIntegerShakeAndLetterbox(width: 1440, height: 810, x: 1, y: -1)" computerName="ISRAEL" duration="00:00:00.0002575" startTime="2026-12-10T16:53:41.3837465-03:00" endTime="2026-12-10T16:53:41.3837780-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4ec48724-bad9-44ce-ac16-f57698100e72" />
+    <UnitTestResult executionId="3b6e527a-7cc7-4b1a-a97c-9fa4318808ec" testId="115ee069-c7ae-7e72-a772-97c9f2d153d7" testName="LivingEmerald.Tests.ImpactTests.InputDuringStopIsCapturedAndStartsOnceAfterResume" computerName="ISRAEL" duration="00:00:00.0028644" startTime="2026-12-10T16:53:41.3087337-03:00" endTime="2026-12-10T16:53:41.3114851-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b6e527a-7cc7-4b1a-a97c-9fa4318808ec" />
+    <UnitTestResult executionId="1c40498a-f14e-48a5-89f5-175c02ae037a" testId="6309ca9c-06b0-1246-84ee-c9a1d8d192f7" testName="LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(slot: 2)" computerName="ISRAEL" duration="00:00:00.0038173" startTime="2026-12-10T16:53:41.3907352-03:00" endTime="2026-12-10T16:53:41.3946551-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1c40498a-f14e-48a5-89f5-175c02ae037a">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 3 decimal places&#xD;
+Expected: 200 (rounded from 200)&#xD;
+Actual:   217,087 (rounded from 217,086761)</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(Int32 slot) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 196&#xD;
+   at InvokeStub_ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="cb2d3ff0-247d-4906-a174-6f4c790313bd" testId="a3832ae3-2e06-109c-3f67-2c620cd7f2fd" testName="LivingEmerald.Tests.ManualControlTests.ManualOrdersNeverApproachOrAutoAimAtDistantEnemy(slot: 2)" computerName="ISRAEL" duration="00:00:00.0044766" startTime="2026-12-10T16:53:41.3617072-03:00" endTime="2026-12-10T16:53:41.3620599-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cb2d3ff0-247d-4906-a174-6f4c790313bd" />
+    <UnitTestResult executionId="7bff7410-28d0-4f69-9457-5ba4c7994c59" testId="1768bdb0-dcf8-7a23-1013-241d6f0d6dfd" testName="LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(ms: 17, frames: 1)" computerName="ISRAEL" duration="00:00:00.0063146" startTime="2026-12-10T16:53:41.3116375-03:00" endTime="2026-12-10T16:53:41.3251743-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7bff7410-28d0-4f69-9457-5ba4c7994c59">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Exception : Expected actual impact</Message>
+          <StackTrace>   at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 31&#xD;
+   at LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(Single ms, Int32 frames) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 120&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="6866ee90-dee0-4399-bc95-65f3b6eb8d95" testId="ce7b9aa9-4fe5-d701-624a-e969219d6c84" testName="LivingEmerald.Tests.ImpactTests.FlashMaskPreservesEveryAlphaValueAndDoesNotEditOriginalPixels" computerName="ISRAEL" duration="00:00:00.0169614" startTime="2026-12-10T16:53:41.4528868-03:00" endTime="2026-12-10T16:53:41.4699353-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6866ee90-dee0-4399-bc95-65f3b6eb8d95" />
+    <UnitTestResult executionId="9254f673-387e-4106-a676-ea75eee7c37e" testId="e6874edb-40b7-14df-0bed-9734c259dda4" testName="LivingEmerald.Tests.ManualControlTests.MouseDoesNotControlAutonomousAim" computerName="ISRAEL" duration="00:00:00.0060552" startTime="2026-12-10T16:53:41.4372393-03:00" endTime="2026-12-10T16:53:41.4432366-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9254f673-387e-4106-a676-ea75eee7c37e" />
+    <UnitTestResult executionId="a8d511f1-65e0-4f73-b68b-4735b967b69a" testId="c4ffef42-f96b-8e7c-10d0-8dded984e0b3" testName="LivingEmerald.Tests.CombatTests.ResetRestoresEntireBattle" computerName="ISRAEL" duration="00:00:00.0027287" startTime="2026-12-10T16:53:41.5412153-03:00" endTime="2026-12-10T16:53:41.5438528-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a8d511f1-65e0-4f73-b68b-4735b967b69a" />
+    <UnitTestResult executionId="f0504f08-1178-4a52-b9bd-ce7d6db5e23e" testId="2d99061d-5a3c-a362-38ad-d0fb80e6579a" testName="LivingEmerald.Tests.CombatTests.PlayerCanWinThroughOrdinaryOrdersWithoutChangingStats" computerName="ISRAEL" duration="00:00:00.0183263" startTime="2026-12-10T16:53:41.3620298-03:00" endTime="2026-12-10T16:53:41.3737187-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0504f08-1178-4a52-b9bd-ce7d6db5e23e" />
+    <UnitTestResult executionId="097fc6cd-d7f2-4527-aa55-4cc067628384" testId="df43b3b6-5d4f-0fa0-528d-aa5ad50fd5f7" testName="LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 8, y: 8, dx: -1, dy: -1)" computerName="ISRAEL" duration="00:00:00.0046695" startTime="2026-12-10T16:53:41.3565304-03:00" endTime="2026-12-10T16:53:41.3571004-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="097fc6cd-d7f2-4527-aa55-4cc067628384">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 171&#xD;
+   at InvokeStub_ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bbb3c1e1-88e4-4373-8971-aebf757c42f6" testId="efcdb83e-a401-446a-d32e-ea7cf9a97cb6" testName="LivingEmerald.Tests.AnimationTests.ImportedAnimationsMatchOriginalDimensionsAndHaveEightDirections(species: &quot;0258&quot;)" computerName="ISRAEL" duration="00:00:00.0021350" startTime="2026-12-10T16:53:41.2684301-03:00" endTime="2026-12-10T16:53:41.2684620-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bbb3c1e1-88e4-4373-8971-aebf757c42f6" />
+    <UnitTestResult executionId="f4446491-5628-4e11-bca6-ad5d735feb63" testId="758c0bca-0581-afc5-4fca-853a2ee7f52b" testName="LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 8, y: 192, dx: -1, dy: 1)" computerName="ISRAEL" duration="00:00:00.0017928" startTime="2026-12-10T16:53:41.3613070-03:00" endTime="2026-12-10T16:53:41.3613428-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f4446491-5628-4e11-bca6-ad5d735feb63">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 171&#xD;
+   at InvokeStub_ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c1d55e85-ded0-4387-9fcc-d8ca78893ae6" testId="7b979188-fcdc-080f-775e-7f90f694bbd7" testName="LivingEmerald.Tests.ImpactTests.TailWhipAppliesDefenseWithoutImpulseFlashOrStop" computerName="ISRAEL" duration="00:00:00.0029227" startTime="2026-12-10T16:53:41.4505733-03:00" endTime="2026-12-10T16:53:41.4527650-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c1d55e85-ded0-4387-9fcc-d8ca78893ae6" />
+    <UnitTestResult executionId="be21a0f8-749a-485d-8736-52122dc9a6df" testId="fecacac8-8aea-6b56-7b1f-86ff6dffb35f" testName="LivingEmerald.Tests.CombatTests.OutOfRangeOrderApproachesBeforeConsumingPp" computerName="ISRAEL" duration="00:00:00.0039144" startTime="2026-12-10T16:53:41.3599011-03:00" endTime="2026-12-10T16:53:41.3619417-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be21a0f8-749a-485d-8736-52122dc9a6df" />
+    <UnitTestResult executionId="324d2ad3-9de8-4936-a870-75e3b651f62f" testId="af7514bd-b068-4ce6-e95a-55c90c743593" testName="LivingEmerald.Tests.CombatTests.PhysicalDashRequiresContact" computerName="ISRAEL" duration="00:00:00.0136119" startTime="2026-12-10T16:53:41.3060835-03:00" endTime="2026-12-10T16:53:41.3450158-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="324d2ad3-9de8-4936-a870-75e3b651f62f">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at LivingEmerald.Tests.CombatTests.PhysicalDashRequiresContact() in D:\dev\Pokemon\tests\LivingEmerald.Tests\CombatTests.cs:line 93&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="95066b05-4a4b-4423-b892-8f15fef59956" testId="7940e2bf-f9fb-9904-a00d-1f90873f6ca4" testName="LivingEmerald.Tests.ImpactTests.PushRespectsWallStoneAndOtherBody(situation: 1)" computerName="ISRAEL" duration="00:00:00.0025493" startTime="2026-12-10T16:53:41.3064407-03:00" endTime="2026-12-10T16:53:41.3085267-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="95066b05-4a4b-4423-b892-8f15fef59956" />
+    <UnitTestResult executionId="3ab15ecd-0dc1-4b89-b45c-55dbaad78266" testId="8df2b3af-3f03-8b51-765f-fab9ede30776" testName="LivingEmerald.Tests.ManualControlTests.AutonomousNavigationEscapesBlockedObstacle" computerName="ISRAEL" duration="00:00:00.0045621" startTime="2026-12-10T16:53:41.4299375-03:00" endTime="2026-12-10T16:53:41.4329236-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3ab15ecd-0dc1-4b89-b45c-55dbaad78266" />
+    <UnitTestResult executionId="dca00d5f-5a70-4a77-96b8-3b337583b761" testId="edcf96f9-8769-73fa-61f1-7d21fd10de1b" testName="LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(ms: 50, frames: 3)" computerName="ISRAEL" duration="00:00:00.0088945" startTime="2026-12-10T16:53:41.3449551-03:00" endTime="2026-12-10T16:53:41.3456507-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dca00d5f-5a70-4a77-96b8-3b337583b761">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Exception : Expected actual impact</Message>
+          <StackTrace>   at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 31&#xD;
+   at LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(Single ms, Int32 frames) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 120&#xD;
+   at InvokeStub_ImpactTests.HitstopUsesBoundedWholeUpdates(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="66c7c734-8e1b-4412-a0d1-6e3fb072bde9" testId="48e2c660-0729-56e8-7cba-ba2db6a64ed7" testName="LivingEmerald.Tests.ManualControlTests.AutonomousApproachReturnsAndUnstartedOrderIsDiscardedOnManualSwitch" computerName="ISRAEL" duration="00:00:00.0027156" startTime="2026-12-10T16:53:41.3730030-03:00" endTime="2026-12-10T16:53:41.3752676-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66c7c734-8e1b-4412-a0d1-6e3fb072bde9" />
+    <UnitTestResult executionId="dde235ca-d0f2-421e-b9b7-fd0b2ee6dab8" testId="68f349ef-33ae-e8ff-1a73-0fc3bbd96ecf" testName="LivingEmerald.Tests.ManualControlTests.ManualTackleContinuesCommittedDashAndUsesContact" computerName="ISRAEL" duration="00:00:00.0021962" startTime="2026-12-10T16:53:41.4261828-03:00" endTime="2026-12-10T16:53:41.4282496-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dde235ca-d0f2-421e-b9b7-fd0b2ee6dab8" />
+    <UnitTestResult executionId="7dd0f6f9-0330-4b81-a7f3-ff64a73e1889" testId="a59e010d-bb59-7386-b9ae-d97c472ed6fd" testName="LivingEmerald.Tests.CombatTests.ZeroHpEndsBattleAndClearsOrders" computerName="ISRAEL" duration="00:00:00.0032755" startTime="2026-12-10T16:53:41.4169685-03:00" endTime="2026-12-10T16:53:41.4201983-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7dd0f6f9-0330-4b81-a7f3-ff64a73e1889" />
+    <UnitTestResult executionId="8a694162-6fc3-4709-ac0c-78d8a040b76a" testId="5219eb4e-6984-6701-bdbb-9748ff8be87a" testName="LivingEmerald.Tests.EffectsTests.ParticleAndGroundMarkCapacityIsBounded" computerName="ISRAEL" duration="00:00:00.0005549" startTime="2026-12-10T16:53:41.3699284-03:00" endTime="2026-12-10T16:53:41.3703705-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8a694162-6fc3-4709-ac0c-78d8a040b76a" />
+    <UnitTestResult executionId="45ec2f86-e7f0-4723-829e-d5e2aee8cdbd" testId="baf4ff48-9bb1-c2fd-26d8-367f7e1ecc44" testName="LivingEmerald.Tests.CombatTests.DamageUsesDefenseCategoryStabAndResistance" computerName="ISRAEL" duration="00:00:00.0015488" startTime="2026-12-10T16:53:41.5458915-03:00" endTime="2026-12-10T16:53:41.5473585-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="45ec2f86-e7f0-4723-829e-d5e2aee8cdbd" />
+    <UnitTestResult executionId="d7818314-981c-485e-a9f5-b44885f73a06" testId="693375c4-bb7f-6e1e-4206-eaa4a347aa5c" testName="LivingEmerald.Tests.ManualControlTests.DeferredTogglePreservesPpCooldownAndFullRecovery" computerName="ISRAEL" duration="00:00:00.0040171" startTime="2026-12-10T16:53:41.4154001-03:00" endTime="2026-12-10T16:53:41.4193718-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d7818314-981c-485e-a9f5-b44885f73a06" />
+    <UnitTestResult executionId="a69d156e-6f02-4590-a5b4-e5811a0a5d0b" testId="86aa57fe-d4c0-d168-a5e1-abdd9b86cea4" testName="LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(state: Recovering)" computerName="ISRAEL" duration="00:00:00.0024198" startTime="2026-12-10T16:53:41.3510669-03:00" endTime="2026-12-10T16:53:41.3526427-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a69d156e-6f02-4590-a5b4-e5811a0a5d0b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: &lt;200. 150&gt;&#xD;
+Actual:   &lt;200,73334. 150&gt;</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(BrainState state) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 116&#xD;
+   at InvokeStub_ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="612e045f-82b7-4000-a6ed-919ad5460519" testId="22b851ee-5a80-7272-3834-8830dd4b0591" testName="LivingEmerald.Tests.ManualControlTests.MovementFacesTravelAndOnlyAttackTurnsTowardMouse" computerName="ISRAEL" duration="00:00:00.0047059" startTime="2026-12-10T16:53:41.4107629-03:00" endTime="2026-12-10T16:53:41.4152835-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="612e045f-82b7-4000-a6ed-919ad5460519" />
+    <UnitTestResult executionId="2fcc8a10-2ab0-4289-9ca4-310fec8aa1b6" testId="62ea6c56-625f-4efd-83c1-e5bd902fe068" testName="LivingEmerald.Tests.AnimationTests.FrameDurationsAndHitEventArePreserved" computerName="ISRAEL" duration="00:00:00.0996706" startTime="2026-12-10T16:53:41.1134212-03:00" endTime="2026-12-10T16:53:41.2261512-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2fcc8a10-2ab0-4289-9ca4-310fec8aa1b6" />
+    <UnitTestResult executionId="ba5d2c68-72d0-44e3-b062-2f43c754b2af" testId="ec359f38-f4a2-9a57-a9c6-ddc3d63d50b6" testName="LivingEmerald.Tests.ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(slot: 2)" computerName="ISRAEL" duration="00:00:00.0019965" startTime="2026-12-10T16:53:41.4501214-03:00" endTime="2026-12-10T16:53:41.4514199-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba5d2c68-72d0-44e3-b062-2f43c754b2af">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values differ&#xD;
+Expected: &lt;200. 150&gt;&#xD;
+Actual:   &lt;217,08676. 150&gt;</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(Int32 slot) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 89&#xD;
+   at InvokeStub_ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0b01dd8a-8915-4d2d-a7da-60e1ddcd8c91" testId="73d6b5c9-e5f7-870e-bca8-13bde53d980b" testName="LivingEmerald.Tests.ImpactTests.ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport(x: -1, y: 0)" computerName="ISRAEL" duration="00:00:00.0021143" startTime="2026-12-10T16:53:41.3608134-03:00" endTime="2026-12-10T16:53:41.3617642-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0b01dd8a-8915-4d2d-a7da-60e1ddcd8c91" />
+    <UnitTestResult executionId="767721a4-3f9a-4510-b5be-6a00e84011d8" testId="4e9ea0c1-5549-5509-d4db-3e2fff255019" testName="LivingEmerald.Tests.ImpactTests.HitstopFreezesCombatTimersProjectilesAndCommittedActionsThenResumes" computerName="ISRAEL" duration="00:00:00.0033884" startTime="2026-12-10T16:53:41.3727585-03:00" endTime="2026-12-10T16:53:41.3754066-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="767721a4-3f9a-4510-b5be-6a00e84011d8">
+      <Output>
+        <ErrorInfo>
+          <Message>System.Exception : Expected actual impact</Message>
+          <StackTrace>   at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 31&#xD;
+   at LivingEmerald.Tests.ImpactTests.HitstopFreezesCombatTimersProjectilesAndCommittedActionsThenResumes() in D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs:line 100&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b79ee66e-6336-4ac9-9760-b01731ac385c" testId="9fb5e7f4-8462-82d1-4a5d-3712bfb623b3" testName="LivingEmerald.Tests.ManualControlTests.ManualMovementIsIndependentOfUpdateFrequency" computerName="ISRAEL" duration="00:00:00.0041640" startTime="2026-12-10T16:53:41.4201148-03:00" endTime="2026-12-10T16:53:41.4235996-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b79ee66e-6336-4ac9-9760-b01731ac385c" />
+    <UnitTestResult executionId="b4931dd9-775b-4444-8527-1e168ce743a4" testId="91ce43aa-1581-d836-32a8-bda7b70b06fb" testName="LivingEmerald.Tests.ImpactTests.FlashShakeAndNumbersRequireActualHpLossAndExpire" computerName="ISRAEL" duration="00:00:00.1062125" startTime="2026-12-10T16:53:41.1150107-03:00" endTime="2026-12-10T16:53:41.2364996-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4931dd9-775b-4444-8527-1e168ce743a4" />
+    <UnitTestResult executionId="56aa1c02-c1db-4f55-b248-308a4fc6697b" testId="101a94ee-82ee-e310-81eb-72f3586f4bf6" testName="LivingEmerald.Tests.EffectsTests.SpawnAndImpactMetadataDescribeSameActualProjectile" computerName="ISRAEL" duration="00:00:00.0039517" startTime="2026-12-10T16:53:41.3705194-03:00" endTime="2026-12-10T16:53:41.3745348-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="56aa1c02-c1db-4f55-b248-308a4fc6697b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Single() Failure: The collection did not contain any matching items&#xD;
+Expected:   (predicate expression)&#xD;
+Collection: [CombatEvent { Kind = prepare, Position = &lt;200. 150&gt;, Element = Water, Text = Water Gun, MoveId = water-gun, SourceId = 0258, Direction = &lt;1. 0&gt;, Outcome = , Shot = , HpLost = , TargetId = , Feedback =  }, CombatEvent { Kind = launch, Position = &lt;200. 150&gt;, Element = Water, Text = , MoveId = water-gun, SourceId = 0258, Direction = &lt;1. 0&gt;, Outcome = , Shot = LivingEmerald.Core.Projectile, HpLost = , TargetId = , Feedback =  }, CombatEvent { Kind = miss, Position = &lt;362. 150&gt;, Element = Water, Text = , MoveId = water-gun, SourceId = 0258, Direction = &lt;1. 0&gt;, Outcome = expired, Shot = LivingEmerald.Core.Projectile, HpLost = , TargetId = , Feedback =  }]</Message>
+          <StackTrace>   at LivingEmerald.Tests.EffectsTests.SpawnAndImpactMetadataDescribeSameActualProjectile() in D:\dev\Pokemon\tests\LivingEmerald.Tests\EffectsTests.cs:line 83&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b6e1b3ac-6279-40e9-9af8-00ea54379f25" testId="c68e121f-f6e4-6f9b-2f73-45cb7233f076" testName="LivingEmerald.Tests.ImpactTests.ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport(x: 1, y: -1)" computerName="ISRAEL" duration="00:00:00.0022978" startTime="2026-12-10T16:53:41.3570484-03:00" endTime="2026-12-10T16:53:41.3599577-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b6e1b3ac-6279-40e9-9af8-00ea54379f25" />
+    <UnitTestResult executionId="2c2620dd-18df-4044-8fb7-2a6a229dc306" testId="d8029868-580a-5595-4fd2-ab5db63b3161" testName="LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 192, y: 192, dx: 1, dy: 1)" computerName="ISRAEL" duration="00:00:00.0023480" startTime="2026-12-10T16:53:41.3558637-03:00" endTime="2026-12-10T16:53:41.3559438-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2c2620dd-18df-4044-8fb7-2a6a229dc306">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 171&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="fa69a9d0-1b18-4840-8c4c-8b549769ad29" testId="881423b9-f19d-a3d9-b572-70b9ef6648de" testName="LivingEmerald.Tests.CombatTests.PendingOrderIsReplacedInsteadOfQueued" computerName="ISRAEL" duration="00:00:00.0021272" startTime="2026-12-10T16:53:41.5348579-03:00" endTime="2026-12-10T16:53:41.5360005-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fa69a9d0-1b18-4840-8c4c-8b549769ad29" />
+    <UnitTestResult executionId="720ac419-2bd3-4cc7-af08-d9111eafccec" testId="06500ff6-4ded-ca69-eca3-4bd37211520d" testName="LivingEmerald.Tests.ImpactTests.MouseWorldConversionCancelsIntegerShakeAndLetterbox(width: 960, height: 540, x: 0, y: 0)" computerName="ISRAEL" duration="00:00:00.0000046" startTime="2026-12-10T16:53:41.3838498-03:00" endTime="2026-12-10T16:53:41.3838803-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="720ac419-2bd3-4cc7-af08-d9111eafccec" />
+    <UnitTestResult executionId="41c46309-c6e0-4252-870c-bc7b5580b07f" testId="d3be8d56-1fd7-6a3c-d17a-99a1952c3036" testName="LivingEmerald.Tests.CombatTests.DiagonalSpeedEqualsCardinalSpeed" computerName="ISRAEL" duration="00:00:00.0001269" startTime="2026-12-10T16:53:41.4168408-03:00" endTime="2026-12-10T16:53:41.4168786-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="41c46309-c6e0-4252-870c-bc7b5580b07f" />
+    <UnitTestResult executionId="8be235d4-9cd4-414f-8dd5-87e82cceaf66" testId="c829357e-16d2-1438-0885-22d56bb4f6bf" testName="LivingEmerald.Tests.ManualControlTests.ManualMovementUsesSpeedAndPreservesLastDirectionAfterStopping" computerName="ISRAEL" duration="00:00:00.0039607" startTime="2026-12-10T16:53:41.4439863-03:00" endTime="2026-12-10T16:53:41.4471997-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8be235d4-9cd4-414f-8dd5-87e82cceaf66" />
+    <UnitTestResult executionId="4dc5dff1-5745-44d4-8efd-60c2936728ba" testId="d8c3fa3c-03eb-278d-92fa-ea01d1cc968c" testName="LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(slot: 1)" computerName="ISRAEL" duration="00:00:00.0039864" startTime="2026-12-10T16:53:41.3953024-03:00" endTime="2026-12-10T16:53:41.3988313-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4dc5dff1-5745-44d4-8efd-60c2936728ba">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Values are not within 3 decimal places&#xD;
+Expected: 200 (rounded from 200)&#xD;
+Actual:   213,64 (rounded from 213,640076)</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(Int32 slot) in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 196&#xD;
+   at InvokeStub_ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5a3677f2-a105-4ea2-9ae8-43afd07e80cb" testId="b94e5899-051e-d8f3-9af2-d54d2b551188" testName="LivingEmerald.Tests.ImpactTests.MultipleImpactsUseMaximumStopAndNeverDuplicateDamage" computerName="ISRAEL" duration="00:00:00.0024006" startTime="2026-12-10T16:53:41.3525799-03:00" endTime="2026-12-10T16:53:41.3536156-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5a3677f2-a105-4ea2-9ae8-43afd07e80cb" />
+    <UnitTestResult executionId="e6b5da93-6194-4db3-8f5e-ddb3a6d5413e" testId="e1e9305e-b6b9-d078-f609-f4b97a3718e9" testName="LivingEmerald.Tests.ManualControlTests.ManualCollisionStopsAtObstaclesAndOtherFighter" computerName="ISRAEL" duration="00:00:00.0051501" startTime="2026-12-10T16:53:41.3994922-03:00" endTime="2026-12-10T16:53:41.4041562-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6b5da93-6194-4db3-8f5e-ddb3a6d5413e">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.True() Failure&#xD;
+Expected: True&#xD;
+Actual:   False</Message>
+          <StackTrace>   at LivingEmerald.Tests.ManualControlTests.ManualCollisionStopsAtObstaclesAndOtherFighter() in D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs:line 66&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d5611b48-9e0c-4a3c-86c2-6315e95a50a3" testId="cacd7aa0-dd28-b385-1853-89972de3bdeb" testName="LivingEmerald.Tests.ImpactTests.ConsecutivePushReplacesDirectionAndDoesNotQueueDuration" computerName="ISRAEL" duration="00:00:00.0030257" startTime="2026-12-10T16:53:41.3470675-03:00" endTime="2026-12-10T16:53:41.3524079-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5611b48-9e0c-4a3c-86c2-6315e95a50a3" />
+    <UnitTestResult executionId="f20d1624-f43d-4e1c-9c0f-45bed8d158df" testId="8b36fb9f-8b67-eab7-88fc-7fcbdfdf4df5" testName="LivingEmerald.Tests.CombatTests.GrowlAndTailWhipTargetCorrespondingAttributes" computerName="ISRAEL" duration="00:00:00.0048240" startTime="2026-12-10T16:53:41.5361140-03:00" endTime="2026-12-10T16:53:41.5409875-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f20d1624-f43d-4e1c-9c0f-45bed8d158df" />
+    <UnitTestResult executionId="3e36cb40-f2ed-4960-a00a-da697a9fab80" testId="a2227af7-c26d-2f75-41d6-1e32f887287d" testName="LivingEmerald.Tests.ImpactTests.DiagonalPushAtCornerCannotLeaveMapOrOverlap(x: -1, y: -1)" computerName="ISRAEL" duration="00:00:00.0050998" startTime="2026-12-10T16:53:41.3759857-03:00" endTime="2026-12-10T16:53:41.3803998-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e36cb40-f2ed-4960-a00a-da697a9fab80" />
+    <UnitTestResult executionId="21cf36bd-dac3-4021-b383-134c87dfa53c" testId="568eb530-2b42-6116-35cc-ad38057b5450" testName="LivingEmerald.Tests.ImpactTests.PushRespectsWallStoneAndOtherBody(situation: 2)" computerName="ISRAEL" duration="00:00:00.0028167" startTime="2026-12-10T16:53:41.3013907-03:00" endTime="2026-12-10T16:53:41.3061561-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="21cf36bd-dac3-4021-b383-134c87dfa53c" />
+    <UnitTestResult executionId="b7db16d1-8bd1-4fe7-a5cd-d253b09d184e" testId="92675ca0-3419-694e-1cda-f677514a20de" testName="LivingEmerald.Tests.ImpactTests.ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport(x: 1, y: 0)" computerName="ISRAEL" duration="00:00:00.0025957" startTime="2026-12-10T16:53:41.3558033-03:00" endTime="2026-12-10T16:53:41.3565818-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b7db16d1-8bd1-4fe7-a5cd-d253b09d184e" />
+    <UnitTestResult executionId="be309cc9-ec52-4ad0-b402-7606813dc7b5" testId="5a738603-5707-1d6d-b8bb-0a14b273509f" testName="LivingEmerald.Tests.CombatTests.TemporaryAttributeEffectsExpireAndRefreshWithoutStacking" computerName="ISRAEL" duration="00:00:00.0018270" startTime="2026-12-10T16:53:41.4148213-03:00" endTime="2026-12-10T16:53:41.4165710-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be309cc9-ec52-4ad0-b402-7606813dc7b5" />
+    <UnitTestResult executionId="d1adbd93-db81-46ad-9ef0-4d7273ad6bcd" testId="cc05897e-6632-e550-8adf-a54ef52f7dc8" testName="LivingEmerald.Tests.EffectsTests.MissedTackleCannotShowContactOnOpponent" computerName="ISRAEL" duration="00:00:00.0997072" startTime="2026-12-10T16:53:41.1150634-03:00" endTime="2026-12-10T16:53:41.2211927-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d1adbd93-db81-46ad-9ef0-4d7273ad6bcd" />
+    <UnitTestResult executionId="46f27a30-a677-492e-9e2c-b81169e02e39" testId="998ec9cc-8502-a3c9-0be4-96e421ac4195" testName="LivingEmerald.Tests.ImpactTests.MouseWorldConversionCancelsIntegerShakeAndLetterbox(width: 1550, height: 900, x: -2, y: 1)" computerName="ISRAEL" duration="00:00:00.0003013" startTime="2026-12-10T16:53:41.3836058-03:00" endTime="2026-12-10T16:53:41.3836506-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="46f27a30-a677-492e-9e2c-b81169e02e39" />
+    <UnitTestResult executionId="7d890ffc-07bc-4b7e-9de1-7f5918da2fdb" testId="59c43b8e-f06e-c0df-d9f3-8a0158848fb9" testName="LivingEmerald.Tests.CombatTests.CooldownRejectsThenAllowsTheNextOrder" computerName="ISRAEL" duration="00:00:00.0033082" startTime="2026-12-10T16:53:41.3535527-03:00" endTime="2026-12-10T16:53:41.3567515-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7d890ffc-07bc-4b7e-9de1-7f5918da2fdb" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 192, y: 8, dx: 1, dy: -1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="870ae26e-f978-a3d7-6fe3-cdfb51c7660f">
+      <Execution id="467a2e33-6766-4db3-87c6-22ad7941761d" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="AutonomousNavigationFindsSpaceInsteadOfPressingCorner" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.PhysicalDashRequiresContact" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="af7514bd-b068-4ce6-e95a-55c90c743593">
+      <Execution id="324d2ad3-9de8-4936-a870-75e3b651f62f" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="PhysicalDashRequiresContact" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.RepeatedOrderWhileBusyCannotSpendPpTwice" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="0ec26372-3d4c-93c4-f1d7-c2a900cff440">
+      <Execution id="6ad5b950-f8e9-4b80-bfa6-5fd2175561a3" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="RepeatedOrderWhileBusyCannotSpendPpTwice" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.PerMoveConfigurationChangesOnlyImpulseStrength" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="a998e06e-324e-d7e7-533d-4704de36fcdb">
+      <Execution id="903591c8-d2bb-4903-8ebc-026460b94840" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="PerMoveConfigurationChangesOnlyImpulseStrength" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(slot: 1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="d8c3fa3c-03eb-278d-92fa-ea01d1cc968c">
+      <Execution id="4dc5dff1-5745-44d4-8efd-60c2936728ba" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="MouseAimIsCapturedAtOrderAndIndependentOfMovement" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ResetRestoresDefaultManualAndClearsDeferredModeAndMovement" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="4d05642f-7571-6ba1-1335-c81fbb8cdd01">
+      <Execution id="38d67fa9-b0de-4ca7-841c-d4c1708b1539" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ResetRestoresDefaultManualAndClearsDeferredModeAndMovement" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.ZeroHpEndsBattleAndClearsOrders" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="a59e010d-bb59-7386-b9ae-d97c472ed6fd">
+      <Execution id="7dd0f6f9-0330-4b81-a7f3-ff64a73e1889" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="ZeroHpEndsBattleAndClearsOrders" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(slot: 2)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="ec359f38-f4a2-9a57-a9c6-ddc3d63d50b6">
+      <Execution id="ba5d2c68-72d0-44e3-b062-2f43c754b2af" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ManualProjectilesKeepFacingAtCommitAndCanMiss" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.DiagonalSpeedEqualsCardinalSpeed" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="d3be8d56-1fd7-6a3c-d17a-99a1952c3036">
+      <Execution id="41c46309-c6e0-4252-870c-bc7b5580b07f" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="DiagonalSpeedEqualsCardinalSpeed" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.AnimationTests.ImportedAnimationsMatchOriginalDimensionsAndHaveEightDirections(species: &quot;0258&quot;)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="efcdb83e-a401-446a-d32e-ea7cf9a97cb6">
+      <Execution id="bbb3c1e1-88e4-4373-8971-aebf757c42f6" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.AnimationTests" name="ImportedAnimationsMatchOriginalDimensionsAndHaveEightDirections" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.ChangingModeDuringHitstopWaitsForResume" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="a83a9955-1415-f89d-dcbc-2762eb1a960a">
+      <Execution id="7f23a76f-8424-46aa-a771-36b54db412f9" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="ChangingModeDuringHitstopWaitsForResume" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport(x: 1, y: 0)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="92675ca0-3419-694e-1cda-f677514a20de">
+      <Execution id="b7db16d1-8bd1-4fe7-a5cd-d253b09d184e" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ManualTackleContinuesCommittedDashAndUsesContact" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="68f349ef-33ae-e8ff-1a73-0fc3bbd96ecf">
+      <Execution id="dde235ca-d0f2-421e-b9b7-fd0b2ee6dab8" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ManualTackleContinuesCommittedDashAndUsesContact" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 8, y: 192, dx: -1, dy: 1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="758c0bca-0581-afc5-4fca-853a2ee7f52b">
+      <Execution id="f4446491-5628-4e11-bca6-ad5d735feb63" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="AutonomousNavigationFindsSpaceInsteadOfPressingCorner" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ManualCollisionStopsAtObstaclesAndOtherFighter" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="e1e9305e-b6b9-d078-f609-f4b97a3718e9">
+      <Execution id="e6b5da93-6194-4db3-8f5e-ddb3a6d5413e" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ManualCollisionStopsAtObstaclesAndOtherFighter" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.EffectsTests.SpawnAndImpactMetadataDescribeSameActualProjectile" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="101a94ee-82ee-e310-81eb-72f3586f4bf6">
+      <Execution id="56aa1c02-c1db-4f55-b248-308a4fc6697b" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.EffectsTests" name="SpawnAndImpactMetadataDescribeSameActualProjectile" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.MissesAndAttributeChangesHaveNoPhysicalFeedback" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="7673b91f-0366-b7bf-9f2e-15f620efaf9a">
+      <Execution id="b793c1a6-00a4-43ce-bd38-96ab0b7bbbd8" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="MissesAndAttributeChangesHaveNoPhysicalFeedback" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.AnimationTests.ImportedAnimationsMatchOriginalDimensionsAndHaveEightDirections(species: &quot;0007&quot;)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="078cbbca-efa1-9deb-d30b-0455db675a38">
+      <Execution id="42b4da84-8ff6-4a28-890a-f75ae8dec5fb" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.AnimationTests" name="ImportedAnimationsMatchOriginalDimensionsAndHaveEightDirections" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 192, y: 192, dx: 1, dy: 1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="d8029868-580a-5595-4fd2-ab5db63b3161">
+      <Execution id="2c2620dd-18df-4044-8fb7-2a6a229dc306" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="AutonomousNavigationFindsSpaceInsteadOfPressingCorner" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(slot: 1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="dfd53d56-0ff0-2c1e-2004-fc30ab0020eb">
+      <Execution id="2fec0ef8-d7f4-40b1-90c0-7bd37995169a" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ManualProjectilesKeepFacingAtCommitAndCanMiss" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.VisualConsumersCannotChangeEnabledImpactSimulation" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="1f7d310b-4f63-831a-8f95-0aaabb0b7905">
+      <Execution id="3bceec0b-6620-48a6-993c-176b708bbaa3" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="VisualConsumersCannotChangeEnabledImpactSimulation" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.PlayerCanWinThroughOrdinaryOrdersWithoutChangingStats" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="2d99061d-5a3c-a362-38ad-d0fb80e6579a">
+      <Execution id="f0504f08-1178-4a52-b9bd-ce7d6db5e23e" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="PlayerCanWinThroughOrdinaryOrdersWithoutChangingStats" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 8, y: 8, dx: -1, dy: -1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="df43b3b6-5d4f-0fa0-528d-aa5ad50fd5f7">
+      <Execution id="097fc6cd-d7f2-4527-aa55-4cc067628384" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="AutonomousNavigationFindsSpaceInsteadOfPressingCorner" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.DefaultManualWaitsForMovementAndRetainsFacing" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="33b5706d-189a-e74d-f9bc-78bdd341446b">
+      <Execution id="059b51d8-e55b-4a46-923e-65472b2b9034" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="DefaultManualWaitsForMovementAndRetainsFacing" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.MovementCannotTunnelThroughWallsOrOverlapOtherCreature" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="656d52e8-773b-e024-e281-e350d0c86485">
+      <Execution id="210c37d4-b00b-4a0d-9e3e-e0d7f53a8a09" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="MovementCannotTunnelThroughWallsOrOverlapOtherCreature" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.ResetRestoresEntireBattle" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="c4ffef42-f96b-8e7c-10d0-8dded984e0b3">
+      <Execution id="a8d511f1-65e0-4f73-b68b-4735b967b69a" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="ResetRestoresEntireBattle" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.DeferredTogglePreservesPpCooldownAndFullRecovery" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="693375c4-bb7f-6e1e-4206-eaa4a347aa5c">
+      <Execution id="d7818314-981c-485e-a9f5-b44885f73a06" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="DeferredTogglePreservesPpCooldownAndFullRecovery" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.VisualRegressionTests.OriginalCombatReplayRemainsUnchanged" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="8f3a0af5-adeb-9a6d-0028-f504f42e3d62">
+      <Execution id="695b5f9a-4ac0-4780-9164-6f2651748967" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.VisualRegressionTests" name="OriginalCombatReplayRemainsUnchanged" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.PushRespectsWallStoneAndOtherBody(situation: 2)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="568eb530-2b42-6116-35cc-ad38057b5450">
+      <Execution id="21cf36bd-dac3-4021-b383-134c87dfa53c" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="PushRespectsWallStoneAndOtherBody" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport(x: 0, y: -1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="56770d61-7994-9c1d-547e-eebffe13e85e">
+      <Execution id="d13849d8-4fa4-4e5a-b9d2-15fa6b41029a" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.OrderDoesNotDealInstantDamageOrConsumePp" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="5d7f46ac-071e-0a0f-7175-9fd556b0753d">
+      <Execution id="af08941c-f3c8-4efb-afc3-faa771b01488" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="OrderDoesNotDealInstantDamageOrConsumePp" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.EffectsTests.MissedTackleCannotShowContactOnOpponent" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="cc05897e-6632-e550-8adf-a54ef52f7dc8">
+      <Execution id="d1adbd93-db81-46ad-9ef0-4d7273ad6bcd" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.EffectsTests" name="MissedTackleCannotShowContactOnOpponent" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport(x: -1, y: 0)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="73d6b5c9-e5f7-870e-bca8-13bde53d980b">
+      <Execution id="0b01dd8a-8915-4d2d-a7da-60e1ddcd8c91" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.GrowlAndTailWhipTargetCorrespondingAttributes" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="8b36fb9f-8b67-eab7-88fc-7fcbdfdf4df5">
+      <Execution id="f20d1624-f43d-4e1c-9c0f-45bed8d158df" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="GrowlAndTailWhipTargetCorrespondingAttributes" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.MouseWorldConversionCancelsIntegerShakeAndLetterbox(width: 1440, height: 810, x: 1, y: -1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="a6e72488-c2f0-1753-d32f-b77c6bef77f8">
+      <Execution id="4ec48724-bad9-44ce-ac16-f57698100e72" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="MouseWorldConversionCancelsIntegerShakeAndLetterbox" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.FlashShakeAndNumbersRequireActualHpLossAndExpire" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="91ce43aa-1581-d836-32a8-bda7b70b06fb">
+      <Execution id="b4931dd9-775b-4444-8527-1e168ce743a4" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="FlashShakeAndNumbersRequireActualHpLossAndExpire" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.EffectsTests.AttributeWavesDoNotInventSuccessfulDebuffs(move: &quot;growl&quot;, kind: &quot;sound&quot;)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="f4484b13-b9e5-d16f-cd75-99236d1cbf85">
+      <Execution id="189a66a0-1815-41b4-8815-fb66d27ed3dd" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.EffectsTests" name="AttributeWavesDoNotInventSuccessfulDebuffs" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.DiagonalPushAtCornerCannotLeaveMapOrOverlap(x: -1, y: -1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="a2227af7-c26d-2f75-41d6-1e32f887287d">
+      <Execution id="3e36cb40-f2ed-4960-a00a-da697a9fab80" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="DiagonalPushAtCornerCannotLeaveMapOrOverlap" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.EffectsTests.EffectsExpireAndResetClearsMarksAndBursts" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="f3cc2fa7-7164-fba4-11dd-49ea0ac70a78">
+      <Execution id="3b251638-fed3-4e0d-92df-a8d37aaaf71b" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.EffectsTests" name="EffectsExpireAndResetClearsMarksAndBursts" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.OpposingInputCannotCancelPushButStrafingRemainsAvailable" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="ebb3ff36-51cd-7471-5ab9-264694c7993c">
+      <Execution id="1db9d20b-4853-4d1d-a0bc-00264ec8c035" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="OpposingInputCannotCancelPushButStrafingRemainsAvailable" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.EffectsTests.ConsumingEffectsCannotAlterSimulationTrajectoryDamageOrTimers" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="dfe0454c-5d44-949e-ac6d-604265266d19">
+      <Execution id="ba1258a8-85b4-4eaf-87f7-7402736f1310" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.EffectsTests" name="ConsumingEffectsCannotAlterSimulationTrajectoryDamageOrTimers" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ManualMovementUsesSpeedAndPreservesLastDirectionAfterStopping" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="c829357e-16d2-1438-0885-22d56bb4f6bf">
+      <Execution id="8be235d4-9cd4-414f-8dd5-87e82cceaf66" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ManualMovementUsesSpeedAndPreservesLastDirectionAfterStopping" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ManualDiagonalSpeedMatchesCardinalSpeed" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="cc3ffd95-1097-f3dd-292a-423eea0962ed">
+      <Execution id="8009b323-5f5f-4f9b-bf88-11239f965694" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ManualDiagonalSpeedMatchesCardinalSpeed" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.TailWhipAppliesDefenseWithoutImpulseFlashOrStop" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="7b979188-fcdc-080f-775e-7f90f694bbd7">
+      <Execution id="c1d55e85-ded0-4387-9fcc-d8ca78893ae6" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="TailWhipAppliesDefenseWithoutImpulseFlashOrStop" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.DiagonalPushAtCornerCannotLeaveMapOrOverlap(x: 1, y: 1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="fb063ec2-e633-e684-2157-f2f1e805847f">
+      <Execution id="dbf03242-d804-43d3-94e8-10dc8eff1d77" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="DiagonalPushAtCornerCannotLeaveMapOrOverlap" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.MovementFacesTravelAndOnlyAttackTurnsTowardMouse" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="22b851ee-5a80-7272-3834-8830dd4b0591">
+      <Execution id="612e045f-82b7-4000-a6ed-919ad5460519" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="MovementFacesTravelAndOnlyAttackTurnsTowardMouse" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ManualMovementIsIndependentOfUpdateFrequency" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="9fb5e7f4-8462-82d1-4a5d-3712bfb623b3">
+      <Execution id="b79ee66e-6336-4ac9-9760-b01731ac385c" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ManualMovementIsIndependentOfUpdateFrequency" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.CooldownRejectsThenAllowsTheNextOrder" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="59c43b8e-f06e-c0df-d9f3-8a0158848fb9">
+      <Execution id="7d890ffc-07bc-4b7e-9de1-7f5918da2fdb" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="CooldownRejectsThenAllowsTheNextOrder" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(state: Preparing)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="40ae874e-824a-7ec8-f5c3-019c441e971a">
+      <Execution id="5a45d1ff-c390-404d-b827-56925631c7a0" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ToggleAndMovementCannotCancelCommittedPhase" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.EffectsTests.AttributeWavesDoNotInventSuccessfulDebuffs(move: &quot;tail-whip&quot;, kind: &quot;arc&quot;)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="775cc123-748a-6be9-ad6d-34c3a68453b7">
+      <Execution id="391dd344-2efc-460b-b9a6-0e5aa2a96f4d" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.EffectsTests" name="AttributeWavesDoNotInventSuccessfulDebuffs" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(slot: 2)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="6309ca9c-06b0-1246-84ee-c9a1d8d192f7">
+      <Execution id="1c40498a-f14e-48a5-89f5-175c02ae037a" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="MouseAimIsCapturedAtOrderAndIndependentOfMovement" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.ProjectileCanMissAfterAimIsLocked" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="d1532f62-3494-5874-4450-4af3ed46afa0">
+      <Execution id="e01d3563-738c-48fa-ad47-d5d984ce9715" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="ProjectileCanMissAfterAimIsLocked" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.AutonomousApproachReturnsAndUnstartedOrderIsDiscardedOnManualSwitch" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="48e2c660-0729-56e8-7cba-ba2db6a64ed7">
+      <Execution id="66c7c734-8e1b-4412-a0d1-6e3fb072bde9" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="AutonomousApproachReturnsAndUnstartedOrderIsDiscardedOnManualSwitch" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.FlashMaskPreservesEveryAlphaValueAndDoesNotEditOriginalPixels" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="ce7b9aa9-4fe5-d701-624a-e969219d6c84">
+      <Execution id="6866ee90-dee0-4399-bc95-65f3b6eb8d95" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="FlashMaskPreservesEveryAlphaValueAndDoesNotEditOriginalPixels" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.MouseWorldConversionCancelsIntegerShakeAndLetterbox(width: 960, height: 540, x: 0, y: 0)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="06500ff6-4ded-ca69-eca3-4bd37211520d">
+      <Execution id="720ac419-2bd3-4cc7-af08-d9111eafccec" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="MouseWorldConversionCancelsIntegerShakeAndLetterbox" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.LethalDamageReportsOnlyLostHpAndFinishedBattleCannotMoveOrHitAgain" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="bde3fb5f-b114-97a4-6745-1cada12b00a5">
+      <Execution id="349c337a-bbaf-4e46-a8dc-3c243e0d1603" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="LethalDamageReportsOnlyLostHpAndFinishedBattleCannotMoveOrHitAgain" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.ConsecutivePushReplacesDirectionAndDoesNotQueueDuration" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="cacd7aa0-dd28-b385-1853-89972de3bdeb">
+      <Execution id="d5611b48-9e0c-4a3c-86c2-6315e95a50a3" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="ConsecutivePushReplacesDirectionAndDoesNotQueueDuration" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.PendingOrderIsReplacedInsteadOfQueued" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="881423b9-f19d-a3d9-b572-70b9ef6648de">
+      <Execution id="fa69a9d0-1b18-4840-8c4c-8b549769ad29" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="PendingOrderIsReplacedInsteadOfQueued" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ManualOrdersNeverApproachOrAutoAimAtDistantEnemy(slot: 3)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="d42045f4-04e3-9cf7-fb94-303e6e219102">
+      <Execution id="f18875ed-fdd0-4fda-985f-534cc0afad73" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ManualOrdersNeverApproachOrAutoAimAtDistantEnemy" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.PushRespectsWallStoneAndOtherBody(situation: 1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="7940e2bf-f9fb-9904-a00d-1f90873f6ca4">
+      <Execution id="95066b05-4a4b-4423-b892-8f15fef59956" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="PushRespectsWallStoneAndOtherBody" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.MultipleImpactsUseMaximumStopAndNeverDuplicateDamage" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="b94e5899-051e-d8f3-9af2-d54d2b551188">
+      <Execution id="5a3677f2-a105-4ea2-9ae8-43afd07e80cb" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="MultipleImpactsUseMaximumStopAndNeverDuplicateDamage" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.LongBattleHasAutonomousMovementNoOverlapAndNoUnorderedPlayerAttacks" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="598b2cfb-6b24-bd61-b402-59f28faa6317">
+      <Execution id="2a99f37b-ce4c-4dea-9073-1b7df0f66947" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="LongBattleHasAutonomousMovementNoOverlapAndNoUnorderedPlayerAttacks" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ManualOrdersNeverApproachOrAutoAimAtDistantEnemy(slot: 1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="6168bc28-99bb-212e-7ac8-df541d5814ed">
+      <Execution id="b3e6290d-52cb-4838-b394-768eb65b82b7" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ManualOrdersNeverApproachOrAutoAimAtDistantEnemy" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.EffectsTests.LaunchProducesOnlyMuzzleEffectWithOriginalMoveIdentity(move: &quot;mud-slap&quot;)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="5d01eb1d-2813-8956-7d08-d21060cfe5af">
+      <Execution id="675e227f-ed4b-46c6-b8f8-7afcc66fd1fd" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.EffectsTests" name="LaunchProducesOnlyMuzzleEffectWithOriginalMoveIdentity" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.OutOfRangeOrderApproachesBeforeConsumingPp" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="fecacac8-8aea-6b56-7b1f-86ff6dffb35f">
+      <Execution id="be21a0f8-749a-485d-8736-52122dc9a6df" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="OutOfRangeOrderApproachesBeforeConsumingPp" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.SweptHitTestDetectsFastShotsAndRejectsNearMisses" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="77c2f7bc-327d-a19b-b8a0-3d3cf05668ef">
+      <Execution id="52715761-c8da-469b-b9f5-5c2e26e5a702" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="SweptHitTestDetectsFastShotsAndRejectsNearMisses" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(slot: 0)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="93f32cd3-e1a0-147f-d089-764bc51fdefa">
+      <Execution id="5e3521bd-363d-4689-a93d-147a7ba6e5d1" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="MouseAimIsCapturedAtOrderAndIndependentOfMovement" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.SecondToggleCancelsOnlyRequestedModeChange" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="62d054cb-15e1-c817-26fd-c95ecde067fd">
+      <Execution id="22d7b9fb-bc8c-45a5-9ff6-0450c995e033" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="SecondToggleCancelsOnlyRequestedModeChange" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.EffectsTests.LaunchProducesOnlyMuzzleEffectWithOriginalMoveIdentity(move: &quot;bubble&quot;)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="cd8799e8-6382-d22e-0553-d74bbc6b81a3">
+      <Execution id="c75d2c10-b714-4d24-a8c9-97017d9aac05" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.EffectsTests" name="LaunchProducesOnlyMuzzleEffectWithOriginalMoveIdentity" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(state: Recovering)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="86aa57fe-d4c0-d168-a5e1-abdd9b86cea4">
+      <Execution id="a69d156e-6f02-4590-a5b4-e5811a0a5d0b" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ToggleAndMovementCannotCancelCommittedPhase" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.ResetClearsAllImpactStateAndPresentation" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="e9ddb23a-5bb0-118f-79ec-1a48e8a05dee">
+      <Execution id="7876c5aa-a946-4b2d-8389-522d6ec9d355" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="ResetClearsAllImpactStateAndPresentation" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.EffectsTests.ParticleAndGroundMarkCapacityIsBounded" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="5219eb4e-6984-6701-bdbb-9748ff8be87a">
+      <Execution id="8a694162-6fc3-4709-ac0c-78d8a040b76a" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.EffectsTests" name="ParticleAndGroundMarkCapacityIsBounded" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ManualOrdersNeverApproachOrAutoAimAtDistantEnemy(slot: 2)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="a3832ae3-2e06-109c-3f67-2c620cd7f2fd">
+      <Execution id="cb2d3ff0-247d-4906-a174-6f4c790313bd" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ManualOrdersNeverApproachOrAutoAimAtDistantEnemy" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.AutonomousNavigationEscapesBlockedObstacle" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="8df2b3af-3f03-8b51-765f-fab9ede30776">
+      <Execution id="3ab15ecd-0dc1-4b89-b45c-55dbaad78266" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="AutonomousNavigationEscapesBlockedObstacle" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.RangeBoundaryIsInclusive" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="26b3ff16-7f07-c745-96a3-c53e3e962d3b">
+      <Execution id="57df0c35-73cc-4b61-805b-ffa0a92917eb" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="RangeBoundaryIsInclusive" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.ZeroPpRejectsOrder" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="dd7d8070-3e39-5797-d651-ab52b7ba91aa">
+      <Execution id="66664712-d5f8-4027-a31b-888f259c1704" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="ZeroPpRejectsOrder" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(ms: 17, frames: 1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="1768bdb0-dcf8-7a23-1013-241d6f0d6dfd">
+      <Execution id="7bff7410-28d0-4f69-9457-5ba4c7994c59" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="HitstopUsesBoundedWholeUpdates" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(ms: 33, frames: 2)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="186dab58-39f9-fdda-890e-1e95a07e4320">
+      <Execution id="defc1b0d-7aa0-4a83-97cd-036b33a58a8d" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="HitstopUsesBoundedWholeUpdates" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ManualOrdersNeverApproachOrAutoAimAtDistantEnemy(slot: 0)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="a3a711c4-3e1e-6695-94f2-ec8b89eb3860">
+      <Execution id="0f2b2e16-7b93-491d-ae33-0c4c0203647c" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ManualOrdersNeverApproachOrAutoAimAtDistantEnemy" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.EffectsTests.LaunchProducesOnlyMuzzleEffectWithOriginalMoveIdentity(move: &quot;water-gun&quot;)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="5014aa0c-fbec-f84d-9912-22c2504ebd27">
+      <Execution id="b14e8f1d-0eb2-42ea-8762-e061cce29a92" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.EffectsTests" name="LaunchProducesOnlyMuzzleEffectWithOriginalMoveIdentity" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.MouseWorldConversionCancelsIntegerShakeAndLetterbox(width: 1550, height: 900, x: -2, y: 1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="998ec9cc-8502-a3c9-0be4-96e421ac4195">
+      <Execution id="46f27a30-a677-492e-9e2c-b81169e02e39" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="MouseWorldConversionCancelsIntegerShakeAndLetterbox" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport(x: 1, y: -1)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="c68e121f-f6e4-6f9b-2f73-45cb7233f076">
+      <Execution id="b6e1b3ac-6279-40e9-9af8-00ea54379f25" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="ImpulseUsesRealDirectionAndDeceleratesWithoutTeleport" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.PushRespectsWallStoneAndOtherBody(situation: 0)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="7cf02d77-e7c6-3810-77cb-7a51a1df262d">
+      <Execution id="ccff6289-f51c-48ed-8328-63fc1e7ba71d" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="PushRespectsWallStoneAndOtherBody" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(state: Executing)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="480b9f32-0fa2-c0c8-7661-11380a1c9c5f">
+      <Execution id="0c23ea3e-63e6-49e2-9d43-71d5f00882f2" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="ToggleAndMovementCannotCancelCommittedPhase" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ManualControlTests.MouseDoesNotControlAutonomousAim" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="e6874edb-40b7-14df-0bed-9734c259dda4">
+      <Execution id="9254f673-387e-4106-a676-ea75eee7c37e" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ManualControlTests" name="MouseDoesNotControlAutonomousAim" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.ActualPrototypeMapAllowsVictoryWithOrdinaryOrders" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="e140e557-a025-b1b6-394e-fe46ba4c61d3">
+      <Execution id="66b244f2-3dbb-49c7-8b8f-a3cc537806bd" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="ActualPrototypeMapAllowsVictoryWithOrdinaryOrders" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.TemporaryAttributeEffectsExpireAndRefreshWithoutStacking" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="5a738603-5707-1d6d-b8bb-0a14b273509f">
+      <Execution id="be309cc9-ec52-4ad0-b402-7606813dc7b5" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="TemporaryAttributeEffectsExpireAndRefreshWithoutStacking" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(ms: 50, frames: 3)" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="edcf96f9-8769-73fa-61f1-7d21fd10de1b">
+      <Execution id="dca00d5f-5a70-4a77-96b8-3b337583b761" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="HitstopUsesBoundedWholeUpdates" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.DamageUsesDefenseCategoryStabAndResistance" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="baf4ff48-9bb1-c2fd-26d8-367f7e1ecc44">
+      <Execution id="45ec2f86-e7f0-4723-829e-d5e2aee8cdbd" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="DamageUsesDefenseCategoryStabAndResistance" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.CombatTests.ObstaclesStopProjectiles" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="e62c7770-329e-fab3-7310-1e9aa089cdd2">
+      <Execution id="b4f37df4-abcd-4148-9855-4d3f5e67bda7" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.CombatTests" name="ObstaclesStopProjectiles" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.HitstopFreezesCombatTimersProjectilesAndCommittedActionsThenResumes" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="4e9ea0c1-5549-5509-d4db-3e2fff255019">
+      <Execution id="767721a4-3f9a-4510-b5be-6a00e84011d8" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="HitstopFreezesCombatTimersProjectilesAndCommittedActionsThenResumes" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.ImpactTests.InputDuringStopIsCapturedAndStartsOnceAfterResume" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="115ee069-c7ae-7e72-a772-97c9f2d153d7">
+      <Execution id="3b6e527a-7cc7-4b1a-a97c-9fa4318808ec" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.ImpactTests" name="InputDuringStopIsCapturedAndStartsOnceAfterResume" />
+    </UnitTest>
+    <UnitTest name="LivingEmerald.Tests.AnimationTests.FrameDurationsAndHitEventArePreserved" storage="d:\dev\pokemon\tests\livingemerald.tests\bin\release\net10.0\livingemerald.tests.dll" id="62ea6c56-625f-4efd-83c1-e5bd902fe068">
+      <Execution id="2fcc8a10-2ab0-4289-9ca4-310fec8aa1b6" />
+      <TestMethod codeBase="D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="LivingEmerald.Tests.AnimationTests" name="FrameDurationsAndHitEventArePreserved" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e62c7770-329e-fab3-7310-1e9aa089cdd2" executionId="b4f37df4-abcd-4148-9855-4d3f5e67bda7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d42045f4-04e3-9cf7-fb94-303e6e219102" executionId="f18875ed-fdd0-4fda-985f-534cc0afad73" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="62d054cb-15e1-c817-26fd-c95ecde067fd" executionId="22d7b9fb-bc8c-45a5-9ff6-0450c995e033" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f4484b13-b9e5-d16f-cd75-99236d1cbf85" executionId="189a66a0-1815-41b4-8815-fb66d27ed3dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8f3a0af5-adeb-9a6d-0028-f504f42e3d62" executionId="695b5f9a-4ac0-4780-9164-6f2651748967" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dfd53d56-0ff0-2c1e-2004-fc30ab0020eb" executionId="2fec0ef8-d7f4-40b1-90c0-7bd37995169a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fb063ec2-e633-e684-2157-f2f1e805847f" executionId="dbf03242-d804-43d3-94e8-10dc8eff1d77" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d7f46ac-071e-0a0f-7175-9fd556b0753d" executionId="af08941c-f3c8-4efb-afc3-faa771b01488" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d05642f-7571-6ba1-1335-c81fbb8cdd01" executionId="38d67fa9-b0de-4ca7-841c-d4c1708b1539" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bde3fb5f-b114-97a4-6745-1cada12b00a5" executionId="349c337a-bbaf-4e46-a8dc-3c243e0d1603" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1532f62-3494-5874-4450-4af3ed46afa0" executionId="e01d3563-738c-48fa-ad47-d5d984ce9715" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f3cc2fa7-7164-fba4-11dd-49ea0ac70a78" executionId="3b251638-fed3-4e0d-92df-a8d37aaaf71b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7cf02d77-e7c6-3810-77cb-7a51a1df262d" executionId="ccff6289-f51c-48ed-8328-63fc1e7ba71d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ec26372-3d4c-93c4-f1d7-c2a900cff440" executionId="6ad5b950-f8e9-4b80-bfa6-5fd2175561a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="186dab58-39f9-fdda-890e-1e95a07e4320" executionId="defc1b0d-7aa0-4a83-97cd-036b33a58a8d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd8799e8-6382-d22e-0553-d74bbc6b81a3" executionId="c75d2c10-b714-4d24-a8c9-97017d9aac05" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="26b3ff16-7f07-c745-96a3-c53e3e962d3b" executionId="57df0c35-73cc-4b61-805b-ffa0a92917eb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6168bc28-99bb-212e-7ac8-df541d5814ed" executionId="b3e6290d-52cb-4838-b394-768eb65b82b7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="870ae26e-f978-a3d7-6fe3-cdfb51c7660f" executionId="467a2e33-6766-4db3-87c6-22ad7941761d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dd7d8070-3e39-5797-d651-ab52b7ba91aa" executionId="66664712-d5f8-4027-a31b-888f259c1704" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e140e557-a025-b1b6-394e-fe46ba4c61d3" executionId="66b244f2-3dbb-49c7-8b8f-a3cc537806bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="77c2f7bc-327d-a19b-b8a0-3d3cf05668ef" executionId="52715761-c8da-469b-b9f5-5c2e26e5a702" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="598b2cfb-6b24-bd61-b402-59f28faa6317" executionId="2a99f37b-ce4c-4dea-9073-1b7df0f66947" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="775cc123-748a-6be9-ad6d-34c3a68453b7" executionId="391dd344-2efc-460b-b9a6-0e5aa2a96f4d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="33b5706d-189a-e74d-f9bc-78bdd341446b" executionId="059b51d8-e55b-4a46-923e-65472b2b9034" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="93f32cd3-e1a0-147f-d089-764bc51fdefa" executionId="5e3521bd-363d-4689-a93d-147a7ba6e5d1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7673b91f-0366-b7bf-9f2e-15f620efaf9a" executionId="b793c1a6-00a4-43ce-bd38-96ab0b7bbbd8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dfe0454c-5d44-949e-ac6d-604265266d19" executionId="ba1258a8-85b4-4eaf-87f7-7402736f1310" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f7d310b-4f63-831a-8f95-0aaabb0b7905" executionId="3bceec0b-6620-48a6-993c-176b708bbaa3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="656d52e8-773b-e024-e281-e350d0c86485" executionId="210c37d4-b00b-4a0d-9e3e-e0d7f53a8a09" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="40ae874e-824a-7ec8-f5c3-019c441e971a" executionId="5a45d1ff-c390-404d-b827-56925631c7a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e9ddb23a-5bb0-118f-79ec-1a48e8a05dee" executionId="7876c5aa-a946-4b2d-8389-522d6ec9d355" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a998e06e-324e-d7e7-533d-4704de36fcdb" executionId="903591c8-d2bb-4903-8ebc-026460b94840" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a3a711c4-3e1e-6695-94f2-ec8b89eb3860" executionId="0f2b2e16-7b93-491d-ae33-0c4c0203647c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cc3ffd95-1097-f3dd-292a-423eea0962ed" executionId="8009b323-5f5f-4f9b-bf88-11239f965694" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="480b9f32-0fa2-c0c8-7661-11380a1c9c5f" executionId="0c23ea3e-63e6-49e2-9d43-71d5f00882f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d01eb1d-2813-8956-7d08-d21060cfe5af" executionId="675e227f-ed4b-46c6-b8f8-7afcc66fd1fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ebb3ff36-51cd-7471-5ab9-264694c7993c" executionId="1db9d20b-4853-4d1d-a0bc-00264ec8c035" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a83a9955-1415-f89d-dcbc-2762eb1a960a" executionId="7f23a76f-8424-46aa-a771-36b54db412f9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5014aa0c-fbec-f84d-9912-22c2504ebd27" executionId="b14e8f1d-0eb2-42ea-8762-e061cce29a92" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="078cbbca-efa1-9deb-d30b-0455db675a38" executionId="42b4da84-8ff6-4a28-890a-f75ae8dec5fb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="56770d61-7994-9c1d-547e-eebffe13e85e" executionId="d13849d8-4fa4-4e5a-b9d2-15fa6b41029a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a6e72488-c2f0-1753-d32f-b77c6bef77f8" executionId="4ec48724-bad9-44ce-ac16-f57698100e72" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="115ee069-c7ae-7e72-a772-97c9f2d153d7" executionId="3b6e527a-7cc7-4b1a-a97c-9fa4318808ec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6309ca9c-06b0-1246-84ee-c9a1d8d192f7" executionId="1c40498a-f14e-48a5-89f5-175c02ae037a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a3832ae3-2e06-109c-3f67-2c620cd7f2fd" executionId="cb2d3ff0-247d-4906-a174-6f4c790313bd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1768bdb0-dcf8-7a23-1013-241d6f0d6dfd" executionId="7bff7410-28d0-4f69-9457-5ba4c7994c59" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce7b9aa9-4fe5-d701-624a-e969219d6c84" executionId="6866ee90-dee0-4399-bc95-65f3b6eb8d95" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e6874edb-40b7-14df-0bed-9734c259dda4" executionId="9254f673-387e-4106-a676-ea75eee7c37e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c4ffef42-f96b-8e7c-10d0-8dded984e0b3" executionId="a8d511f1-65e0-4f73-b68b-4735b967b69a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2d99061d-5a3c-a362-38ad-d0fb80e6579a" executionId="f0504f08-1178-4a52-b9bd-ce7d6db5e23e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="df43b3b6-5d4f-0fa0-528d-aa5ad50fd5f7" executionId="097fc6cd-d7f2-4527-aa55-4cc067628384" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="efcdb83e-a401-446a-d32e-ea7cf9a97cb6" executionId="bbb3c1e1-88e4-4373-8971-aebf757c42f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="758c0bca-0581-afc5-4fca-853a2ee7f52b" executionId="f4446491-5628-4e11-bca6-ad5d735feb63" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7b979188-fcdc-080f-775e-7f90f694bbd7" executionId="c1d55e85-ded0-4387-9fcc-d8ca78893ae6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fecacac8-8aea-6b56-7b1f-86ff6dffb35f" executionId="be21a0f8-749a-485d-8736-52122dc9a6df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="af7514bd-b068-4ce6-e95a-55c90c743593" executionId="324d2ad3-9de8-4936-a870-75e3b651f62f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7940e2bf-f9fb-9904-a00d-1f90873f6ca4" executionId="95066b05-4a4b-4423-b892-8f15fef59956" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8df2b3af-3f03-8b51-765f-fab9ede30776" executionId="3ab15ecd-0dc1-4b89-b45c-55dbaad78266" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="edcf96f9-8769-73fa-61f1-7d21fd10de1b" executionId="dca00d5f-5a70-4a77-96b8-3b337583b761" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="48e2c660-0729-56e8-7cba-ba2db6a64ed7" executionId="66c7c734-8e1b-4412-a0d1-6e3fb072bde9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="68f349ef-33ae-e8ff-1a73-0fc3bbd96ecf" executionId="dde235ca-d0f2-421e-b9b7-fd0b2ee6dab8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a59e010d-bb59-7386-b9ae-d97c472ed6fd" executionId="7dd0f6f9-0330-4b81-a7f3-ff64a73e1889" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5219eb4e-6984-6701-bdbb-9748ff8be87a" executionId="8a694162-6fc3-4709-ac0c-78d8a040b76a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="baf4ff48-9bb1-c2fd-26d8-367f7e1ecc44" executionId="45ec2f86-e7f0-4723-829e-d5e2aee8cdbd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="693375c4-bb7f-6e1e-4206-eaa4a347aa5c" executionId="d7818314-981c-485e-a9f5-b44885f73a06" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="86aa57fe-d4c0-d168-a5e1-abdd9b86cea4" executionId="a69d156e-6f02-4590-a5b4-e5811a0a5d0b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="22b851ee-5a80-7272-3834-8830dd4b0591" executionId="612e045f-82b7-4000-a6ed-919ad5460519" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="62ea6c56-625f-4efd-83c1-e5bd902fe068" executionId="2fcc8a10-2ab0-4289-9ca4-310fec8aa1b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ec359f38-f4a2-9a57-a9c6-ddc3d63d50b6" executionId="ba5d2c68-72d0-44e3-b062-2f43c754b2af" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="73d6b5c9-e5f7-870e-bca8-13bde53d980b" executionId="0b01dd8a-8915-4d2d-a7da-60e1ddcd8c91" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4e9ea0c1-5549-5509-d4db-3e2fff255019" executionId="767721a4-3f9a-4510-b5be-6a00e84011d8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9fb5e7f4-8462-82d1-4a5d-3712bfb623b3" executionId="b79ee66e-6336-4ac9-9760-b01731ac385c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91ce43aa-1581-d836-32a8-bda7b70b06fb" executionId="b4931dd9-775b-4444-8527-1e168ce743a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="101a94ee-82ee-e310-81eb-72f3586f4bf6" executionId="56aa1c02-c1db-4f55-b248-308a4fc6697b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c68e121f-f6e4-6f9b-2f73-45cb7233f076" executionId="b6e1b3ac-6279-40e9-9af8-00ea54379f25" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8029868-580a-5595-4fd2-ab5db63b3161" executionId="2c2620dd-18df-4044-8fb7-2a6a229dc306" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="881423b9-f19d-a3d9-b572-70b9ef6648de" executionId="fa69a9d0-1b18-4840-8c4c-8b549769ad29" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="06500ff6-4ded-ca69-eca3-4bd37211520d" executionId="720ac419-2bd3-4cc7-af08-d9111eafccec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d3be8d56-1fd7-6a3c-d17a-99a1952c3036" executionId="41c46309-c6e0-4252-870c-bc7b5580b07f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c829357e-16d2-1438-0885-22d56bb4f6bf" executionId="8be235d4-9cd4-414f-8dd5-87e82cceaf66" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d8c3fa3c-03eb-278d-92fa-ea01d1cc968c" executionId="4dc5dff1-5745-44d4-8efd-60c2936728ba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b94e5899-051e-d8f3-9af2-d54d2b551188" executionId="5a3677f2-a105-4ea2-9ae8-43afd07e80cb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e1e9305e-b6b9-d078-f609-f4b97a3718e9" executionId="e6b5da93-6194-4db3-8f5e-ddb3a6d5413e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cacd7aa0-dd28-b385-1853-89972de3bdeb" executionId="d5611b48-9e0c-4a3c-86c2-6315e95a50a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8b36fb9f-8b67-eab7-88fc-7fcbdfdf4df5" executionId="f20d1624-f43d-4e1c-9c0f-45bed8d158df" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a2227af7-c26d-2f75-41d6-1e32f887287d" executionId="3e36cb40-f2ed-4960-a00a-da697a9fab80" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="568eb530-2b42-6116-35cc-ad38057b5450" executionId="21cf36bd-dac3-4021-b383-134c87dfa53c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92675ca0-3419-694e-1cda-f677514a20de" executionId="b7db16d1-8bd1-4fe7-a5cd-d253b09d184e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5a738603-5707-1d6d-b8bb-0a14b273509f" executionId="be309cc9-ec52-4ad0-b402-7606813dc7b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cc05897e-6632-e550-8adf-a54ef52f7dc8" executionId="d1adbd93-db81-46ad-9ef0-4d7273ad6bcd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="998ec9cc-8502-a3c9-0be4-96e421ac4195" executionId="46f27a30-a677-492e-9e2c-b81169e02e39" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="59c43b8e-f06e-c0df-d9f3-8a0158848fb9" executionId="7d890ffc-07bc-4b7e-9de1-7f5918da2fdb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados que não estão em uma lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos os resultados carregados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="93" executed="93" passed="71" failed="22" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.10)&#xD;
+[xUnit.net 00:00:00.10]   Discovering: LivingEmerald.Tests&#xD;
+[xUnit.net 00:00:00.23]   Discovered:  LivingEmerald.Tests&#xD;
+[xUnit.net 00:00:00.28]   Starting:    LivingEmerald.Tests&#xD;
+[xUnit.net 00:00:00.52]       System.Exception : Expected actual impact&#xD;
+[xUnit.net 00:00:00.52]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.53]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(31,0): at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot)&#xD;
+[xUnit.net 00:00:00.53]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(120,0): at LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(Single ms, Int32 frames)&#xD;
+[xUnit.net 00:00:00.53]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.53]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.54]       System.Exception : Expected actual impact&#xD;
+[xUnit.net 00:00:00.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.54]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(31,0): at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot)&#xD;
+[xUnit.net 00:00:00.54]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(120,0): at LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(Single ms, Int32 frames)&#xD;
+[xUnit.net 00:00:00.54]            at InvokeStub_ImpactTests.HitstopUsesBoundedWholeUpdates(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.54]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.54]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:00.54]       Expected: True&#xD;
+[xUnit.net 00:00:00.54]       Actual:   False&#xD;
+[xUnit.net 00:00:00.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.54]         D:\dev\Pokemon\tests\LivingEmerald.Tests\CombatTests.cs(93,0): at LivingEmerald.Tests.CombatTests.PhysicalDashRequiresContact()&#xD;
+[xUnit.net 00:00:00.54]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.54]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.54]       System.Exception : Expected actual impact&#xD;
+[xUnit.net 00:00:00.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.54]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(31,0): at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot)&#xD;
+[xUnit.net 00:00:00.54]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(120,0): at LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(Single ms, Int32 frames)&#xD;
+[xUnit.net 00:00:00.54]            at InvokeStub_ImpactTests.HitstopUsesBoundedWholeUpdates(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.54]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.54]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.54]       Expected: &lt;200. 150&gt;&#xD;
+[xUnit.net 00:00:00.54]       Actual:   &lt;200,36667. 150&gt;&#xD;
+[xUnit.net 00:00:00.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.54]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(116,0): at LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(BrainState state)&#xD;
+[xUnit.net 00:00:00.54]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.54]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.54]       Assert.Equal() Failure: Strings differ&#xD;
+[xUnit.net 00:00:00.54]                  ↓ (pos 0)&#xD;
+[xUnit.net 00:00:00.54]       Expected: "9E37A68EF54B538764AE7538B64775633396DBCCB"···&#xD;
+[xUnit.net 00:00:00.54]       Actual:   "22F4E483F76720769D905A3CEAE8209DA901B4033"···&#xD;
+[xUnit.net 00:00:00.54]                  ↑ (pos 0)&#xD;
+[xUnit.net 00:00:00.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.54]         D:\dev\Pokemon\tests\LivingEmerald.Tests\VisualRegressionTests.cs(16,0): at LivingEmerald.Tests.VisualRegressionTests.OriginalCombatReplayRemainsUnchanged()&#xD;
+[xUnit.net 00:00:00.54]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.54]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.54]       Output:&#xD;
+[xUnit.net 00:00:00.54]         22F4E483F76720769D905A3CEAE8209DA901B403333B28F745886180A8EC31D9&#xD;
+[xUnit.net 00:00:00.54]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.54]       Expected: &lt;200. 150&gt;&#xD;
+[xUnit.net 00:00:00.54]       Actual:   &lt;200,73334. 150&gt;&#xD;
+[xUnit.net 00:00:00.54]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.54]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(116,0): at LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(BrainState state)&#xD;
+[xUnit.net 00:00:00.54]            at InvokeStub_ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.54]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.55]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.55]       Expected: &lt;200. 150&gt;&#xD;
+[xUnit.net 00:00:00.55]       Actual:   &lt;200,25667. 150&gt;&#xD;
+[xUnit.net 00:00:00.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.55]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(116,0): at LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(BrainState state)&#xD;
+[xUnit.net 00:00:00.55]            at InvokeStub_ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.55]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.55]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:00.55]       Expected: True&#xD;
+[xUnit.net 00:00:00.55]       Actual:   False&#xD;
+[xUnit.net 00:00:00.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.55]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(171,0): at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy)&#xD;
+[xUnit.net 00:00:00.55]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.55]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.55]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:00.55]       Expected: True&#xD;
+[xUnit.net 00:00:00.55]       Actual:   False&#xD;
+[xUnit.net 00:00:00.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.55]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(171,0): at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy)&#xD;
+[xUnit.net 00:00:00.55]            at InvokeStub_ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.55]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.55]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:00.55]       Expected: True&#xD;
+[xUnit.net 00:00:00.55]       Actual:   False&#xD;
+[xUnit.net 00:00:00.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.55]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(171,0): at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy)&#xD;
+[xUnit.net 00:00:00.55]            at InvokeStub_ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.55]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.55]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:00.55]       Expected: True&#xD;
+[xUnit.net 00:00:00.55]       Actual:   False&#xD;
+[xUnit.net 00:00:00.55]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.55]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(171,0): at LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Single x, Single y, Single dx, Single dy)&#xD;
+[xUnit.net 00:00:00.55]            at InvokeStub_ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.55]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.57]       Assert.Single() Failure: The collection did not contain any matching items&#xD;
+[xUnit.net 00:00:00.57]       Expected:   (predicate expression)&#xD;
+[xUnit.net 00:00:00.57]       Collection: [CombatEvent { Kind = prepare, Position = &lt;200. 150&gt;, Element = Water, Text = Water Gun, MoveId = water-gun, SourceId = 0258, Direction = &lt;1. 0&gt;, Outcome = , Shot = , HpLost = , TargetId = , Feedback =  }, CombatEvent { Kind = launch, Position = &lt;200. 150&gt;, Element = Water, Text = , MoveId = water-gun, SourceId = 0258, Direction = &lt;1. 0&gt;, Outcome = , Shot = LivingEmerald.Core.Projectile, HpLost = , TargetId = , Feedback =  }, CombatEvent { Kind = miss, Position = &lt;362. 150&gt;, Element = Water, Text = , MoveId = water-gun, SourceId = 0258, Direction = &lt;1. 0&gt;, Outcome = expired, Shot = LivingEmerald.Core.Projectile, HpLost = , TargetId = , Feedback =  }]&#xD;
+[xUnit.net 00:00:00.57]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.57]         D:\dev\Pokemon\tests\LivingEmerald.Tests\EffectsTests.cs(83,0): at LivingEmerald.Tests.EffectsTests.SpawnAndImpactMetadataDescribeSameActualProjectile()&#xD;
+[xUnit.net 00:00:00.57]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.57]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.57]       System.Exception : Expected actual impact&#xD;
+[xUnit.net 00:00:00.57]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.57]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(31,0): at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot)&#xD;
+[xUnit.net 00:00:00.57]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(100,0): at LivingEmerald.Tests.ImpactTests.HitstopFreezesCombatTimersProjectilesAndCommittedActionsThenResumes()&#xD;
+[xUnit.net 00:00:00.57]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.57]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.58]       System.Exception : Expected actual impact&#xD;
+[xUnit.net 00:00:00.58]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.58]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(31,0): at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot)&#xD;
+[xUnit.net 00:00:00.58]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(146,0): at LivingEmerald.Tests.ImpactTests.LethalDamageReportsOnlyLostHpAndFinishedBattleCannotMoveOrHitAgain()&#xD;
+[xUnit.net 00:00:00.58]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.58]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.59]       Assert.Equal() Failure: Values are not within 3 decimal places&#xD;
+[xUnit.net 00:00:00.59]       Expected: 200 (rounded from 200)&#xD;
+[xUnit.net 00:00:00.59]       Actual:   217,087 (rounded from 217,086761)&#xD;
+[xUnit.net 00:00:00.59]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.59]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(196,0): at LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(Int32 slot)&#xD;
+[xUnit.net 00:00:00.59]            at InvokeStub_ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.59]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.59]       Assert.Equal() Failure: Values are not within 3 decimal places&#xD;
+[xUnit.net 00:00:00.59]       Expected: 200 (rounded from 200)&#xD;
+[xUnit.net 00:00:00.59]       Actual:   213,64 (rounded from 213,640076)&#xD;
+[xUnit.net 00:00:00.59]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.59]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(196,0): at LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(Int32 slot)&#xD;
+[xUnit.net 00:00:00.59]            at InvokeStub_ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.59]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.60]       Assert.True() Failure&#xD;
+[xUnit.net 00:00:00.60]       Expected: True&#xD;
+[xUnit.net 00:00:00.60]       Actual:   False&#xD;
+[xUnit.net 00:00:00.60]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.60]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(66,0): at LivingEmerald.Tests.ManualControlTests.ManualCollisionStopsAtObstaclesAndOtherFighter()&#xD;
+[xUnit.net 00:00:00.60]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.60]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.64]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.64]       Expected: &lt;200. 150&gt;&#xD;
+[xUnit.net 00:00:00.64]       Actual:   &lt;213,64008. 150&gt;&#xD;
+[xUnit.net 00:00:00.64]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.64]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(89,0): at LivingEmerald.Tests.ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(Int32 slot)&#xD;
+[xUnit.net 00:00:00.64]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.64]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.64]       System.Exception : Expected actual impact&#xD;
+[xUnit.net 00:00:00.64]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.64]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(31,0): at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot)&#xD;
+[xUnit.net 00:00:00.64]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(53,0): at LivingEmerald.Tests.ImpactTests.PerMoveConfigurationChangesOnlyImpulseStrength()&#xD;
+[xUnit.net 00:00:00.64]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.64]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.64]       Assert.Equal() Failure: Values differ&#xD;
+[xUnit.net 00:00:00.64]       Expected: &lt;200. 150&gt;&#xD;
+[xUnit.net 00:00:00.64]       Actual:   &lt;217,08676. 150&gt;&#xD;
+[xUnit.net 00:00:00.64]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.64]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ManualControlTests.cs(89,0): at LivingEmerald.Tests.ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(Int32 slot)&#xD;
+[xUnit.net 00:00:00.64]            at InvokeStub_ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.64]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.67]       System.Exception : Expected actual impact&#xD;
+[xUnit.net 00:00:00.67]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.67]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(31,0): at LivingEmerald.Tests.ImpactTests.Hit(Battle b, Int32 slot)&#xD;
+[xUnit.net 00:00:00.67]         D:\dev\Pokemon\tests\LivingEmerald.Tests\ImpactTests.cs(157,0): at LivingEmerald.Tests.ImpactTests.ResetClearsAllImpactStateAndPresentation()&#xD;
+[xUnit.net 00:00:00.67]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.67]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.74]   Finished:    LivingEmerald.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3284945-03:00">
+        <Text>[xUnit.net 00:00:00.52]     LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(ms: 17, frames: 1) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3445264-03:00">
+        <Text>[xUnit.net 00:00:00.54]     LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(ms: 33, frames: 2) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3451970-03:00">
+        <Text>[xUnit.net 00:00:00.54]     LivingEmerald.Tests.CombatTests.PhysicalDashRequiresContact [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3458265-03:00">
+        <Text>[xUnit.net 00:00:00.54]     LivingEmerald.Tests.ImpactTests.HitstopUsesBoundedWholeUpdates(ms: 50, frames: 3) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3515732-03:00">
+        <Text>[xUnit.net 00:00:00.54]     LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(state: Preparing) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3516487-03:00">
+        <Text>[xUnit.net 00:00:00.54]     LivingEmerald.Tests.VisualRegressionTests.OriginalCombatReplayRemainsUnchanged [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3528842-03:00">
+        <Text>[xUnit.net 00:00:00.54]     LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(state: Recovering) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3539345-03:00">
+        <Text>[xUnit.net 00:00:00.55]     LivingEmerald.Tests.ManualControlTests.ToggleAndMovementCannotCancelCommittedPhase(state: Executing) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3595706-03:00">
+        <Text>[xUnit.net 00:00:00.55]     LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 192, y: 192, dx: 1, dy: 1) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3596366-03:00">
+        <Text>[xUnit.net 00:00:00.55]     LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 8, y: 8, dx: -1, dy: -1) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3644271-03:00">
+        <Text>[xUnit.net 00:00:00.55]     LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 192, y: 8, dx: 1, dy: -1) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3644941-03:00">
+        <Text>[xUnit.net 00:00:00.55]     LivingEmerald.Tests.ManualControlTests.AutonomousNavigationFindsSpaceInsteadOfPressingCorner(x: 8, y: 192, dx: -1, dy: 1) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3757883-03:00">
+        <Text>[xUnit.net 00:00:00.57]     LivingEmerald.Tests.EffectsTests.SpawnAndImpactMetadataDescribeSameActualProjectile [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3758964-03:00">
+        <Text>[xUnit.net 00:00:00.57]     LivingEmerald.Tests.ImpactTests.HitstopFreezesCombatTimersProjectilesAndCommittedActionsThenResumes [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3879012-03:00">
+        <Text>[xUnit.net 00:00:00.58]     LivingEmerald.Tests.ImpactTests.LethalDamageReportsOnlyLostHpAndFinishedBattleCannotMoveOrHitAgain [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3951103-03:00">
+        <Text>[xUnit.net 00:00:00.59]     LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(slot: 2) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.3992416-03:00">
+        <Text>[xUnit.net 00:00:00.59]     LivingEmerald.Tests.ManualControlTests.MouseAimIsCapturedAtOrderAndIndependentOfMovement(slot: 1) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.4046141-03:00">
+        <Text>[xUnit.net 00:00:00.60]     LivingEmerald.Tests.ManualControlTests.ManualCollisionStopsAtObstaclesAndOtherFighter [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.4497430-03:00">
+        <Text>[xUnit.net 00:00:00.64]     LivingEmerald.Tests.ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(slot: 1) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.4502972-03:00">
+        <Text>[xUnit.net 00:00:00.64]     LivingEmerald.Tests.ImpactTests.PerMoveConfigurationChangesOnlyImpulseStrength [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.4515980-03:00">
+        <Text>[xUnit.net 00:00:00.64]     LivingEmerald.Tests.ManualControlTests.ManualProjectilesKeepFacingAtCommitAndCanMiss(slot: 2) [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="ISRAEL" outcome="Error" timestamp="2026-12-10T16:53:41.4746851-03:00">
+        <Text>[xUnit.net 00:00:00.67]     LivingEmerald.Tests.ImpactTests.ResetClearsAllImpactStateAndPresentation [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

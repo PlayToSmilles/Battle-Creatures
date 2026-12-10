@@ -1,0 +1,398 @@
+{
+  "backend": "MonoGame DesktopGL",
+  "sdk": "10.0.10",
+  "frames": 1801,
+  "elapsed": 30.016264,
+  "battleFinished": false,
+  "playerHP": 117,
+  "enemyHP": 160,
+  "Hits": 8,
+  "Misses": 9,
+  "playerTravel": 876.9459,
+  "enemyTravel": 519.7807,
+  "resets": 0,
+  "playerPP": [
+    35,
+    25,
+    10,
+    40
+  ],
+  "orderedSlots": [],
+  "eventCounts": {
+    "prepare": 18,
+    "launch": 9,
+    "hit": 8,
+    "wave": 3,
+    "miss": 9
+  },
+  "mudkipAnimations": [
+    "Idle",
+    "Walk",
+    "Hurt"
+  ],
+  "squirtleAnimations": [
+    "Idle",
+    "Walk",
+    "Charge",
+    "Shoot",
+    "Attack"
+  ],
+  "mudkipDirections": [
+    2,
+    1,
+    4,
+    0,
+    7,
+    3,
+    6,
+    5
+  ],
+  "squirtleDirections": [
+    6,
+    7,
+    2,
+    0,
+    1,
+    4,
+    5,
+    3
+  ],
+  "captures": [
+    "opening",
+    "launch",
+    "hit",
+    "wave"
+  ],
+  "trace": [
+    {
+      "time": 1.4166619,
+      "Kind": "prepare",
+      "Text": "Bubble",
+      "x": 396.19763,
+      "y": 168.82394
+    },
+    {
+      "time": 2.1499944,
+      "Kind": "launch",
+      "Text": "",
+      "x": 396.19763,
+      "y": 168.82394
+    },
+    {
+      "time": 2.983327,
+      "Kind": "hit",
+      "Text": "-5",
+      "x": 293.88956,
+      "y": 181.70096
+    },
+    {
+      "time": 4.0166593,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 347.61075,
+      "y": 178.93422
+    },
+    {
+      "time": 4.5999837,
+      "Kind": "hit",
+      "Text": "-8",
+      "x": 292.61285,
+      "y": 203.35603
+    },
+    {
+      "time": 5.26664,
+      "Kind": "prepare",
+      "Text": "Tail Whip",
+      "x": 305.92535,
+      "y": 198.26192
+    },
+    {
+      "time": 5.783299,
+      "Kind": "wave",
+      "Text": "Tail Whip",
+      "x": 305.92535,
+      "y": 198.26192
+    },
+    {
+      "time": 5.783299,
+      "Kind": "hit",
+      "Text": "DEFESA -",
+      "x": 283.8141,
+      "y": 241.78687
+    },
+    {
+      "time": 6.6499524,
+      "Kind": "prepare",
+      "Text": "Water Gun",
+      "x": 310.29654,
+      "y": 196.9185
+    },
+    {
+      "time": 7.2999425,
+      "Kind": "launch",
+      "Text": "",
+      "x": 310.29654,
+      "y": 196.9185
+    },
+    {
+      "time": 7.8166013,
+      "Kind": "miss",
+      "Text": "",
+      "x": 298.15195,
+      "y": 288.11328
+    },
+    {
+      "time": 8.283261,
+      "Kind": "prepare",
+      "Text": "Bubble",
+      "x": 319.5441,
+      "y": 193.92906
+    },
+    {
+      "time": 9.016583,
+      "Kind": "launch",
+      "Text": "",
+      "x": 319.5441,
+      "y": 193.92906
+    },
+    {
+      "time": 9.749906,
+      "Kind": "prepare",
+      "Text": "Water Gun",
+      "x": 319.5441,
+      "y": 193.92906
+    },
+    {
+      "time": 9.883237,
+      "Kind": "miss",
+      "Text": "",
+      "x": 338.59064,
+      "y": 284.68515
+    },
+    {
+      "time": 10.399896,
+      "Kind": "launch",
+      "Text": "",
+      "x": 319.5441,
+      "y": 193.92906
+    },
+    {
+      "time": 11.266549,
+      "Kind": "miss",
+      "Text": "",
+      "x": 427.8263,
+      "y": 287.7119
+    },
+    {
+      "time": 12.133203,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 349.98795,
+      "y": 191.02243
+    },
+    {
+      "time": 12.949857,
+      "Kind": "miss",
+      "Text": "",
+      "x": 411.31705,
+      "y": 191.7573
+    },
+    {
+      "time": 13.3831835,
+      "Kind": "prepare",
+      "Text": "Tail Whip",
+      "x": 411.31705,
+      "y": 191.7573
+    },
+    {
+      "time": 13.899842,
+      "Kind": "wave",
+      "Text": "Tail Whip",
+      "x": 411.31705,
+      "y": 191.7573
+    },
+    {
+      "time": 13.899842,
+      "Kind": "hit",
+      "Text": "DEFESA -",
+      "x": 391.64322,
+      "y": 144.0594
+    },
+    {
+      "time": 15.099824,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 396.66876,
+      "y": 178.47937
+    },
+    {
+      "time": 15.649816,
+      "Kind": "hit",
+      "Text": "-10",
+      "x": 353.7284,
+      "y": 145.13467
+    },
+    {
+      "time": 16.349806,
+      "Kind": "prepare",
+      "Text": "Water Gun",
+      "x": 366.63153,
+      "y": 146.3283
+    },
+    {
+      "time": 16.999796,
+      "Kind": "launch",
+      "Text": "",
+      "x": 366.63153,
+      "y": 146.3283
+    },
+    {
+      "time": 17.983114,
+      "Kind": "miss",
+      "Text": "",
+      "x": 213.28522,
+      "y": 198.566
+    },
+    {
+      "time": 18.23311,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 355.47797,
+      "y": 166.90744
+    },
+    {
+      "time": 18.866434,
+      "Kind": "hit",
+      "Text": "-10",
+      "x": 346.32013,
+      "y": 231.3466
+    },
+    {
+      "time": 19.483091,
+      "Kind": "prepare",
+      "Text": "Bubble",
+      "x": 333.28656,
+      "y": 220.51157
+    },
+    {
+      "time": 20.216413,
+      "Kind": "launch",
+      "Text": "",
+      "x": 333.28656,
+      "y": 220.51157
+    },
+    {
+      "time": 21.183065,
+      "Kind": "prepare",
+      "Text": "Water Gun",
+      "x": 328.45297,
+      "y": 214.15002
+    },
+    {
+      "time": 21.333063,
+      "Kind": "miss",
+      "Text": "",
+      "x": 428.41837,
+      "y": 284.64902
+    },
+    {
+      "time": 21.833055,
+      "Kind": "launch",
+      "Text": "",
+      "x": 328.45297,
+      "y": 214.15002
+    },
+    {
+      "time": 22.733042,
+      "Kind": "prepare",
+      "Text": "Tail Whip",
+      "x": 323.68405,
+      "y": 209.21771
+    },
+    {
+      "time": 22.816374,
+      "Kind": "miss",
+      "Text": "",
+      "x": 488.63165,
+      "y": 189.92612
+    },
+    {
+      "time": 23.2497,
+      "Kind": "wave",
+      "Text": "Tail Whip",
+      "x": 323.68405,
+      "y": 209.21771
+    },
+    {
+      "time": 23.2497,
+      "Kind": "hit",
+      "Text": "DEFESA -",
+      "x": 381.41336,
+      "y": 158.24498
+    },
+    {
+      "time": 24.31635,
+      "Kind": "prepare",
+      "Text": "Water Gun",
+      "x": 313.73212,
+      "y": 203.57596
+    },
+    {
+      "time": 24.966341,
+      "Kind": "launch",
+      "Text": "",
+      "x": 313.73212,
+      "y": 203.57596
+    },
+    {
+      "time": 25.782995,
+      "Kind": "miss",
+      "Text": "",
+      "x": 382.10165,
+      "y": 84.85568
+    },
+    {
+      "time": 26.382986,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 306.6368,
+      "y": 172.97961
+    },
+    {
+      "time": 26.949644,
+      "Kind": "hit",
+      "Text": "-10",
+      "x": 286.4026,
+      "y": 120.28214
+    },
+    {
+      "time": 27.632967,
+      "Kind": "prepare",
+      "Text": "Bubble",
+      "x": 286.74432,
+      "y": 135.05266
+    },
+    {
+      "time": 28.36629,
+      "Kind": "launch",
+      "Text": "",
+      "x": 286.74432,
+      "y": 135.05266
+    },
+    {
+      "time": 28.816282,
+      "Kind": "miss",
+      "Text": "",
+      "x": 258.28036,
+      "y": 86.7488
+    },
+    {
+      "time": 29.7996,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 259.59753,
+      "y": 131.42195
+    }
+  ],
+  "cleanExit": true
+}

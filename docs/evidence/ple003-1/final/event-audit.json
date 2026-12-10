@@ -1,0 +1,558 @@
+[
+  {
+    "scenario": "water-hit-east",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Water Gun"
+      },
+      {
+        "frame": 39,
+        "Kind": "launch",
+        "Outcome": "",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": ""
+      },
+      {
+        "frame": 62,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "-5"
+      }
+    ]
+  },
+  {
+    "scenario": "water-hit-diagonal",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Water Gun"
+      },
+      {
+        "frame": 39,
+        "Kind": "launch",
+        "Outcome": "",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": ""
+      },
+      {
+        "frame": 43,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": "-5"
+      }
+    ]
+  },
+  {
+    "scenario": "water-obstacle",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Water Gun"
+      },
+      {
+        "frame": 39,
+        "Kind": "launch",
+        "Outcome": "",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": ""
+      },
+      {
+        "frame": 47,
+        "Kind": "miss",
+        "Outcome": "obstacle",
+        "bodyFrame": 6,
+        "hitFrame": 4,
+        "Text": ""
+      }
+    ]
+  },
+  {
+    "scenario": "water-expire",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Water Gun"
+      },
+      {
+        "frame": 39,
+        "Kind": "launch",
+        "Outcome": "",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": ""
+      },
+      {
+        "frame": 98,
+        "Kind": "miss",
+        "Outcome": "expired",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": ""
+      }
+    ]
+  },
+  {
+    "scenario": "bubble-hit",
+    "events": [
+      {
+        "frame": 85,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Bubble"
+      },
+      {
+        "frame": 129,
+        "Kind": "launch",
+        "Outcome": "",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": ""
+      },
+      {
+        "frame": 156,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "bodyFrame": 1,
+        "hitFrame": 4,
+        "Text": "-5"
+      }
+    ]
+  },
+  {
+    "scenario": "bubble-diagonal",
+    "events": [
+      {
+        "frame": 85,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Bubble"
+      },
+      {
+        "frame": 129,
+        "Kind": "launch",
+        "Outcome": "",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": ""
+      },
+      {
+        "frame": 169,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "bodyFrame": 7,
+        "hitFrame": 4,
+        "Text": "-5"
+      }
+    ]
+  },
+  {
+    "scenario": "bubble-miss",
+    "events": [
+      {
+        "frame": 85,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Bubble"
+      },
+      {
+        "frame": 129,
+        "Kind": "launch",
+        "Outcome": "",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": ""
+      },
+      {
+        "frame": 235,
+        "Kind": "miss",
+        "Outcome": "expired",
+        "bodyFrame": 5,
+        "hitFrame": 4,
+        "Text": ""
+      }
+    ]
+  },
+  {
+    "scenario": "mud-hit-east",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Mud-Slap"
+      },
+      {
+        "frame": 37,
+        "Kind": "launch",
+        "Outcome": "",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": ""
+      },
+      {
+        "frame": 62,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "bodyFrame": 1,
+        "hitFrame": 4,
+        "Text": "-4"
+      }
+    ]
+  },
+  {
+    "scenario": "mud-diagonal",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Mud-Slap"
+      },
+      {
+        "frame": 37,
+        "Kind": "launch",
+        "Outcome": "",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": ""
+      },
+      {
+        "frame": 41,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": "-4"
+      }
+    ]
+  },
+  {
+    "scenario": "mud-obstacle",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Mud-Slap"
+      },
+      {
+        "frame": 37,
+        "Kind": "launch",
+        "Outcome": "",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": ""
+      },
+      {
+        "frame": 47,
+        "Kind": "miss",
+        "Outcome": "obstacle",
+        "bodyFrame": 7,
+        "hitFrame": 4,
+        "Text": ""
+      }
+    ]
+  },
+  {
+    "scenario": "mud-expire",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Mud-Slap"
+      },
+      {
+        "frame": 37,
+        "Kind": "launch",
+        "Outcome": "",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": ""
+      },
+      {
+        "frame": 97,
+        "Kind": "miss",
+        "Outcome": "expired",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": ""
+      }
+    ]
+  },
+  {
+    "scenario": "tackle-hit",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Tackle"
+      },
+      {
+        "frame": 33,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": "-8"
+      }
+    ]
+  },
+  {
+    "scenario": "tackle-diagonal",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Tackle"
+      },
+      {
+        "frame": 33,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "bodyFrame": 4,
+        "hitFrame": 4,
+        "Text": "-8"
+      }
+    ]
+  },
+  {
+    "scenario": "tackle-miss",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": "Tackle"
+      },
+      {
+        "frame": 50,
+        "Kind": "miss",
+        "Outcome": "miss",
+        "bodyFrame": 0,
+        "hitFrame": 4,
+        "Text": ""
+      }
+    ]
+  },
+  {
+    "scenario": "growl-hit",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 5,
+        "Text": "Growl"
+      },
+      {
+        "frame": 30,
+        "Kind": "wave",
+        "Outcome": "",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": "Growl"
+      },
+      {
+        "frame": 30,
+        "Kind": "hit",
+        "Outcome": "attribute",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": "ATAQUE -"
+      }
+    ]
+  },
+  {
+    "scenario": "growl-diagonal",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 5,
+        "Text": "Growl"
+      },
+      {
+        "frame": 30,
+        "Kind": "wave",
+        "Outcome": "",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": "Growl"
+      },
+      {
+        "frame": 30,
+        "Kind": "hit",
+        "Outcome": "attribute",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": "ATAQUE -"
+      }
+    ]
+  },
+  {
+    "scenario": "growl-miss",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 5,
+        "Text": "Growl"
+      },
+      {
+        "frame": 30,
+        "Kind": "wave",
+        "Outcome": "",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": "Growl"
+      },
+      {
+        "frame": 30,
+        "Kind": "miss",
+        "Outcome": "range",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": ""
+      }
+    ]
+  },
+  {
+    "scenario": "tail-hit",
+    "events": [
+      {
+        "frame": 85,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 5,
+        "Text": "Tail Whip"
+      },
+      {
+        "frame": 116,
+        "Kind": "wave",
+        "Outcome": "",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": "Tail Whip"
+      },
+      {
+        "frame": 116,
+        "Kind": "hit",
+        "Outcome": "attribute",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": "DEFESA -"
+      }
+    ]
+  },
+  {
+    "scenario": "tail-diagonal",
+    "events": [
+      {
+        "frame": 85,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 5,
+        "Text": "Tail Whip"
+      },
+      {
+        "frame": 116,
+        "Kind": "wave",
+        "Outcome": "",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": "Tail Whip"
+      },
+      {
+        "frame": 116,
+        "Kind": "hit",
+        "Outcome": "attribute",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": "DEFESA -"
+      }
+    ]
+  },
+  {
+    "scenario": "tail-miss",
+    "events": [
+      {
+        "frame": 85,
+        "Kind": "prepare",
+        "Outcome": "",
+        "bodyFrame": 0,
+        "hitFrame": 5,
+        "Text": "Tail Whip"
+      },
+      {
+        "frame": 116,
+        "Kind": "wave",
+        "Outcome": "",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": "Tail Whip"
+      },
+      {
+        "frame": 116,
+        "Kind": "miss",
+        "Outcome": "range",
+        "bodyFrame": 5,
+        "hitFrame": 5,
+        "Text": ""
+      }
+    ]
+  }
+]

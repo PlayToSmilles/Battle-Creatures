@@ -1,0 +1,326 @@
+[
+  {
+    "scenario": "water-retreat",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 39,
+        "Kind": "launch",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 65,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "HpLost": 5,
+        "TargetId": "0007"
+      }
+    ]
+  },
+  {
+    "scenario": "water-strafe",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 39,
+        "Kind": "launch",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 64,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "HpLost": 5,
+        "TargetId": "0007"
+      }
+    ]
+  },
+  {
+    "scenario": "mud-diagonal",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 37,
+        "Kind": "launch",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 75,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "HpLost": 4,
+        "TargetId": "0007"
+      }
+    ]
+  },
+  {
+    "scenario": "growl-running",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 30,
+        "Kind": "wave",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 30,
+        "Kind": "hit",
+        "Outcome": "attribute",
+        "HpLost": 0,
+        "TargetId": "0007"
+      }
+    ]
+  },
+  {
+    "scenario": "tackle-input",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 33,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "HpLost": 8,
+        "TargetId": "0007"
+      }
+    ]
+  },
+  {
+    "scenario": "bubble-moving",
+    "events": [
+      {
+        "frame": 85,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 129,
+        "Kind": "launch",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 161,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "HpLost": 5,
+        "TargetId": "0258"
+      }
+    ]
+  },
+  {
+    "scenario": "tail-reposition",
+    "events": [
+      {
+        "frame": 85,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 116,
+        "Kind": "wave",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 116,
+        "Kind": "hit",
+        "Outcome": "attribute",
+        "HpLost": 0,
+        "TargetId": "0258"
+      }
+    ]
+  },
+  {
+    "scenario": "obstacle-executing",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 39,
+        "Kind": "launch",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 98,
+        "Kind": "miss",
+        "Outcome": "expired",
+        "HpLost": null,
+        "TargetId": ""
+      }
+    ]
+  },
+  {
+    "scenario": "knockback-action",
+    "events": [
+      {
+        "frame": 140,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 170,
+        "Kind": "wave",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 170,
+        "Kind": "hit",
+        "Outcome": "attribute",
+        "HpLost": 0,
+        "TargetId": "0007"
+      }
+    ]
+  },
+  {
+    "scenario": "hitstop-moving",
+    "events": [
+      {
+        "frame": 140,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 169,
+        "Kind": "wave",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 169,
+        "Kind": "hit",
+        "Outcome": "attribute",
+        "HpLost": 0,
+        "TargetId": "0007"
+      }
+    ]
+  },
+  {
+    "scenario": "recovery-facing",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 39,
+        "Kind": "launch",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 69,
+        "Kind": "hit",
+        "Outcome": "pokemon",
+        "HpLost": 5,
+        "TargetId": "0007"
+      }
+    ]
+  },
+  {
+    "scenario": "autonomous-mudkip",
+    "events": [
+      {
+        "frame": 49,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 87,
+        "Kind": "launch",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 146,
+        "Kind": "miss",
+        "Outcome": "expired",
+        "HpLost": null,
+        "TargetId": ""
+      }
+    ]
+  },
+  {
+    "scenario": "reset-action",
+    "events": [
+      {
+        "frame": 1,
+        "Kind": "prepare",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      },
+      {
+        "frame": 39,
+        "Kind": "launch",
+        "Outcome": "",
+        "HpLost": null,
+        "TargetId": ""
+      }
+    ]
+  }
+]

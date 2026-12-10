@@ -1,0 +1,22 @@
+  Determinando os projetos a serem restaurados...
+  Todos os projetos estão atualizados para restauração.
+  LivingEmerald.Core -> D:\dev\Pokemon\src\LivingEmerald.Core\bin\Release\net10.0\LivingEmerald.Core.dll
+  LivingEmerald.Tests -> D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll
+Execução de teste para D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll (.NETCoreApp,Version=v10.0)
+1 arquivos de teste no total corresponderam ao padrão especificado.
+D:\dev\Pokemon\tests\LivingEmerald.Tests\bin\Release\net10.0\LivingEmerald.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.10)
+[xUnit.net 00:00:00.09]   Discovering: LivingEmerald.Tests
+[xUnit.net 00:00:00.14]   Discovered:  LivingEmerald.Tests
+[xUnit.net 00:00:00.16]   Starting:    LivingEmerald.Tests
+[xUnit.net 00:00:00.30]   Finished:    LivingEmerald.Tests
+  Aprovado LivingEmerald.Tests.CombatTests.ActualPrototypeMapAllowsVictoryWithOrdinaryOrders [100 ms]
+  Mensagens de saída padrão:
+ 1,0,2: 32/0; 0,1,2: 42/0; 3,0,1,2: 28/0; 2,0,1: 42/0
+
+
+
+Execução de Teste Bem-sucedida.
+Total de testes: 1
+     Aprovados: 1
+Tempo total: 0,8293 Segundos

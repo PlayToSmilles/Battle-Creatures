@@ -1,0 +1,230 @@
+[
+  {
+    "name": "Aqua_Tail_Splash.None.png",
+    "type": "file",
+    "path": "Particle/Aqua_Tail_Splash.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Aqua_Tail_Splash.None.png"
+  },
+  {
+    "name": "Attack_Order_Dust.Flip.png",
+    "type": "file",
+    "path": "Particle/Attack_Order_Dust.Flip.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Attack_Order_Dust.Flip.png"
+  },
+  {
+    "name": "Brine_Splashes.None.png",
+    "type": "file",
+    "path": "Particle/Brine_Splashes.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Brine_Splashes.None.png"
+  },
+  {
+    "name": "Bubble_Clump_Green.None.png",
+    "type": "file",
+    "path": "Particle/Bubble_Clump_Green.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Bubble_Clump_Green.None.png"
+  },
+  {
+    "name": "Bubble_Pop_Blue.None.png",
+    "type": "file",
+    "path": "Particle/Bubble_Pop_Blue.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Bubble_Pop_Blue.None.png"
+  },
+  {
+    "name": "Bubble_Pop_Pink.None.png",
+    "type": "file",
+    "path": "Particle/Bubble_Pop_Pink.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Bubble_Pop_Pink.None.png"
+  },
+  {
+    "name": "Bubbles_Blue.None.png",
+    "type": "file",
+    "path": "Particle/Bubbles_Blue.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Bubbles_Blue.None.png"
+  },
+  {
+    "name": "Bubbles_Green.None.png",
+    "type": "file",
+    "path": "Particle/Bubbles_Green.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Bubbles_Green.None.png"
+  },
+  {
+    "name": "Bubbles_Purple.None.png",
+    "type": "file",
+    "path": "Particle/Bubbles_Purple.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Bubbles_Purple.None.png"
+  },
+  {
+    "name": "Bubbles_White.None.png",
+    "type": "file",
+    "path": "Particle/Bubbles_White.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Bubbles_White.None.png"
+  },
+  {
+    "name": "Bubbles_Yellow.None.png",
+    "type": "file",
+    "path": "Particle/Bubbles_Yellow.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Bubbles_Yellow.None.png"
+  },
+  {
+    "name": "Cross_Poison_Bubbles.None.png",
+    "type": "file",
+    "path": "Particle/Cross_Poison_Bubbles.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Cross_Poison_Bubbles.None.png"
+  },
+  {
+    "name": "Defend_Order_Dust.Flip.png",
+    "type": "file",
+    "path": "Particle/Defend_Order_Dust.Flip.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Defend_Order_Dust.Flip.png"
+  },
+  {
+    "name": "Draco_Meteor_Dust.None.png",
+    "type": "file",
+    "path": "Particle/Draco_Meteor_Dust.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Draco_Meteor_Dust.None.png"
+  },
+  {
+    "name": "Growl.Dir8.png",
+    "type": "file",
+    "path": "Particle/Growl.Dir8.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Growl.Dir8.png"
+  },
+  {
+    "name": "Heal_Order_Dust.Flip.png",
+    "type": "file",
+    "path": "Particle/Heal_Order_Dust.Flip.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Heal_Order_Dust.Flip.png"
+  },
+  {
+    "name": "Metal_Sound_Wave.Dir5.png",
+    "type": "file",
+    "path": "Particle/Metal_Sound_Wave.Dir5.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Metal_Sound_Wave.Dir5.png"
+  },
+  {
+    "name": "Mud.None.png",
+    "type": "file",
+    "path": "Particle/Mud.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Mud.None.png"
+  },
+  {
+    "name": "Mud_Bomb_Ball.None.png",
+    "type": "file",
+    "path": "Particle/Mud_Bomb_Ball.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Mud_Bomb_Ball.None.png"
+  },
+  {
+    "name": "Mud_Bomb_Hit.None.png",
+    "type": "file",
+    "path": "Particle/Mud_Bomb_Hit.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Mud_Bomb_Hit.None.png"
+  },
+  {
+    "name": "Mud_Shot_Ball.None.png",
+    "type": "file",
+    "path": "Particle/Mud_Shot_Ball.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Mud_Shot_Ball.None.png"
+  },
+  {
+    "name": "Mud_Shot_Ball_Small.None.png",
+    "type": "file",
+    "path": "Particle/Mud_Shot_Ball_Small.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Mud_Shot_Ball_Small.None.png"
+  },
+  {
+    "name": "Power_Whip_Hit_Back.None.png",
+    "type": "file",
+    "path": "Particle/Power_Whip_Hit_Back.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Power_Whip_Hit_Back.None.png"
+  },
+  {
+    "name": "Power_Whip_Hit_Front.None.png",
+    "type": "file",
+    "path": "Particle/Power_Whip_Hit_Front.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Power_Whip_Hit_Front.None.png"
+  },
+  {
+    "name": "Power_Whip_Whip.None.png",
+    "type": "file",
+    "path": "Particle/Power_Whip_Whip.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Power_Whip_Whip.None.png"
+  },
+  {
+    "name": "Punishment_Whip.None.png",
+    "type": "file",
+    "path": "Particle/Punishment_Whip.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Punishment_Whip.None.png"
+  },
+  {
+    "name": "Vacuum_Wave_Dust.None.png",
+    "type": "file",
+    "path": "Particle/Vacuum_Wave_Dust.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Vacuum_Wave_Dust.None.png"
+  },
+  {
+    "name": "Vine_Whip.Dir1.png",
+    "type": "file",
+    "path": "Particle/Vine_Whip.Dir1.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Vine_Whip.Dir1.png"
+  },
+  {
+    "name": "Vine_Whip_2.None.png",
+    "type": "file",
+    "path": "Particle/Vine_Whip_2.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Vine_Whip_2.None.png"
+  },
+  {
+    "name": "Water_Column_Ranger.None.png",
+    "type": "file",
+    "path": "Particle/Water_Column_Ranger.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Water_Column_Ranger.None.png"
+  },
+  {
+    "name": "Water_Sport.None.png",
+    "type": "file",
+    "path": "Particle/Water_Sport.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Water_Sport.None.png"
+  },
+  {
+    "name": "Water_Spout_Down.33.png",
+    "type": "file",
+    "path": "Particle/Water_Spout_Down.33.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Water_Spout_Down.33.png"
+  },
+  {
+    "name": "Water_Spout_Down_Single.None.png",
+    "type": "file",
+    "path": "Particle/Water_Spout_Down_Single.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Water_Spout_Down_Single.None.png"
+  },
+  {
+    "name": "Water_Spout_Drop.None.png",
+    "type": "file",
+    "path": "Particle/Water_Spout_Drop.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Water_Spout_Drop.None.png"
+  },
+  {
+    "name": "Water_Spout_Splash.None.png",
+    "type": "file",
+    "path": "Particle/Water_Spout_Splash.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Water_Spout_Splash.None.png"
+  },
+  {
+    "name": "Water_Spout_Up.None.png",
+    "type": "file",
+    "path": "Particle/Water_Spout_Up.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Water_Spout_Up.None.png"
+  },
+  {
+    "name": "Weather_Ball_Water.None.png",
+    "type": "file",
+    "path": "Particle/Weather_Ball_Water.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Weather_Ball_Water.None.png"
+  },
+  {
+    "name": "Wind_Bubbles.None.png",
+    "type": "file",
+    "path": "Particle/Wind_Bubbles.None.png",
+    "download_url": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Wind_Bubbles.None.png"
+  }
+]

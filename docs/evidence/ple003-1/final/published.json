@@ -1,0 +1,432 @@
+{
+  "backend": "MonoGame DesktopGL",
+  "sdk": "10.0.10",
+  "frames": 721,
+  "elapsed": 12.016538,
+  "battleFinished": false,
+  "playerHP": 127,
+  "enemyHP": 114,
+  "Hits": 13,
+  "Misses": 1,
+  "playerTravel": 211.93057,
+  "enemyTravel": 102.77387,
+  "resets": 0,
+  "manualTravel": 0,
+  "autonomousTravel": 211.93057,
+  "manualInputFrames": 0,
+  "mouseAimFrames": 0,
+  "controlChanges": 0,
+  "controlModes": [
+    "Autonomous"
+  ],
+  "observedInputs": [],
+  "controlMode": "Autonomous",
+  "pendingControlMode": null,
+  "playerX": 254.12177,
+  "playerY": 113.306816,
+  "enemyNavigationRecoveries": 0,
+  "visualBursts": 0,
+  "visualMarks": 0,
+  "peakVisualBursts": 15,
+  "peakVisualMarks": 1,
+  "playerPP": [
+    31,
+    23,
+    8,
+    40
+  ],
+  "orderedSlots": [
+    0,
+    1,
+    2
+  ],
+  "eventCounts": {
+    "prepare": 16,
+    "launch": 7,
+    "hit": 13,
+    "wave": 1,
+    "miss": 1
+  },
+  "mudkipAnimations": [
+    "Idle",
+    "Walk",
+    "Hurt",
+    "Charge",
+    "Attack",
+    "Shoot"
+  ],
+  "squirtleAnimations": [
+    "Idle",
+    "Walk",
+    "Charge",
+    "Shoot",
+    "Attack",
+    "Hurt"
+  ],
+  "mudkipDirections": [
+    2,
+    4,
+    5,
+    3
+  ],
+  "squirtleDirections": [
+    6,
+    7,
+    4,
+    1,
+    0,
+    2
+  ],
+  "captures": [
+    "opening",
+    "launch",
+    "hit",
+    "wave"
+  ],
+  "trace": [
+    {
+      "time": 1.4166619,
+      "Kind": "prepare",
+      "Text": "Bubble",
+      "x": 295.26282,
+      "y": 131.88705,
+      "playerAimX": 0,
+      "playerAimY": 0
+    },
+    {
+      "time": 2.1499944,
+      "Kind": "launch",
+      "Text": "",
+      "x": 295.26282,
+      "y": 131.88705,
+      "playerAimX": 0,
+      "playerAimY": 0
+    },
+    {
+      "time": 2.4833274,
+      "Kind": "hit",
+      "Text": "-5",
+      "x": 236.12607,
+      "y": 135.26208,
+      "playerAimX": 0,
+      "playerAimY": 0
+    },
+    {
+      "time": 2.9166603,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 293.8443,
+      "y": 131.51443,
+      "playerAimX": 0,
+      "playerAimY": 0
+    },
+    {
+      "time": 2.933327,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 241.72101,
+      "y": 117.82318,
+      "playerAimX": 0.96719044,
+      "playerAimY": 0.25405246
+    },
+    {
+      "time": 3.3999932,
+      "Kind": "hit",
+      "Text": "-8",
+      "x": 258.40497,
+      "y": 122.69249,
+      "playerAimX": 0.96719044,
+      "playerAimY": 0.25405246
+    },
+    {
+      "time": 3.4666598,
+      "Kind": "hit",
+      "Text": "-8",
+      "x": 275.3067,
+      "y": 122.749626,
+      "playerAimX": 0.96719044,
+      "playerAimY": 0.25405246
+    },
+    {
+      "time": 4.1833234,
+      "Kind": "prepare",
+      "Text": "Water Gun",
+      "x": 278.79633,
+      "y": 136.32669,
+      "playerAimX": -0.52096826,
+      "playerAimY": -0.853576
+    },
+    {
+      "time": 4.3833203,
+      "Kind": "prepare",
+      "Text": "Tail Whip",
+      "x": 266.0135,
+      "y": 108.501816,
+      "playerAimX": -0.52096826,
+      "playerAimY": -0.853576
+    },
+    {
+      "time": 4.816647,
+      "Kind": "launch",
+      "Text": "",
+      "x": 278.79633,
+      "y": 136.32669,
+      "playerAimX": -0.52096826,
+      "playerAimY": -0.853576
+    },
+    {
+      "time": 4.8666463,
+      "Kind": "hit",
+      "Text": "-5",
+      "x": 266.0135,
+      "y": 108.501816,
+      "playerAimX": -0.52096826,
+      "playerAimY": -0.853576
+    },
+    {
+      "time": 4.899979,
+      "Kind": "wave",
+      "Text": "Tail Whip",
+      "x": 266.0135,
+      "y": 108.501816,
+      "playerAimX": -0.52096826,
+      "playerAimY": -0.853576
+    },
+    {
+      "time": 4.899979,
+      "Kind": "hit",
+      "Text": "DEFESA -",
+      "x": 278.79633,
+      "y": 136.32669,
+      "playerAimX": -0.52096826,
+      "playerAimY": -0.853576
+    },
+    {
+      "time": 5.533303,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 278.79633,
+      "y": 136.32669,
+      "playerAimX": -0.417458,
+      "playerAimY": -0.9086963
+    },
+    {
+      "time": 5.7666326,
+      "Kind": "prepare",
+      "Text": "Water Gun",
+      "x": 266.49213,
+      "y": 103.952866,
+      "playerAimX": -0.417458,
+      "playerAimY": -0.9086963
+    },
+    {
+      "time": 6.066628,
+      "Kind": "hit",
+      "Text": "-8",
+      "x": 266.49213,
+      "y": 103.952866,
+      "playerAimX": -0.417458,
+      "playerAimY": -0.9086963
+    },
+    {
+      "time": 6.4166226,
+      "Kind": "launch",
+      "Text": "",
+      "x": 266.49213,
+      "y": 103.952866,
+      "playerAimX": -0.417458,
+      "playerAimY": -0.9086963
+    },
+    {
+      "time": 6.7832837,
+      "Kind": "prepare",
+      "Text": "Mud-Slap",
+      "x": 248.392,
+      "y": 103.2351,
+      "playerAimX": 0.9992146,
+      "playerAimY": 0.039624143
+    },
+    {
+      "time": 6.999947,
+      "Kind": "miss",
+      "Text": "",
+      "x": 302.28592,
+      "y": 198.12991,
+      "playerAimX": 0.9992146,
+      "playerAimY": 0.039624143
+    },
+    {
+      "time": 7.3832746,
+      "Kind": "launch",
+      "Text": "",
+      "x": 248.392,
+      "y": 103.2351,
+      "playerAimX": 0.9992146,
+      "playerAimY": 0.039624143
+    },
+    {
+      "time": 7.3832746,
+      "Kind": "hit",
+      "Text": "-4",
+      "x": 266.49213,
+      "y": 103.952866,
+      "playerAimX": 0.9992146,
+      "playerAimY": 0.039624143
+    },
+    {
+      "time": 7.399941,
+      "Kind": "prepare",
+      "Text": "Bubble",
+      "x": 266.49213,
+      "y": 103.952866,
+      "playerAimX": 0.9992146,
+      "playerAimY": 0.039624143
+    },
+    {
+      "time": 8.099931,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 248.392,
+      "y": 103.2351,
+      "playerAimX": 0.9992146,
+      "playerAimY": 0.039624143
+    },
+    {
+      "time": 8.133264,
+      "Kind": "launch",
+      "Text": "",
+      "x": 266.49213,
+      "y": 103.952866,
+      "playerAimX": 0.9992146,
+      "playerAimY": 0.039624143
+    },
+    {
+      "time": 8.133264,
+      "Kind": "hit",
+      "Text": "-5",
+      "x": 248.392,
+      "y": 103.2351,
+      "playerAimX": 0.9992146,
+      "playerAimY": 0.039624143
+    },
+    {
+      "time": 8.633256,
+      "Kind": "hit",
+      "Text": "-8",
+      "x": 266.49213,
+      "y": 103.952866,
+      "playerAimX": 0.9992146,
+      "playerAimY": 0.039624143
+    },
+    {
+      "time": 8.866586,
+      "Kind": "prepare",
+      "Text": "Water Gun",
+      "x": 266.49213,
+      "y": 103.952866,
+      "playerAimX": 0.9992146,
+      "playerAimY": 0.039624143
+    },
+    {
+      "time": 9.349912,
+      "Kind": "prepare",
+      "Text": "Water Gun",
+      "x": 250.30716,
+      "y": 106.12093,
+      "playerAimX": 0.99114686,
+      "playerAimY": -0.13276973
+    },
+    {
+      "time": 9.516576,
+      "Kind": "launch",
+      "Text": "",
+      "x": 266.49213,
+      "y": 103.952866,
+      "playerAimX": 0.99114686,
+      "playerAimY": -0.13276973
+    },
+    {
+      "time": 9.516576,
+      "Kind": "hit",
+      "Text": "-5",
+      "x": 250.30716,
+      "y": 106.12093,
+      "playerAimX": 0.99114686,
+      "playerAimY": -0.13276973
+    },
+    {
+      "time": 9.983235,
+      "Kind": "launch",
+      "Text": "",
+      "x": 250.30716,
+      "y": 106.12093,
+      "playerAimX": 0.99114686,
+      "playerAimY": -0.13276973
+    },
+    {
+      "time": 9.983235,
+      "Kind": "hit",
+      "Text": "-5",
+      "x": 266.49213,
+      "y": 103.952866,
+      "playerAimX": 0.99114686,
+      "playerAimY": -0.13276973
+    },
+    {
+      "time": 10.56656,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 275.45444,
+      "y": 108.61421,
+      "playerAimX": 0.99114686,
+      "playerAimY": -0.13276973
+    },
+    {
+      "time": 10.699891,
+      "Kind": "prepare",
+      "Text": "Tackle",
+      "x": 250.30716,
+      "y": 106.12093,
+      "playerAimX": 0.9951209,
+      "playerAimY": 0.0986633
+    },
+    {
+      "time": 11.166551,
+      "Kind": "hit",
+      "Text": "-10",
+      "x": 252.21446,
+      "y": 108.011955,
+      "playerAimX": 0.9951209,
+      "playerAimY": 0.0986633
+    },
+    {
+      "time": 11.233216,
+      "Kind": "hit",
+      "Text": "-8",
+      "x": 267.82516,
+      "y": 102.56294,
+      "playerAimX": 0.9951209,
+      "playerAimY": 0.0986633
+    },
+    {
+      "time": 11.949872,
+      "Kind": "prepare",
+      "Text": "Mud-Slap",
+      "x": 254.12177,
+      "y": 113.306816,
+      "playerAimX": 0.8502444,
+      "playerAimY": -0.52638805
+    },
+    {
+      "time": 11.999871,
+      "Kind": "prepare",
+      "Text": "Tail Whip",
+      "x": 274.07944,
+      "y": 101.92949,
+      "playerAimX": 0.8502444,
+      "playerAimY": -0.52638805
+    }
+  ],
+  "cleanExit": true,
+  "exitReason": "smoke"
+}

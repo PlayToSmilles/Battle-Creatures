@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0</TargetFramework><ApplicationManifest>app.manifest</ApplicationManifest></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../LivingEmerald.Core/LivingEmerald.Core.csproj"/><PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.6.1"/></ItemGroup>
+  <ItemGroup><Content Include="../../assets/**/*"><Link>assets/%(RecursiveDir)%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content></ItemGroup>
+  <ItemGroup><Content Include="../../docs/CREDITS.md"><Link>CREDITS.md</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content></ItemGroup>
+</Project>

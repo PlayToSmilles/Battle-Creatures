@@ -1,0 +1,9 @@
+{
+  "assetsChecked": 46,
+  "assetMismatches": [],
+  "movesUnchanged": true,
+  "changedCore": [
+    "Battle.cs",
+    "Projectile.cs"
+  ]
+}

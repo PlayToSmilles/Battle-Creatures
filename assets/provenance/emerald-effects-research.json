@@ -1,0 +1,66 @@
+[
+  {
+    "name": "bubble.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/bubble.png"
+  },
+  {
+    "name": "bubble_burst.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/bubble_burst.png"
+  },
+  {
+    "name": "bubble_burst_2.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/bubble_burst_2.png"
+  },
+  {
+    "name": "mud_sand.pal",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/mud_sand.pal"
+  },
+  {
+    "name": "mud_sand_0.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/mud_sand_0.png"
+  },
+  {
+    "name": "mud_sand_1.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/mud_sand_1.png"
+  },
+  {
+    "name": "mud_unk.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/mud_unk.png"
+  },
+  {
+    "name": "poison_bubble.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/poison_bubble.png"
+  },
+  {
+    "name": "small_bubbles.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/small_bubbles.png"
+  },
+  {
+    "name": "thought_bubble.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/thought_bubble.png"
+  },
+  {
+    "name": "toxic_bubble.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/toxic_bubble.png"
+  },
+  {
+    "name": "water_column.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/water_column.png"
+  },
+  {
+    "name": "water_droplet.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/water_droplet.png"
+  },
+  {
+    "name": "water_droplet_2.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/water_droplet_2.png"
+  },
+  {
+    "name": "water_impact.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/water_impact.png"
+  },
+  {
+    "name": "water_orb.png",
+    "html_url": "https://github.com/pret/pokeemerald/blob/master/graphics/battle_anims/sprites/water_orb.png"
+  }
+]

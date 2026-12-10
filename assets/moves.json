@@ -1,0 +1,167 @@
+[
+  {
+    "id": "tackle",
+    "name": "Tackle",
+    "element": "Normal",
+    "power": 40,
+    "range": 54,
+    "windup": 0.36,
+    "execution": 0.46,
+    "recovery": 0.4,
+    "cooldown": 2.2,
+    "pp": 35,
+    "category": "PhysicalDash",
+    "animation": "Attack",
+    "impact": {
+      "knockback": 12,
+      "hitstopMs": 50,
+      "flashMs": 100,
+      "shake": 1.5
+    },
+    "movement": {
+      "preparation": 0,
+      "execution": 0,
+      "recovery": 0.5
+    }
+  },
+  {
+    "id": "water-gun",
+    "name": "Water Gun",
+    "element": "Water",
+    "power": 40,
+    "range": 148,
+    "windup": 0.44,
+    "execution": 0.56,
+    "recovery": 0.32,
+    "cooldown": 2.6,
+    "pp": 25,
+    "category": "Projectile",
+    "animation": "Shoot",
+    "projectileSpeed": 150,
+    "projectileRadius": 3,
+    "impact": {
+      "knockback": 5,
+      "hitstopMs": 17,
+      "flashMs": 80,
+      "shake": 0.5
+    },
+    "movement": {
+      "preparation": 0.5,
+      "execution": 0.35,
+      "recovery": 1
+    }
+  },
+  {
+    "id": "mud-slap",
+    "name": "Mud-Slap",
+    "element": "Ground",
+    "power": 20,
+    "range": 116,
+    "windup": 0.4,
+    "execution": 0.56,
+    "recovery": 0.32,
+    "cooldown": 3.4,
+    "pp": 10,
+    "category": "Projectile",
+    "animation": "Shoot",
+    "projectileSpeed": 115,
+    "projectileRadius": 4,
+    "debuff": "Speed",
+    "debuffDuration": 3,
+    "debuffMultiplier": 0.7,
+    "impact": {
+      "knockback": 7,
+      "hitstopMs": 33,
+      "flashMs": 90,
+      "shake": 1
+    },
+    "movement": {
+      "preparation": 0.6,
+      "execution": 0.5,
+      "recovery": 1
+    }
+  },
+  {
+    "id": "growl",
+    "name": "Growl",
+    "element": "Normal",
+    "power": 0,
+    "range": 94,
+    "windup": 0.3,
+    "execution": 0.55,
+    "recovery": 0.3,
+    "cooldown": 5,
+    "pp": 40,
+    "category": "Attribute",
+    "animation": "Charge",
+    "debuff": "Attack",
+    "debuffDuration": 7,
+    "debuffMultiplier": 0.7,
+    "impact": {
+      "knockback": 0,
+      "hitstopMs": 0,
+      "flashMs": 0,
+      "shake": 0
+    },
+    "movement": {
+      "preparation": 1,
+      "execution": 1,
+      "recovery": 1
+    }
+  },
+  {
+    "id": "bubble",
+    "name": "Bubble",
+    "element": "Water",
+    "power": 40,
+    "range": 156,
+    "windup": 0.52,
+    "execution": 0.56,
+    "recovery": 0.36,
+    "cooldown": 3.2,
+    "pp": 30,
+    "category": "Projectile",
+    "animation": "Shoot",
+    "projectileSpeed": 88,
+    "projectileRadius": 6,
+    "impact": {
+      "knockback": 3,
+      "hitstopMs": 17,
+      "flashMs": 70,
+      "shake": 0
+    },
+    "movement": {
+      "preparation": 0.5,
+      "execution": 0.35,
+      "recovery": 1
+    }
+  },
+  {
+    "id": "tail-whip",
+    "name": "Tail Whip",
+    "element": "Normal",
+    "power": 0,
+    "range": 90,
+    "windup": 0.34,
+    "execution": 0.55,
+    "recovery": 0.32,
+    "cooldown": 5,
+    "pp": 30,
+    "category": "Attribute",
+    "animation": "Charge",
+    "debuff": "Defense",
+    "debuffDuration": 7,
+    "debuffMultiplier": 0.7,
+    "impact": {
+      "knockback": 0,
+      "hitstopMs": 0,
+      "flashMs": 0,
+      "shake": 0
+    },
+    "movement": {
+      "preparation": 0.75,
+      "execution": 0.5,
+      "recovery": 1
+    }
+  }
+]
