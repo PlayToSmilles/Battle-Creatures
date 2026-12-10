@@ -1,0 +1,20 @@
+[
+  {
+    "path": "assets/licenses/dotnet-10.0.10-LICENSE.txt",
+    "sha256": "D7A68596AB69B06F51CA278A6545148E4269A9381C26D597C13DF5D88E08CF5B",
+    "package": "Microsoft.NETCore.App.Runtime.win-x64",
+    "version": "10.0.10",
+    "packageUrl": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-x64/10.0.10/microsoft.netcore.app.runtime.win-x64.10.0.10.nupkg",
+    "pathInPackage": "LICENSE.TXT",
+    "scope": "Pinned .NET runtime component; not a license for game code or graphics"
+  },
+  {
+    "path": "assets/licenses/dotnet-10.0.10-THIRD-PARTY-NOTICES.txt",
+    "sha256": "6D15E10A101C6BFFF2AB4429ED061BF76C456FC4B23AD6B03E0D0F8377148A21",
+    "package": "Microsoft.NETCore.App.Runtime.win-x64",
+    "version": "10.0.10",
+    "packageUrl": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-x64/10.0.10/microsoft.netcore.app.runtime.win-x64.10.0.10.nupkg",
+    "pathInPackage": "THIRD-PARTY-NOTICES.TXT",
+    "scope": "Pinned .NET runtime component; not a license for game code or graphics"
+  }
+]

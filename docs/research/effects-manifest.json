@@ -1,0 +1,118 @@
+[
+  {
+    "name": "bubble_burst.png",
+    "repository": "pret/pokeemerald",
+    "revision": "6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516",
+    "source": "https://raw.githubusercontent.com/pret/pokeemerald/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/graphics/battle_anims/sprites/bubble_burst.png",
+    "sha256": "611B447D91D3B1FC3D4EE3280F710A0A478CAAE657E08586A01B0BBE55CDD4FF",
+    "width": 16,
+    "height": 112,
+    "colors": 3,
+    "transparentPixels": 0,
+    "runtimeAsset": false
+  },
+  {
+    "name": "bubble.png",
+    "repository": "pret/pokeemerald",
+    "revision": "6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516",
+    "source": "https://raw.githubusercontent.com/pret/pokeemerald/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/graphics/battle_anims/sprites/bubble.png",
+    "sha256": "DE27DF738F681BCF962F36DD991F95FE4099C07AD9C36DBACFA72B2C847C3900",
+    "width": 16,
+    "height": 48,
+    "colors": 4,
+    "transparentPixels": 0,
+    "runtimeAsset": false
+  },
+  {
+    "name": "mud_sand_0.png",
+    "repository": "pret/pokeemerald",
+    "revision": "6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516",
+    "source": "https://raw.githubusercontent.com/pret/pokeemerald/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/graphics/battle_anims/sprites/mud_sand_0.png",
+    "sha256": "B351C0EC5219E9BD12AB37A4CA9CCB61B5FD096F8FE0A0067F1E6877B4E2C739",
+    "width": 8,
+    "height": 8,
+    "colors": 4,
+    "transparentPixels": 0,
+    "runtimeAsset": false
+  },
+  {
+    "name": "small_bubbles.png",
+    "repository": "pret/pokeemerald",
+    "revision": "6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516",
+    "source": "https://raw.githubusercontent.com/pret/pokeemerald/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/graphics/battle_anims/sprites/small_bubbles.png",
+    "sha256": "26D441082A5BC09AC38B6D37813DF5A012464F402DC604D5276D38E8D5F2DFE2",
+    "width": 16,
+    "height": 40,
+    "colors": 6,
+    "transparentPixels": 0,
+    "runtimeAsset": false
+  },
+  {
+    "name": "water_impact.png",
+    "repository": "pret/pokeemerald",
+    "revision": "6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516",
+    "source": "https://raw.githubusercontent.com/pret/pokeemerald/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/graphics/battle_anims/sprites/water_impact.png",
+    "sha256": "6B3C7506300D794A87BBB618C97BCD9DE74B00C6C85168EF689AFCE2EAE820AF",
+    "width": 32,
+    "height": 32,
+    "colors": 5,
+    "transparentPixels": 0,
+    "runtimeAsset": false
+  },
+  {
+    "name": "Attack_Order_Dust.Flip.png",
+    "repository": "PMDCollab/RawAsset",
+    "revision": "cc5fed660939e64c0d5ea7b2379e1a656da5c701",
+    "source": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Attack_Order_Dust.Flip.png",
+    "sha256": "AA0EC8CC75008E1B250B7D5516DEBBC8CF70C785E077C145BA1EAA2B460057D3",
+    "width": 336,
+    "height": 48,
+    "colors": 6,
+    "transparentPixels": 14492,
+    "runtimeAsset": false
+  },
+  {
+    "name": "Bubble_Pop_Blue.None.png",
+    "repository": "PMDCollab/RawAsset",
+    "revision": "cc5fed660939e64c0d5ea7b2379e1a656da5c701",
+    "source": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Bubble_Pop_Blue.None.png",
+    "sha256": "468581362D497D172963FC1938A954208E0D3764852EA3ABB0DD00B73D173296",
+    "width": 312,
+    "height": 24,
+    "colors": 5,
+    "transparentPixels": 6460,
+    "runtimeAsset": false
+  },
+  {
+    "name": "Bubbles_Blue.None.png",
+    "repository": "PMDCollab/RawAsset",
+    "revision": "cc5fed660939e64c0d5ea7b2379e1a656da5c701",
+    "source": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Bubbles_Blue.None.png",
+    "sha256": "A5F94F956F2345889CED3E4FCDDB91A640C030B47CD26C944A61810F828A0937",
+    "width": 128,
+    "height": 16,
+    "colors": 5,
+    "transparentPixels": 1347,
+    "runtimeAsset": false
+  },
+  {
+    "name": "Water_Spout_Splash.None.png",
+    "repository": "PMDCollab/RawAsset",
+    "revision": "cc5fed660939e64c0d5ea7b2379e1a656da5c701",
+    "source": "https://raw.githubusercontent.com/PMDCollab/RawAsset/cc5fed660939e64c0d5ea7b2379e1a656da5c701/Particle/Water_Spout_Splash.None.png",
+    "sha256": "9EDFB7F0262F2D7E126C1323FE96873AD24B422191DF4E07E718D7ACCA5C32D0",
+    "width": 128,
+    "height": 32,
+    "colors": 5,
+    "transparentPixels": 3589,
+    "runtimeAsset": false
+  },
+  {
+    "name": "mud_sand.pal",
+    "repository": "pret/pokeemerald",
+    "revision": "6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516",
+    "source": "https://raw.githubusercontent.com/pret/pokeemerald/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/graphics/battle_anims/sprites/mud_sand.pal",
+    "sha256": "D213B85214CD8D72BDDD50E24021D629FE46727F02414840A6E9CA60F9C88D00",
+    "runtimeAsset": false
+  }
+]

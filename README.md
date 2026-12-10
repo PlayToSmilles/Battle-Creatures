@@ -40,3 +40,5 @@ A PLE-003.1 foi aprovada pelo responsável. A PLE-003.2 acrescenta knockback cur
 WASD/setas agora também permitem movimento durante ações, conforme a fase e o perfil em `assets/moves.json`. A mira permanece capturada na ordem: é possível recuar enquanto Water Gun sai para a direção oposta. Tackle bloqueia movimento voluntário na preparação/execução e mantém sua investida; a recuperação permite metade da velocidade. Manual e autônomo usam a mesma regra. Controles e HUD preservados.
 
 [Relatório PLE-003.3](docs/PLE-003.3_REPORT.md). O Developer Lab foi registrado como etapa futura PLE-003.3B no [roadmap](docs/ROADMAP.md); o painel ainda não foi implementado.
+
+[Auditoria Git Hygiene](docs/GIT_HYGIENE_REPORT.md): inventário, limpeza do índice, procedência dos assets e reprodução em clone limpo. A publicação foi autorizada após a revisão da auditoria; as evidências locais foram preservadas.

@@ -78,3 +78,36 @@ O mesmo diagnóstico real foi estendido com 13 cenários (~42 s), entradas comun
 
 Evidência definitiva em `docs/evidence/ple003-3/final/`; relatório em [PLE-003.3](PLE-003.3_REPORT.md). Nenhuma ferramenta, componente Windows ou dependência nova foi instalada. O Developer Lab é uma etapa futura, não uma opção desta versão.
 
+
+## Clone limpo e arquivos gerados — Git Hygiene
+
+Esta sequência aplica-se ao projeto com as mudanças revisadas de build/lockfiles da auditoria, cuja publicação foi autorizada após a revisão. A validação usou clone real do GitHub, checkout esparso sem docs/evidence e aplicação somente dos metadados locais propostos.
+
+Pré-requisitos: Windows x64, Git, SDK .NET 10.0.302 ou patch compatível com global.json, acesso a nuget.org no primeiro restore e GPU compatível com DesktopGL para executar. O repositório privado requer autenticação Git.
+
+```powershell
+git clone https://github.com/PlayToSmilles/Battle-Creatures.git
+Set-Location Battle-Creatures
+dotnet restore LivingEmerald.sln --locked-mode
+dotnet build LivingEmerald.sln -c Release --no-restore
+dotnet test LivingEmerald.sln -c Release --no-build --no-restore
+dotnet publish src/LivingEmerald.Game/LivingEmerald.Game.csproj -c Release -r win-x64 --self-contained true -p:RestoreLockedMode=true -o artifacts/windows
+& .\artifacts\windows\LivingEmerald.Game.exe
+```
+
+RuntimeIdentifiers=win-x64 no Directory.Build.props mantém o mesmo grafo de dependências durante restore/build/test/publicação. O ajuste não muda versões de pacotes nem jogabilidade. Atualizações deliberadas de dependências e avisos de software devem ser revisadas separadamente.
+
+Não há gráfico externo obrigatório para baixar à parte. Os sprites mínimos, XML, créditos e licenças estão em assets; URLs fixadas e SHA-256 ficam em assets/provenance/imported-assets.json. Se algum arquivo se perder, restaurar apenas sua URL individual e conferir o hash, sem importar coleções completas. A reprodução técnica não concede permissão de redistribuir os sprites oficiais: consultar CREDITS.
+
+SDK, Git e pacotes NuGet são os pré-requisitos externos. O runtime .NET entra na publicação autocontida. A auditoria também validou restore em cache NuGet isolado, sem cache HTTP global. A pesquisa não usada pelo runtime está documentada em ASSET_RESEARCH.md e research/effects-manifest.json; suas imagens não precisam ser obtidas para compilar ou executar.
+
+A política de .gitignore mantém evidências, logs, bin/obj, artifacts, TestResults, backups e dados pessoais locais. Os arquivos de docs/evidence foram retirados somente do índice mediante autorização após a auditoria, preservando as cópias locais. Os relatórios históricos permanecem versionados e suas evidências continuam no arquivo local e no commit inicial.
+
+Para recuperar as evidências históricas quando o commit estiver disponível localmente, sem reescrever o histórico:
+
+```powershell
+New-Item -ItemType Directory -Force artifacts | Out-Null
+git archive --format=zip -o artifacts/historical-evidence.zip 8997ee7 -- docs/evidence
+```
+
+Gerar novos diagnósticos com os comandos anteriores em pasta nova. Um clone superficial do commit de limpeza precisará buscar o commit histórico para acessar as evidências antigas. git clone --depth 1 permite obter o tip sem evidências; um clone completo mantém todo o histórico anterior.

@@ -4,3 +4,55 @@
 artifacts/
 TestResults/
 *.user
+
+# Local diagnostics and generated reports (keep technical stage reports in docs/).
+/docs/evidence/
+*.log
+*.trx
+*.binlog
+*.dmp
+/logs/
+/captures/
+/screenshots/
+
+# Personal IDE/OS state; shared project and editor configuration may still be tracked.
+*.suo
+*.rsuser
+*.userosscache
+*.sln.docstates
+.idea/workspace.xml
+.idea/shelf/
+.vscode/*.local.json
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Backups, merge leftovers and temporary files.
+**/backup/
+**/backups/
+*.bak
+*.tmp
+*.temp
+*.orig
+*.rej
+*~
+
+# Local runtime data and dependency caches, not game definitions/assets.
+/.local/
+/local-data/
+/saves/
+/packages/
+
+# Credentials. Keep only sanitized example/template environment files.
+.env
+.env.*
+!.env.example
+!.env.template
+/secrets/
+/credentials/
+*.pfx
+*.p12
+*.private.key
+*.private.pem
+id_rsa
+id_ed25519
