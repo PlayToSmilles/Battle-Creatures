@@ -378,6 +378,10 @@ internal sealed partial class DeveloperLabPanel
         if (speciesTab) { NavigateSpecies(step); return; }
         switch (focus)
         {
+            case Control.Value when SelectedField.Choices is {} choices:
+                ValueText = choices[Wrap(Array.IndexOf(choices, ValueText) + step, choices.Length)];
+                SetStatus("");
+                break;
             case Control.Next: SelectMove(Wrap(selectedIndex + step, original.Length)); break;
             case Control.SectionNext: SelectSection(Wrap(sectionIndex + step, sections.Length)); break;
             case Control.FieldNext: fieldIndex = Wrap(fieldIndex + step, fields.Length); break;
@@ -410,7 +414,7 @@ internal sealed partial class DeveloperLabPanel
 
     private void ReadEdit(IReadOnlySet<Keys> presses, Queue<char> text)
     {
-        if (simulationTab ? SimulationRunning || SimulationSpeciesChoice : CurrentChoice != Choice.None) return;
+        if (simulationTab ? SimulationRunning || SimulationSpeciesChoice : ValueChoice) return;
         if (presses.Contains(Keys.Back) && !text.Contains('\b')) EditBackspace();
         foreach (var character in text)
         {
@@ -510,7 +514,7 @@ internal sealed partial class DeveloperLabPanel
         if (Bounds(panel, Control.Previous).Contains(point)) return Control.Previous;
         if (Bounds(panel, Control.SectionPrevious).Contains(point)) return Control.SectionPrevious;
         if (Bounds(panel, Control.FieldPrevious).Contains(point)) return Control.FieldPrevious;
-        if (CurrentChoice != Choice.None)
+        if (ValueChoice)
         {
             if (Bounds(panel, Control.ValuePrevious).Contains(point)) return Control.ValuePrevious;
             if (Bounds(panel, Control.ValueNext).Contains(point)) return Control.ValueNext;
@@ -520,7 +524,8 @@ internal sealed partial class DeveloperLabPanel
         return Control.None;
     }
 
-    public void Draw(PixelCanvas canvas, Rectangle visible, Action<string, Rectangle> preview, MoveDefinition debugMove)
+    public void Draw(PixelCanvas canvas, Rectangle visible, Action<string, Rectangle> preview, MoveDefinition debugMove,
+        string? audioStatus = null, Battle? liveBattle = null)
     {
         var gear = Gear(visible);
         Color ink = BattlefieldView.Ink, cream = BattlefieldView.Cream, teal = BattlefieldView.Teal;
@@ -535,6 +540,13 @@ internal sealed partial class DeveloperLabPanel
         canvas.Rect(x + 4, y + 4, 3, 3, ink);
         if (!IsOpen) return;
         DrawEditor(canvas, visible, preview, debugMove);
+        if (liveBattle != null && Panel(visible).X - visible.X >= 200)
+            DrawLiveAttributes(canvas, visible, liveBattle, audioStatus);
+        else if (audioStatus != null && Panel(visible).X - visible.X >= 200)
+        {
+            canvas.Panel(visible.X + 12, visible.Y + 82, 184, 18, ink, teal);
+            canvas.Text(audioStatus, visible.X + 18, visible.Y + 87, cream);
+        }
     }
 
     private void DrawEditor(PixelCanvas canvas, Rectangle visible, Action<string, Rectangle> preview, MoveDefinition debugMove)
@@ -654,7 +666,7 @@ internal sealed partial class DeveloperLabPanel
             focus == Control.Value ? teal : cream);
         string text = DisplayValue(ValueText);
         canvas.Text(text, entry.X + 5, entry.Y + 3, cream);
-        if (CurrentChoice != Choice.None)
+        if (ValueChoice)
         {
             Button(Control.ValuePrevious, "<");
             Button(Control.ValueNext, ">");

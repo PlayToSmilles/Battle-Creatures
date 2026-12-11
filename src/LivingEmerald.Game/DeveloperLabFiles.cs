@@ -23,8 +23,11 @@ internal sealed class DeveloperLabFiles(string? directory = null)
 
     public Dictionary<string, MoveDefinition> Load() => MoveData.Load(ProfilePath);
 
-    public void Save(IEnumerable<MoveDefinition> moves) =>
+    public void Save(IEnumerable<MoveDefinition> moves)
+    {
+        if (File.Exists(ProfilePath)) MoveData.Load(ProfilePath);
         Write(ProfilePath, stream => MoveData.Write(stream, moves), path => MoveData.Load(path), overwrite: true);
+    }
 
     public string Export(IEnumerable<MoveDefinition> moves) =>
         Write(ExportPath("moves"), stream => MoveData.Write(stream, moves), path => MoveData.Load(path), overwrite: false);

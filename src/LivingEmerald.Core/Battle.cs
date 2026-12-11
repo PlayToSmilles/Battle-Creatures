@@ -31,6 +31,9 @@ public sealed class Battle
     public float HitstopRemaining { get; private set; }
     public float AdvancedTime { get; private set; }
     public bool PausedThisUpdate { get; private set; }
+    public bool CanManualDodge => ControlMode == PlayerControlMode.Manual && !Finished &&
+        HitstopRemaining <= 1e-6f && Player.Active == null && Player.PendingSlot == null &&
+        !Player.IsManualDodging && Player.KnockbackRemaining <= 0 && Player.ManualDodgeCooldown <= 0;
 
     public Battle(WorldGeometry world, Dictionary<string, MoveDefinition> moves,
         (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) player,
@@ -57,6 +60,17 @@ public sealed class Battle
     }
 
     public void SetManualMovement(Vector2 direction) => manualMovement = WorldGeometry.NormalizeMovement(direction);
+    public bool TryManualDodge()
+    {
+        if (!CanManualDodge) return false;
+        var direction = manualMovement != Vector2.Zero ? manualMovement : WorldGeometry.NormalizeMovement(Player.Facing);
+        if (direction == Vector2.Zero) return false;
+        Player.BeginManualDodge(direction);
+        Events.Add(new("dodge", Player.Position, Element.Normal, SourceId: Player.SpeciesId,
+            Direction: direction, SourceCombatantId: Player.CombatantId));
+        Message = "Esquiva!";
+        return true;
+    }
     public void SetManualAim(Vector2 direction)
     {
         var normalized = WorldGeometry.NormalizeMovement(direction);
@@ -66,7 +80,7 @@ public sealed class Battle
     public void ToggleControl()
     {
         var requested = (PendingControlMode ?? ControlMode) == PlayerControlMode.Manual ? PlayerControlMode.Autonomous : PlayerControlMode.Manual;
-        if (Player.Active != null || HitstopRemaining > 1e-6f)
+        if (Player.Active != null || Player.IsManualDodging || HitstopRemaining > 1e-6f)
         {
             PendingControlMode = requested == ControlMode ? null : requested;
             Message = PendingControlMode == null ? "Troca de controle cancelada." : "Troca agendada para apos a recuperacao.";
@@ -89,6 +103,21 @@ public sealed class Battle
     {
         Player.Velocity = Vector2.Zero;
         if (Player.Defeated) return;
+        if (Player.IsManualDodging)
+        {
+            // Clip the last update to the remaining duration; never carry unused distance past a wall.
+            float step = Math.Min(dt, Player.ManualDodgeRemaining);
+            World.MoveFighter(Player, Enemy, Player.ManualDodgeDirection,
+                ManualDodgeSettings.Distance / ManualDodgeSettings.Duration * (step / dt), dt);
+            Player.Facing = Player.ManualDodgeDirection;
+            Player.ManualDodgeRemaining = Math.Max(0, Player.ManualDodgeRemaining - dt);
+            if (Player.ManualDodgeRemaining < 1e-6f)
+            {
+                Player.ManualDodgeRemaining = 0;
+                Player.State = BrainState.Idle;
+            }
+            return;
+        }
         if (Player.Active != null)
         {
             World.MoveFighter(Player, Enemy, manualMovement, Player.MoveSpeed, dt);
@@ -103,6 +132,7 @@ public sealed class Battle
     public bool Order(int slot)
     {
         if (slot < 0 || slot >= 4 || Finished) { Message = "Batalha encerrada. R para reiniciar."; return false; }
+        if (Player.IsManualDodging) { Message = "Aguarde o fim da esquiva."; return false; }
         if (Player.Active != null) { Message = $"{Player.Name} esta executando uma ordem."; return false; }
         if (!Player.Moves[slot].Available)
         {
@@ -126,8 +156,8 @@ public sealed class Battle
         if (PausedThisUpdate) { HitstopRemaining = Math.Max(0, HitstopRemaining - dt); return; }
         AdvancedTime = dt;
         Time += dt;
-        Player.Tick(dt); Enemy.Tick(dt);
-        if (Finished) { Projectiles.Clear(); return; }
+        Player.Tick(dt, Events); Enemy.Tick(dt, Events);
+        if (Finished) { Player.CancelManualDodge(); Enemy.CancelManualDodge(); Projectiles.Clear(); return; }
         if (ControlMode == PlayerControlMode.Manual) UpdateManual(dt);
         else AutonomousController.Think(this, Player, Enemy, enemy: false, autoSelectPlayer, dt, random);
         AutonomousController.Think(this, Enemy, Player, enemy: true, autoSelect: true, dt, random);
@@ -135,9 +165,10 @@ public sealed class Battle
         if (!Finished) UpdateAction(Enemy, Player, dt);
         UpdateProjectiles(dt);
         if (!Finished) { Player.MovePush(World, Enemy, dt); Enemy.MovePush(World, Player, dt); }
-        if (PendingControlMode is { } mode && Player.Active == null) ChangeControl(mode);
+        if (PendingControlMode is { } mode && Player.Active == null && !Player.IsManualDodging) ChangeControl(mode);
         if (Finished)
         {
+            Player.CancelManualDodge(); Enemy.CancelManualDodge();
             Player.ClearPush(); Enemy.ClearPush(); Projectiles.Clear();
             Message = Enemy.Defeated ? "Vitoria! R para uma nova batalha." : "Derrota. R para tentar novamente.";
             Events.Add(new("finish", (Enemy.Defeated ? Enemy : Player).Position, Element.Normal, Message));
@@ -146,7 +177,7 @@ public sealed class Battle
 
     internal void TryStart(Fighter actor, Fighter target, Vector2? directedAim = null)
     {
-        if (actor.PendingSlot is not int index || actor.Active != null) return;
+        if (actor.PendingSlot is not int index || actor.Active != null || actor.IsManualDodging) return;
         var slot = actor.Moves[index];
         if (!slot.Available) { actor.PendingSlot = null; return; }
         if (directedAim == null && (!InRange(actor, target, slot.Definition) || !World.ClearLine(actor.Position, target.Position, 3))) return;
@@ -170,6 +201,9 @@ public sealed class Battle
             if (actor.PhaseTime >= move.Windup)
             {
                 actor.State = BrainState.Executing; actor.PhaseTime = 0;
+                if (move.Category == MoveCategory.PhysicalDash)
+                    Events.Add(new("execute", actor.Position, move.Element, MoveId: move.Id,
+                        SourceId: actor.SpeciesId, Direction: actor.Aim, SourceCombatantId: actor.CombatantId));
                 // Aim remains the visible direction chosen at preparation; no homing.
             }
             return;
@@ -278,12 +312,12 @@ public sealed class Battle
             target.Push(direction, impact.Knockback);
             HitstopRemaining = Math.Max(HitstopRemaining, impact.HitstopSeconds);
         }
-        if (!target.Defeated && move.Debuff is { } stat) target.ApplyEffect(stat, move.DebuffMultiplier, move.DebuffDuration);
+        StatChange? change = !target.Defeated && move.Debuff is { } stat
+            ? target.ApplyEffect(stat, move.StageDelta, move.DebuffDuration) : null;
         Hits++;
-        string attribute = move.Debuff switch { AttributeKind.Attack => "ATAQUE", AttributeKind.Defense => "DEFESA", _ => "VELOCIDADE" };
-        Events.Add(new("hit", target.Position, move.Element, damage > 0 ? "-" + damage : attribute + " -",
+        Events.Add(new("hit", target.Position, move.Element, damage > 0 ? "-" + damage : change?.Caption ?? "",
             move.Id, actor.SpeciesId, direction, move.Category == MoveCategory.Attribute ? "attribute" : "pokemon", shot,
-            lostHP, target.SpeciesId, move.Impact, actor.CombatantId, target.CombatantId));
+            lostHP, target.SpeciesId, move.Impact, actor.CombatantId, target.CombatantId, change));
     }
     private void Miss(Vector2 p, MoveDefinition move, Fighter actor, string outcome, Projectile? shot = null)
     {

@@ -6,7 +6,7 @@ namespace LivingEmerald.Game;
 internal sealed partial class DeveloperLabPanel
 {
     private sealed record Field(string Label, Func<MoveDefinition, string> Read,
-        Func<MoveDefinition, string, MoveDefinition> Edit, Func<MoveDefinition, bool>? Available = null)
+        Func<MoveDefinition, string, MoveDefinition> Edit, Func<MoveDefinition, bool>? Available = null, string[]? Choices = null)
     {
         public bool IsAvailable(MoveDefinition move) => Available?.Invoke(move) != false;
     }
@@ -16,10 +16,12 @@ internal sealed partial class DeveloperLabPanel
     private static readonly Section[] fieldGroups =
     [
         new("BASICOS",
-            Integer("POTENCIA", m => m.Power, (m, v) => m with { Power = v }, Damaging),
+            Integer("POTENCIA", m => m.Power, (m, v) => m with { Power = v }),
             Number("ALCANCE  PX", m => m.Range, (m, v) => m with { Range = v }),
             Integer("PP MAXIMO", m => m.PP, (m, v) => m with { PP = v }),
-            Number("RECARGA  S", m => m.Cooldown, (m, v) => m with { Cooldown = v })),
+            Number("RECARGA  S", m => m.Cooldown, (m, v) => m with { Cooldown = v }),
+            new("CATEGORIA DE DANO", m => m.DamageCategory.ToString(),
+                (m, v) => m with { DamageCategory = Enum.Parse<DamageCategory>(v) }, Choices: Enum.GetNames<DamageCategory>())),
         new("TEMPORIZACAO",
             Number("PREPARACAO  S", m => m.Windup, (m, v) => m with { Windup = v }),
             Number("EXECUCAO  S", m => m.Execution, (m, v) => m with { Execution = v }),
@@ -44,13 +46,17 @@ internal sealed partial class DeveloperLabPanel
             Number("SHAKE  PX", m => m.Impact?.Shake ?? 0,
                 (m, v) => m with { Impact = (m.Impact ?? new()) with { Shake = v } }, Damaging)),
         new("EFEITOS TEMPORARIOS",
-            Number("DURACAO  S", m => m.DebuffDuration, (m, v) => m with { DebuffDuration = v }, HasDebuff),
-            Number("MULTIPLICADOR", m => m.DebuffMultiplier, (m, v) => m with { DebuffMultiplier = v }, HasDebuff))
+            Number("DURACAO  S", m => m.DebuffDuration, (m, v) => m with { DebuffDuration = v }),
+            Integer("DELTA DE ESTAGIO", m => m.StageDelta, (m, v) => m with { StageDelta = v }),
+            new("ATRIBUTO AFETADO", m => m.Debuff?.ToString() ?? "None",
+                (m, v) => v == "None" ? m with { Debuff = null, StageDelta = 0, DebuffDuration = 0 } :
+                    m with { Debuff = Enum.Parse<AttributeKind>(v) },
+                Choices: ["None", .. Enum.GetNames<AttributeKind>()]))
     ];
 
-    private static bool Damaging(MoveDefinition move) => move.Category != MoveCategory.Attribute;
+    private static bool Damaging(MoveDefinition move) => move.DamageCategory != DamageCategory.Status;
     private static bool Projectile(MoveDefinition move) => move.Category == MoveCategory.Projectile;
-    private static bool HasDebuff(MoveDefinition move) => move.Debuff.HasValue;
+    private bool ValueChoice => speciesTab ? CurrentChoice != Choice.None : SelectedField.Choices != null;
 
     private static Field Number(string label, Func<MoveDefinition, float> read, Func<MoveDefinition, float, MoveDefinition> edit,
         Func<MoveDefinition, bool>? available = null) =>

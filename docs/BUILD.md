@@ -1,5 +1,11 @@
 # Build e execução em Windows e Linux
 
+## PLE-003.6B — Teste e perfis
+
+A publicação atual Windows fica em `artifacts/windows`. Execute `& .\artifacts\windows\LivingEmerald.Game.exe --developer-lab`; F1 abre e pausa o editor. Categoria de dano fica na aba básica; atributo, delta de estágio e duração ficam na aba de efeitos. Aplicar exige reinício explícito. A leitura lateral mostra atributos da batalha em curso, não o rascunho.
+
+Perfis antigos com `debuffMultiplier` ou sem categoria explícita são incompatíveis e permanecem preservados. Exporte os dados atuais para um novo arquivo; arquive/renomeie explicitamente o perfil antigo antes de substituir seu caminho. Não há conversão automática. O salvamento verifica o arquivo existente para impedir sobrescrita incompatível. [Relatório e controles](PLE-003.6B_REPORT.md).
+
 Para compilar, use o **SDK .NET 10.0.302** ou um patch compatível com `global.json`. A solução usa `net10.0` e **MonoGame.Framework.DesktopGL 3.8.6.1**. Os mesmos projetos compilam para Windows x64 (`win-x64`) e Linux x64 (`linux-x64`).
 
 Pacotes de teste fixados: Microsoft.NET.Test.Sdk 17.14.1, xUnit 2.9.3 e runner Visual Studio 3.1.4. Dependências transitivas e hashes estão nos `packages.lock.json`. DesktopGL traz SDL 2.32.10.2, OpenAL 1.24.3.4 e NVorbis 0.10.4 pelos pacotes MonoGame; não é preciso instalar SDL globalmente. Não se usa MGCB: PNGs são carregados diretamente, e fonte/terreno/VFX são primitivas originais.

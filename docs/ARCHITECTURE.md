@@ -1,5 +1,11 @@
 # Arquitetura
 
+## Categoria de dano e atributos — PLE-003.6B
+
+DamageCategory é independente de Element e MoveCategory. Damage consulta Fighter.Effective no impacto; StatEffect mantém estágio e um temporizador por atributo na coleção existente. Core centraliza limites, fatores e validação. HUD, Lab e diagnósticos leem essa fonte; CombatEvent transporta mudanças e expiração. Não há novo executor, sistema de movimento ou bus de eventos. O contrato rejeita multiplicadores legados e exportações do simulador usam FormatVersion 2. [Contrato e validação](PLE-003.6B_REPORT.md).
+
+## Componentes
+
 | Projeto/componente | Responsabilidade |
 |---|---|
 | `LivingEmerald.Core/Battle.cs` | Ordens, fases, contato, projéteis, eventos visuais e resultado |

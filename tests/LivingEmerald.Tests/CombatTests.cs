@@ -36,10 +36,10 @@ public sealed class CombatTests(ITestOutputHelper output)
         Assert.Equal(5, Damage.Calculate(b.Player, b.Enemy, b.Player.Moves[1].Definition));
         int normal = Damage.Calculate(b.Player, b.Enemy, b.Player.Moves[0].Definition);
         Assert.Equal(8, normal);
-        b.Enemy.ApplyEffect(AttributeKind.Defense, .5f, 4);
+        b.Enemy.ApplyEffect(AttributeKind.Defense, -2, 4);
         Assert.True(Damage.Calculate(b.Player, b.Enemy, b.Player.Moves[0].Definition) > normal);
         Assert.Equal(5, Damage.Calculate(b.Player, b.Enemy, b.Player.Moves[1].Definition));
-        b.Player.ApplyEffect(AttributeKind.Attack, .5f, 4);
+        b.Player.ApplyEffect(AttributeKind.Attack, -2, 4);
         Assert.Equal(normal, Damage.Calculate(b.Player, b.Enemy, b.Player.Moves[0].Definition));
     }
     [Fact] public void OrderDoesNotDealInstantDamageOrConsumePp()
@@ -121,18 +121,18 @@ public sealed class CombatTests(ITestOutputHelper output)
         Advance(blocked, .5f);
         Assert.Equal(160, blocked.Enemy.HP); Assert.Empty(blocked.Projectiles); Assert.Equal(1, blocked.Misses);
     }
-    [Fact] public void TemporaryAttributeEffectsExpireAndRefreshWithoutStacking()
+    [Fact] public void TemporaryAttributeStagesAccumulateAndExpire()
     {
         var b = Create();
-        b.Player.ApplyEffect(AttributeKind.Attack, .7f, 1);
-        b.Player.ApplyEffect(AttributeKind.Attack, .7f, 1);
-        Assert.Single(b.Player.Effects); Assert.Equal(.7f, b.Player.Multiplier(AttributeKind.Attack));
+        b.Player.ApplyEffect(AttributeKind.Attack, -1, 1);
+        b.Player.ApplyEffect(AttributeKind.Attack, -1, 1);
+        Assert.Single(b.Player.Effects); Assert.Equal(.5f, b.Player.Multiplier(AttributeKind.Attack));
         Advance(b, 1.2f); Assert.Equal(1, b.Player.Multiplier(AttributeKind.Attack));
     }
     [Fact] public void GrowlAndTailWhipTargetCorrespondingAttributes()
     {
         var b = Create(70); FreezeEnemy(b); b.Order(3); Advance(b, 2);
-        Assert.Equal(.7f, b.Enemy.Multiplier(AttributeKind.Attack));
+        Assert.Equal(2f / 3, b.Enemy.Multiplier(AttributeKind.Attack));
         Assert.Equal(1, b.Enemy.Multiplier(AttributeKind.Defense)); Assert.Equal(160, b.Enemy.HP);
         var whip = b.Enemy.Moves[3].Definition;
         Assert.Equal(AttributeKind.Defense, whip.Debuff);
@@ -145,7 +145,7 @@ public sealed class CombatTests(ITestOutputHelper output)
     }
     [Fact] public void ResetRestoresEntireBattle()
     {
-        var b = Create(); b.Player.TakeDamage(40); b.Player.ApplyEffect(AttributeKind.Speed, .5f, 4);
+        var b = Create(); b.Player.TakeDamage(40); b.Player.ApplyEffect(AttributeKind.Speed, -2, 4);
         b.Player.Moves[0].PP = 1; b.Player.Moves[0].Cooldown = 5;
         b.Player.Position = new(40, 40); b.Enemy.TakeDamage(10000); b.Reset();
         Assert.False(b.Finished); Assert.Equal(160, b.Player.HP); Assert.Equal(160, b.Enemy.HP);

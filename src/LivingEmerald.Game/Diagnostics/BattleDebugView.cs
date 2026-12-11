@@ -15,6 +15,8 @@ internal enum DebugLayer
 
 internal sealed class BattleDebugView(PixelCanvas canvas, int width, int height)
 {
+    internal static string AttributeReadout(Fighter actor, AttributeKind kind) => FormattableString.Invariant(
+        $"{StatEffect.Label(kind)} {actor.BaseAttribute(kind),5:0.#} {actor.Effective(kind),5:0.#} {actor.Stage(kind),3:+0;-0;0} {actor.EffectRemaining(kind),4:0.0}S");
     internal static readonly (DebugLayer Layer, string Label, Color Color)[] Options =
     [
         (DebugLayer.Fighters, "CIRCULOS DOS COMBATENTES", new(97, 233, 253)),

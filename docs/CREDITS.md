@@ -35,6 +35,12 @@ Investigação: [máscara de cor SpriteBatch](https://docs.monogame.net/api/Micr
 
 O novo código do projeto não aplica uma licença global aos recursos de terceiros. Nenhum arquivo de licença original foi alterado.
 
+## Áudio provisório original — PLE-003.5
+
+Os 13 WAVs em `assets/audio/sfx/` foram produzidos para este projeto por síntese matemática em `scripts/Generate-ProvisionalSfx.ps1`: ondas, ruído determinístico, filtros, envelopes e camadas. Não contêm amostras extraídas de jogos comerciais ou bibliotecas externas. Formato PCM mono, 16 bits, 44100 Hz. Origem, parâmetros de formato e hashes da revisão inicial estão em `assets/provenance/provisional-sfx.json`.
+
+São recursos provisórios substituíveis; a procedência dos futuros arquivos deve ser registrada ao incorporá-los ao fonte. A síntese original não altera os direitos sobre Pokémon ou outros recursos de terceiros. [Substituição e geração](PLE-003.5_REPORT.md).
+
 ## Pesquisa visual adicional — PLE-003.1
 
 Consultados seletivamente [pret/pokeemerald](https://github.com/pret/pokeemerald/tree/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/graphics/battle_anims/sprites) e [PMDCollab/RawAsset](https://github.com/PMDCollab/RawAsset/tree/cc5fed660939e64c0d5ea7b2379e1a656da5c701). Apenas nove pequenos PNGs e uma paleta foram salvos como material de pesquisa em `docs/evidence/ple003-1/research/`, com dimensões, cores, transparência e hashes. Nenhum integra `assets/` nem o pacote do jogo. Essa pasta de pesquisa contém referências externas, não arte original nem concessão de licença de redistribuição.

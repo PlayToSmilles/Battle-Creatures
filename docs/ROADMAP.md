@@ -65,6 +65,28 @@
 - [x] **PLE-003.3B.5 — Diagnóstico visual**. Camadas independentes da arena e leitura do estado de combate. Testada visualmente e aprovada pelo responsável. [Relatório](PLE-003.3B.5_REPORT.md)
 - [x] **PLE-003.3B.6 — Simulação em lote**. Executor sem renderização, métricas por combatente, espécie e golpe e exportação reproduzível em JSON. [Relatório para revisão](PLE-003.3B.6_REPORT.md)
 
+## PLE-003.4 — Esquiva manual direcional
+
+- [x] Space com direção capturada, 22 px / 0,16 s, recarga de 0,8 s e nenhuma invulnerabilidade.
+- [x] Reutilizar geometria, estados, entrada e poeira existentes; bloquear ataques durante a esquiva e interromper por knockback.
+- [x] Preservar hitstop, pausa/reinício do Developer Lab e comportamento autônomo; indicação de disponibilidade no HUD.
+- [x] Build Release, 230 testes aprovados e publicação autocontida Windows x64. [Relatório](PLE-003.4_REPORT.md)
+- [x] Aprovação técnica e visual do responsável, registrada no pedido PLE-003.5.
+
+## PLE-003.5 — Áudio e efeitos sonoros provisórios
+
+- [x] Treze WAVs originais sintetizados offline, com script reproduzível que preserva arquivos existentes por padrão.
+- [x] Consumo de CombatEvent no Game, arquivos externos substituíveis, limite de vozes e tolerância a falhas de áudio.
+- [x] Mute/volume por F2/F3/F4, disponíveis durante a pausa do Developer Lab, sem áudio nas simulações em lote.
+- [x] Build Release, 258 testes aprovados e publicação autocontida Windows x64. [Relatório e substituição dos sons](PLE-003.5_REPORT.md)
+- [x] Aprovação técnica, visual e auditiva do responsável, registrada no pedido PLE-003.6A.
+
+## PLE-003.6 — Atributos e dano
+
+- [x] **PLE-003.6A — Investigação e planejamento**, aprovada no pedido PLE-003.6B. [Diagnóstico](PLE-003.6A_REPORT.md) e [referência permanente](COMBAT_REFERENCE.md).
+- [x] **PLE-003.6B — Categoria de dano e estágios**: categorias independentes, estágios limitados, HUD/Lab e proteção de perfis antigos; 286 testes e publicação Windows Release. [Relatório](PLE-003.6B_REPORT.md).
+- [ ] Validação manual e aprovação da PLE-003.6B pelo responsável.
+
 ## Após revisão
 
 Avaliar melhorias de navegação local e equilíbrio. Só depois planejar integração com mapas de exploração e encontros no campo. Nenhuma cidade, inventário, captura, Pokédex, evolução ou expansão de mundo está incluída nesta entrega.

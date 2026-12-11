@@ -4,6 +4,7 @@
 *.json text eol=lf
 *.xml text eol=lf
 *.png binary
+*.wav binary
 
 # Preserve upstream bytes used by the asset provenance hashes.
 assets/sprites/** -text

@@ -21,6 +21,7 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
     private BattlefieldView field = null!;
     private BattleHud hud = null!;
     private CombatEffects effects = null!;
+    private CombatAudio audio = null!;
     private Battle battle = null!;
     private KeyboardState previousKeys;
     private readonly Queue<char> textCommands = new();
@@ -70,6 +71,7 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
         target = new(GraphicsDevice, options.Width, options.Height, false, SurfaceFormat.Color, DepthFormat.None);
         canvas = new(GraphicsDevice, batch);
         string assets = Path.Combine(AppContext.BaseDirectory, "assets");
+        audio = new(assets);
         float sceneHeight = options.Height - 152;
         var world = new WorldGeometry(new(24, 82, options.Width - 48, sceneHeight),
             new[] { new Box(78, 100, 18, 13), new Box(options.Width - 98, options.Height - 111, 20, 13) });
@@ -131,6 +133,7 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
             pendingCapture = null;
         }
         effects.Clear();
+        audio.Clear();
         resets++;
     }
 
@@ -142,6 +145,14 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
         var keys = Keyboard.GetState();
         var bufferedKeys = new HashSet<Keys>();
         while (keyCommands.TryDequeue(out var key)) bufferedKeys.Add(key);
+        bool Pressed(Keys k) => developerLab?.Blocks(k) != true &&
+            (bufferedKeys.Contains(k) || (keys.IsKeyDown(k) && previousKeys.IsKeyUp(k)));
+        if (IsActive)
+        {
+            if (Pressed(Keys.F2)) audio.Enabled = !audio.Enabled;
+            if (Pressed(Keys.F3)) audio.Volume -= .1f;
+            if (Pressed(Keys.F4)) audio.Volume += .1f;
+        }
         var viewport = GraphicsDevice.Viewport;
         var view = CombatViewport.Fit(viewport.Width, viewport.Height, options.Width, options.Height);
         var mouse = Mouse.GetState();
@@ -155,6 +166,7 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
             var result = lab.RouteInput(visible, labPointer, mouse.LeftButton, keys, bufferedKeys, textCommands, IsActive);
             if (result != DeveloperLabPanel.InputResult.Pass)
             {
+                audio.SetPaused(true);
                 if (result == DeveloperLabPanel.InputResult.Apply &&
                     lab.Apply((moves, species) => NewBattle(battle.World, moves, species ?? originalSpecies)) is { } replacement)
                     RestartBattle(replacement);
@@ -166,15 +178,16 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
                 return;
             }
         }
+        audio.SetPaused(false);
         totalTime += dt; frame++;
         feedback.Update(dt);
         if (visualReview != null)
         {
+            var previousBattle = battle;
             battle = visualReview.BeginFrame(battle, effects);
+            if (!ReferenceEquals(previousBattle, battle)) audio.Clear();
             if (visualReview.Finished) { exitReason = "vfx-review"; Exit(); return; }
         }
-        bool Pressed(Keys k) => developerLab?.Blocks(k) != true &&
-            (bufferedKeys.Contains(k) || (keys.IsKeyDown(k) && previousKeys.IsKeyUp(k)));
         var commands = new HashSet<char>();
         while (textCommands.TryDequeue(out char command))
         {
@@ -191,6 +204,8 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
             (Held(Keys.D) || Held(Keys.Right) || commands.Contains('d') ? 1 : 0) - (Held(Keys.A) || Held(Keys.Left) || commands.Contains('a') ? 1 : 0),
             (Held(Keys.S) || Held(Keys.Down) || commands.Contains('s') ? 1 : 0) - (Held(Keys.W) || Held(Keys.Up) || commands.Contains('w') ? 1 : 0));
         battle.SetManualMovement(movement);
+        // Edge-triggered keydown/polling only: text repeats must never trigger a dodge.
+        if (IsActive && Pressed(Keys.Space)) battle.TryManualDodge();
         var screenMouse = visualReview?.Pointer is { } probe ? probe * view.Scale + new NVector2(view.X, view.Y) : new NVector2(mouse.X, mouse.Y);
         var pointer = view.ScreenToLogical(screenMouse);
         mouseAimPoint = pointer.X >= 0 && pointer.X < options.Width && pointer.Y >= 40 && pointer.Y < options.Height - 70
@@ -226,6 +241,7 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
         playerSprite.Update(battle.Player, battle.AdvancedTime);
         enemySprite.Update(battle.Enemy, battle.AdvancedTime);
         effects.Update(dt, battle);
+        audio.Consume(battle.Events);
         foreach (var e in battle.Events)
         {
             effects.Add(e, battle);
@@ -269,10 +285,10 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
         batch.End();
         GraphicsDevice.ScissorRectangle = new(0, 0, options.Width, options.Height);
         batch.Begin(samplerState: SamplerState.PointClamp, blendState: BlendState.NonPremultiplied);
-        hud.Draw(battle, showResult: !effects.FreshDamage);
+        hud.Draw(battle, showResult: !effects.FreshDamage, audioStatus: audio.Status);
         if (layers != DebugLayer.None) debugView?.DrawReadouts(battle, layers, debugSlot, visible);
         developerLab?.Draw(canvas, visible, (id, box) => sprites[id].DrawPreview(batch, box),
-            battle.Player.Moves[debugSlot].Definition);
+            battle.Player.Moves[debugSlot].Definition, audio.Status, battle);
         batch.End();
         GraphicsDevice.SetRenderTarget(null);
         GraphicsDevice.Clear(new Color(10, 25, 31));
@@ -301,6 +317,8 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
             File.WriteAllText(path, JsonSerializer.Serialize(new
             {
                 backend = "MonoGame DesktopGL", sdk = Environment.Version.ToString(), frames = frame, elapsed = totalTime,
+                audioRequested = audio.Requested, audioPlayed = audio.Played, audioDeviceAvailable = audio.DeviceAvailable,
+                audioFailedAssets = audio.FailedAssets, audioEnabled = audio.Enabled, audioVolume = audio.Volume,
                 battleFinished = battle.Finished, playerHP = battle.Player.HP, enemyHP = battle.Enemy.HP,
                 battle.Hits, battle.Misses, playerTravel, enemyTravel, resets,
                 manualTravel, autonomousTravel, manualInputFrames, mouseAimFrames, controlChanges, controlModes,
@@ -320,5 +338,5 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
     }
 
     protected override void UnloadContent()
-    { foreach (var sprite in sprites.Values) sprite.Dispose(); canvas?.Dispose(); target?.Dispose(); batch?.Dispose(); worldRasterizer.Dispose(); base.UnloadContent(); }
+    { audio?.Dispose(); foreach (var sprite in sprites.Values) sprite.Dispose(); canvas?.Dispose(); target?.Dispose(); batch?.Dispose(); worldRasterizer.Dispose(); base.UnloadContent(); }
 }

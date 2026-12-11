@@ -38,6 +38,10 @@ public sealed class Fighter
     public float DefeatedTime { get; internal set; }
     public float DodgeTime { get; internal set; }
     public Vector2 DodgeDirection { get; internal set; }
+    public float ManualDodgeRemaining { get; internal set; }
+    public float ManualDodgeCooldown { get; private set; }
+    public Vector2 ManualDodgeDirection { get; private set; }
+    public bool IsManualDodging => ManualDodgeRemaining > 0;
     public float ReactionClock { get; internal set; }
     public float DecisionClock { get; internal set; } = 1.4f;
     internal float BlockedTime { get; set; }
@@ -49,9 +53,10 @@ public sealed class Fighter
     public bool Released { get; internal set; }
     public bool Contacted { get; internal set; }
     public Dictionary<string, AnimationClip> Animations { get; }
-    public List<StatEffect> Effects { get; } = [];
+    private readonly List<StatEffect> effects = [];
+    public IReadOnlyList<StatEffect> Effects { get; }
     public bool Defeated => HP == 0;
-    public float MoveSpeed => Speed * Multiplier(AttributeKind.Speed);
+    public float MoveSpeed => Effective(AttributeKind.Speed);
     public float MovementMultiplier => Active == null ? 1 : State switch
     {
         BrainState.Preparing => Active.Definition.Movement?.Preparation ?? 0,
@@ -67,11 +72,26 @@ public sealed class Fighter
     internal void Push(Vector2 direction, float distance)
     {
         if (Defeated || distance <= 0) return;
+        CancelManualDodge();
         KnockbackDirection = WorldGeometry.NormalizeMovement(direction);
         knockbackDistance = Math.Clamp(distance, 0, 24);
         knockbackElapsed = 0; KnockbackRemaining = KnockbackDuration;
     }
     internal void ClearPush() { KnockbackRemaining = 0; KnockbackDirection = Vector2.Zero; }
+    internal void BeginManualDodge(Vector2 direction)
+    {
+        ManualDodgeDirection = direction;
+        ManualDodgeRemaining = ManualDodgeSettings.Duration;
+        ManualDodgeCooldown = ManualDodgeSettings.Cooldown;
+        Facing = direction; Velocity = Vector2.Zero; State = BrainState.Dodging;
+    }
+    internal void CancelManualDodge()
+    {
+        if (!IsManualDodging) return;
+        ManualDodgeRemaining = 0;
+        Velocity = Vector2.Zero;
+        if (!Defeated) State = BrainState.Idle;
+    }
     // Keep strafing/forward motion available; opposing voluntary motion cannot erase an impulse.
     internal Vector2 ConstrainMovement(Vector2 delta) => KnockbackRemaining > 0
         ? delta - KnockbackDirection * Math.Min(0, Vector2.Dot(delta, KnockbackDirection)) : delta;
@@ -90,30 +110,54 @@ public sealed class Fighter
         IReadOnlyDictionary<string, MoveDefinition> moves, Dictionary<string, AnimationClip> animations)
     {
         CombatantId = combatantId; Species = species; Position = position; Facing = facing; HP = MaxHP;
+        Effects = effects.AsReadOnly();
         Moves = species.MoveIds.Select(id => new MoveSlot(moves[id])).ToArray();
         if (Moves.Length != 4) throw new ArgumentException("Exactly four slots required");
         Animations = animations;
     }
 
-    public float Multiplier(AttributeKind kind) => Effects.Where(e => e.Kind == kind).Select(e => e.Multiplier).DefaultIfEmpty(1).Min();
-    public void ApplyEffect(AttributeKind kind, float multiplier, float duration)
+    public float BaseAttribute(AttributeKind kind) => kind switch
     {
-        Effects.RemoveAll(e => e.Kind == kind);
-        Effects.Add(new(kind, multiplier, duration));
+        AttributeKind.Attack => Attack, AttributeKind.Defense => Defense, AttributeKind.Speed => Speed,
+        AttributeKind.SpecialAttack => SpecialAttack, AttributeKind.SpecialDefense => SpecialDefense,
+        _ => throw new ArgumentOutOfRangeException(nameof(kind))
+    };
+    public int Stage(AttributeKind kind) => effects.FirstOrDefault(e => e.Kind == kind)?.Stage ?? 0;
+    public float EffectRemaining(AttributeKind kind) => effects.FirstOrDefault(e => e.Kind == kind)?.Remaining ?? 0;
+    public float Multiplier(AttributeKind kind) => StatEffect.Factor(Stage(kind));
+    public float Effective(AttributeKind kind) => BaseAttribute(kind) * Multiplier(kind);
+    public StatChange ApplyEffect(AttributeKind kind, int delta, float duration)
+    {
+        if (!StatEffect.IsValidChange(kind, delta, duration))
+            throw new ArgumentOutOfRangeException(nameof(delta), "Atributo, delta e duracao invalidos.");
+        int before = Stage(kind), after = Math.Clamp(before + delta, StatEffect.MinStage, StatEffect.MaxStage);
+        float remaining = after == 0 ? 0 : Math.Max(EffectRemaining(kind), duration);
+        effects.RemoveAll(e => e.Kind == kind);
+        if (after != 0) effects.Add(new(kind, after, remaining));
+        return new(kind, before, after, remaining, after == 0 ? StatChangeKind.Neutralized :
+            before == after ? StatChangeKind.Renewed : StatChangeKind.Changed);
     }
     public void TakeDamage(int damage)
     {
         HP = Math.Clamp(HP - Math.Max(0, damage), 0, MaxHP);
         HurtTime = .28f;
-        if (Defeated) { State = BrainState.Defeated; Active = null; PendingSlot = null; Velocity = Vector2.Zero; }
+        if (Defeated) { CancelManualDodge(); State = BrainState.Defeated; Active = null; PendingSlot = null; Velocity = Vector2.Zero; }
     }
-    internal void Tick(float dt)
+    internal void Tick(float dt, List<CombatEvent>? events = null)
     {
+        ManualDodgeCooldown = Math.Max(0, ManualDodgeCooldown - dt);
+        if (ManualDodgeCooldown < 1e-6f) ManualDodgeCooldown = 0;
         foreach (var slot in Moves) slot.Cooldown = Math.Max(0, slot.Cooldown - dt);
-        for (int i = Effects.Count - 1; i >= 0; i--)
+        for (int i = effects.Count - 1; i >= 0; i--)
         {
-            Effects[i] = Effects[i] with { Remaining = Effects[i].Remaining - dt };
-            if (Effects[i].Remaining <= 0) Effects.RemoveAt(i);
+            effects[i] = effects[i] with { Remaining = Math.Max(0, effects[i].Remaining - dt) };
+            if (effects[i].Remaining <= 1e-6f)
+            {
+                var expired = effects[i]; effects.RemoveAt(i);
+                var change = new StatChange(expired.Kind, expired.Stage, 0, 0, StatChangeKind.Expired);
+                events?.Add(new("stat", Position, Element.Normal, change.Caption, TargetId: SpeciesId,
+                    SourceCombatantId: CombatantId, TargetCombatantId: CombatantId, Stat: change));
+            }
         }
         HurtTime = Math.Max(0, HurtTime - dt);
         if (Defeated) DefeatedTime += dt;
@@ -121,4 +165,29 @@ public sealed class Fighter
     }
 }
 
-public sealed record StatEffect(AttributeKind Kind, float Multiplier, float Remaining);
+public sealed record StatEffect(AttributeKind Kind, int Stage, float Remaining)
+{
+    public const int MinStage = -2, MaxStage = 2;
+    public static bool IsValidChange(AttributeKind kind, int delta, float duration) => Enum.IsDefined(kind) &&
+        delta != 0 && delta >= MinStage && delta <= MaxStage && float.IsFinite(duration) && duration > 0;
+    public static float Factor(int stage) => stage switch
+    {
+        -2 => .5f, -1 => 2f / 3, 0 => 1, 1 => 1.5f, 2 => 2,
+        _ => throw new ArgumentOutOfRangeException(nameof(stage))
+    };
+    public static string Label(AttributeKind kind) => kind switch
+    {
+        AttributeKind.Attack => "ATK", AttributeKind.Defense => "DEF", AttributeKind.Speed => "SPD",
+        AttributeKind.SpecialAttack => "SPA", AttributeKind.SpecialDefense => "SDF",
+        _ => throw new ArgumentOutOfRangeException(nameof(kind))
+    };
+}
+public enum StatChangeKind { Changed, Renewed, Neutralized, Expired }
+public sealed record StatChange(AttributeKind Attribute, int Before, int Stage, float Remaining, StatChangeKind Kind)
+{
+    public string Caption => StatEffect.Label(Attribute) + (Kind switch
+    {
+        StatChangeKind.Expired => " FIM", StatChangeKind.Neutralized => " 0",
+        _ => (Stage > 0 ? "+" : "") + Stage + (Kind == StatChangeKind.Renewed ? " RENOVA" : "")
+    });
+}

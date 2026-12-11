@@ -103,7 +103,7 @@ public sealed class DeveloperLabTests
         var lab = new Lab();
         var before = CreateBattle(lab.Original);
         before.Player.TakeDamage(30);
-        before.Player.ApplyEffect(AttributeKind.Speed, .7f, 4);
+        before.Player.ApplyEffect(AttributeKind.Speed, -1, 4);
         before.Order(1);
         before.Update(Dt);
         lab.Open();
@@ -226,8 +226,8 @@ public sealed class DeveloperLabTests
         lab.EditField("tackle", section: 2, field: 1, "0.8"); // Dash execution is hidden, so this is recovery.
         lab.EditField("tackle", section: 3, field: 2, "110");
         lab.EditField("water-gun", section: 2, field: 1, "5.25");
-        lab.EditField("growl", section: 0, field: 0, "120"); // Attribute power is not editable.
-        lab.EditField("growl", section: 3, field: 1, "0,6"); // Attribute has effects instead of projectile/impact sections.
+        lab.EditField("growl", section: 0, field: 1, "120"); // Power is explicit; Status requires it to remain zero.
+        lab.EditField("growl", section: 3, field: 1, "-2"); // Effects section replaces multiplier with a stage delta.
         var battle = lab.Apply();
         var tackle = battle.Player.Moves[0].Definition;
         var water = battle.Player.Moves[1].Definition;
@@ -239,7 +239,7 @@ public sealed class DeveloperLabTests
         Assert.Equal(110, tackle.Impact!.FlashMs);
         Assert.Equal(5.25f, water.ProjectileRadius);
         Assert.Equal(120, growl.Range);
-        Assert.Equal(.6f, growl.DebuffMultiplier);
+        Assert.Equal(-2, growl.StageDelta);
         Assert.Equal(0, growl.Power);
         Assert.Equal(lab.Original["growl"].Debuff, growl.Debuff);
 
@@ -327,6 +327,7 @@ public sealed class DeveloperLabTests
             lab.EditField("water-gun", 2, 0, "188");
             File.WriteAllText(files.ProfilePath, "[{broken");
             lab.Click(new(400, 177));
+            File.Move(files.ProfilePath, Path.Combine(dir.FullName, "broken-preserved.json"));
             files.Save(lab.Original.Values.Select(move => move.Id == "water-gun" ? move with { Animation = "Other" } : move));
             lab.Click(new(400, 177));
             files.Save(lab.Original.Values.Where(move => move.Id != "bubble"));
@@ -334,6 +335,23 @@ public sealed class DeveloperLabTests
             Assert.Equal(188, lab.Apply().Player.Moves[1].Definition.ProjectileSpeed);
         }
         finally { dir.Delete(recursive: true); }
+    }
+
+    [Fact]
+    public void IndependentDamageAndPositiveAttributeChoicesApplyOnlyOnRestart()
+    {
+        var lab = new Lab(); lab.Open();
+        lab.ChooseField("tackle", 0, 4, 1); // Physical -> Special, keeping the dash execution.
+        lab.EditField("tackle", 4, 0, "7");
+        lab.EditField("tackle", 4, 1, "+1");
+        lab.ChooseField("tackle", 4, 2, 4); // None -> SpecialAttack.
+        Assert.Equal(DamageCategory.Physical, lab.Original["tackle"].DamageCategory);
+        var b = lab.Apply(); var move = b.Player.Moves[0].Definition;
+        Assert.Equal(DamageCategory.Special, move.DamageCategory);
+        Assert.Equal(MoveCategory.PhysicalDash, move.Category);
+        Assert.Equal(AttributeKind.SpecialAttack, move.Debuff);
+        Assert.Equal(1, move.StageDelta); Assert.Equal(7, move.DebuffDuration);
+        Assert.Empty(b.Player.Effects); Assert.Empty(b.Enemy.Effects);
     }
 
     private sealed class Lab
@@ -377,6 +395,15 @@ public sealed class DeveloperLabTests
             Click(new(350, 115));
             if (value.Length == 0) Key(Keys.Back);
             else Frame(text: value);
+            Key(Keys.Enter);
+        }
+        public void ChooseField(string id, int section, int field, int rightSteps)
+        {
+            Select(id);
+            for (int i = 0; i < section; i++) Click(new(456, 77));
+            for (int i = 0; i < field; i++) Click(new(456, 91));
+            Click(new(350, 115));
+            for (int i = 0; i < rightSteps; i++) Key(Keys.Right);
             Key(Keys.Enter);
         }
         public Battle Apply()

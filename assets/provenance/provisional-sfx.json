@@ -1,0 +1,99 @@
+{
+  "origin": "Original procedural synthesis; no sampled or commercial game audio",
+  "generator": "scripts/Generate-ProvisionalSfx.ps1",
+  "format": "WAV PCM signed 16-bit little-endian, mono, 44100 Hz",
+  "revision": 1,
+  "files": [
+    {
+      "path": "assets/audio/sfx/defeat.wav",
+      "sha256": "400822D75BF2A313693981DA2A2BFD462D4782EC56F3EE693B677E2FE58DF5D3",
+      "seconds": 0.62,
+      "peak": 0.55109,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/dodge.wav",
+      "sha256": "C28536E88940C379A8C4B3C8C2E62F3C6203DCE898AE64885C8EE2CCB7A6D1FD",
+      "seconds": 0.13,
+      "peak": 0.65967,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/hit.wav",
+      "sha256": "F305EB9DAAE89518EC5197BE701BB850D60B226B5C036584EA041F59F06BCAED",
+      "seconds": 0.1,
+      "peak": 0.77997,
+      "rms": 0.13024
+    },
+    {
+      "path": "assets/audio/sfx/bubble/impact.wav",
+      "sha256": "F7E3B2231A1B47D4B20010F4886D014E88206995A4D67E4EB72021DFF705A5D9",
+      "seconds": 0.18,
+      "peak": 0.59348,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/bubble/launch.wav",
+      "sha256": "3394D800E49D0CA0EE0F53A33CB527F6510BB1075A8E3A408CA2A53AA6BC2697",
+      "seconds": 0.4,
+      "peak": 0.36771,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/growl/launch.wav",
+      "sha256": "DCE99A27056B1009DADB25C0632FF7EA43393475E10D5C67114F49F3EF8B3B4D",
+      "seconds": 0.55,
+      "peak": 0.32932,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/mud-slap/impact.wav",
+      "sha256": "B2517AFEB5E7666647D1DC6E35F13E6D7934E9CF2E6BB6EC50FC543432673CCA",
+      "seconds": 0.24,
+      "peak": 0.77997,
+      "rms": 0.12888
+    },
+    {
+      "path": "assets/audio/sfx/mud-slap/launch.wav",
+      "sha256": "832FA3359FF29F9C87D24A9ECDAD62333297BDF55B5A44EB889CBDB978FFE348",
+      "seconds": 0.28,
+      "peak": 0.44922,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/tackle/impact.wav",
+      "sha256": "224AB7716E64CC59FC32405BC340582077DCAE6646CCA5FF071D777BA5806875",
+      "seconds": 0.21,
+      "peak": 0.71033,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/tackle/launch.wav",
+      "sha256": "3783E8FE0B6880AF795415F08E32FC06E6637DDC8FBB65108C9874F58AEA53C2",
+      "seconds": 0.16,
+      "peak": 0.7233,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/tail-whip/launch.wav",
+      "sha256": "CB79D96EF5605CC73B84FA1A2EDA350CF9E48711DD40D2402F893DD889A5AACD",
+      "seconds": 0.14,
+      "peak": 0.57376,
+      "rms": 0.15999
+    },
+    {
+      "path": "assets/audio/sfx/water-gun/impact.wav",
+      "sha256": "4B666E8FC5D27BABDDA42EEFC672B0496CC21F6349117D61DD3AFF0D0037C705",
+      "seconds": 0.24,
+      "peak": 0.77997,
+      "rms": 0.14218
+    },
+    {
+      "path": "assets/audio/sfx/water-gun/launch.wav",
+      "sha256": "355F27CD8404EFDB30C1D0C6A2DDF52E4F990029856A2DADFED956294EC67A53",
+      "seconds": 0.32,
+      "peak": 0.58652,
+      "rms": 0.16
+    }
+  ]
+}

@@ -62,10 +62,10 @@ public sealed class MovementDuringAttackTests
     [Fact] public void SlowAndDiagonalMovementCombineWithoutDoubleReduction()
     {
         var cardinal = Create(); var diagonal = Create(); var start = cardinal.Player.Position;
-        foreach (var b in new[] { cardinal, diagonal }) { Commit(b, b.Player, 1, BrainState.Executing); b.Player.ApplyEffect(AttributeKind.Speed, .7f, 3); }
+        foreach (var b in new[] { cardinal, diagonal }) { Commit(b, b.Player, 1, BrainState.Executing); b.Player.ApplyEffect(AttributeKind.Speed, -1, 3); }
         cardinal.SetManualMovement(Vector2.UnitX); diagonal.SetManualMovement(new(1, -1));
         for (int i = 0; i < 20; i++) { cardinal.Update(Dt); diagonal.Update(Dt); }
-        float expected = 44 * .7f * .35f * 20 / 60;
+        float expected = 44 * (2f / 3) * .35f * 20 / 60;
         Assert.InRange(Math.Abs(Vector2.Distance(start, cardinal.Player.Position) - expected), 0, .001f);
         Assert.InRange(Math.Abs(Vector2.Distance(start, diagonal.Player.Position) - expected), 0, .001f);
         Assert.Equal(Vector2.UnitX, diagonal.Player.Aim); Assert.Equal(Vector2.UnitX, diagonal.Player.Facing);

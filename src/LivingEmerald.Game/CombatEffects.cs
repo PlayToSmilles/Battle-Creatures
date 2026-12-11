@@ -25,12 +25,13 @@ internal sealed class CombatEffects(PixelCanvas canvas, IReadOnlyDictionary<stri
     {
         Feedback.Add(e);
         var source = e.SourceCombatantId == battle.Player.CombatantId ? battle.Player : battle.Enemy;
-        var target = source == battle.Player ? battle.Enemy : battle.Player;
+        var target = e.TargetCombatantId == battle.Player.CombatantId ? battle.Player :
+            e.TargetCombatantId == battle.Enemy.CombatantId ? battle.Enemy : source == battle.Player ? battle.Enemy : battle.Player;
         var definition = source.Moves.FirstOrDefault(m => m.Definition.Id == e.MoveId)?.Definition;
         var anchors = definition == null || e.Kind == "prepare" ? Sprites(source).CurrentAnchors(source) :
             Sprites(source).HitAnchors(e.Kind is "launch" or "wave" ? e.Position : source.Position, definition.Animation, e.Direction);
         var origin = e.MoveId == "tail-whip" ? anchors.Body - e.Direction * 6 : anchors.Head + e.Direction * 3;
-        var impact = e.Kind == "hit" ? (e.Outcome == "attribute" ? Sprites(target).CurrentAnchors(target).Head : Sprites(target).CurrentAnchors(target).Body) : e.Position + new NVector2(0, -7);
+        var impact = e.Kind is "hit" or "stat" ? (e.Outcome == "attribute" || e.Kind == "stat" ? Sprites(target).CurrentAnchors(target).Head : Sprites(target).CurrentAnchors(target).Body) : e.Position + new NVector2(0, -7);
         if (e.Kind == "launch" && e.Shot is { } shot)
         {
             // Same frame as the real spawn. A fixed render offset places its origin at the head;
@@ -49,10 +50,16 @@ internal sealed class CombatEffects(PixelCanvas canvas, IReadOnlyDictionary<stri
         foreach (var actor in new[] { battle.Player, battle.Enemy })
         {
             if (battle.AdvancedTime <= 0) continue;
-            if (actor.State != BrainState.Executing || actor.Active?.Definition.Id != "tackle" || actor.Velocity.LengthSquared() <= 1)
+            bool rushing = actor.IsManualDodging || actor.State == BrainState.Executing && actor.Active?.Definition.Id == "tackle";
+            if (!rushing || actor.Velocity.LengthSquared() <= 1)
             { dustClocks[actor.CombatantId] = 0; continue; }
             float clock = dustClocks.GetValueOrDefault(actor.CombatantId) - dt;
-            if (clock <= 0) { timeline.Dust(actor.Position, actor.Aim); clock = .045f; }
+            if (clock <= 0)
+            {
+                timeline.Dust(actor.Position, actor.IsManualDodging ? actor.ManualDodgeDirection : actor.Aim,
+                    actor.IsManualDodging ? "" : "tackle");
+                clock = .045f;
+            }
             dustClocks[actor.CombatantId] = clock;
         }
         PeakBursts = Math.Max(PeakBursts, BurstCount); PeakMarks = Math.Max(PeakMarks, MarkCount);
