@@ -9,25 +9,25 @@ namespace LivingEmerald.Game;
 internal sealed class SpriteSet : IDisposable
 {
     private readonly Dictionary<string, Sheet> sheets = [];
-    private string previous = "";
-    private double clock;
+    private readonly Dictionary<string, (string Animation, double Clock)> playback = [];
+    private readonly Rectangle previewSource;
     public Dictionary<string, AnimationClip> Clips { get; }
     public HashSet<string> ObservedAnimations { get; } = [];
     public HashSet<int> ObservedDirections { get; } = [];
 
-    public SpriteSet(GraphicsDevice device, string folder)
+    public SpriteSet(GraphicsDevice device, string folder, string animationPath)
     {
-        Clips = AnimationClip.Load(Path.Combine(folder, "AnimData.xml"));
+        Clips = AnimationClip.Load(animationPath);
         foreach (string name in new[] { "Idle", "Walk", "Attack", "Shoot", "Hurt", "Faint", "Charge" })
         {
             var clip = Clips[name];
-            var texture = Texture2D.FromFile(device, Path.Combine(folder, name + "-Anim.png"));
+            var texture = Texture2D.FromFile(device, SpeciesData.ResolveAsset(folder, name + "-Anim.png"));
             if (texture.Width != clip.Width * clip.Ticks.Length || texture.Height % clip.Height != 0)
                 throw new InvalidDataException("Spritesheet does not match XML: " + folder + name);
             int rows = texture.Height / clip.Height;
             if (rows != 1 && rows != 8) throw new InvalidDataException("Unsupported direction layout");
-            using var shadow = Texture2D.FromFile(device, Path.Combine(folder, name + "-Shadow.png"));
-            using var offsets = Texture2D.FromFile(device, Path.Combine(folder, name + "-Offsets.png"));
+            using var shadow = Texture2D.FromFile(device, SpeciesData.ResolveAsset(folder, name + "-Shadow.png"));
+            using var offsets = Texture2D.FromFile(device, SpeciesData.ResolveAsset(folder, name + "-Offsets.png"));
             if (shadow.Width != texture.Width || shadow.Height != texture.Height || offsets.Width != texture.Width || offsets.Height != texture.Height)
                 throw new InvalidDataException("Offset/shadow dimensions mismatch");
             var shadowPixels = new Color[shadow.Width * shadow.Height]; shadow.GetData(shadowPixels);
@@ -53,6 +53,7 @@ internal sealed class SpriteSet : IDisposable
                     anchors[row, frame] = anchor; heads[row, frame] = foundHead ? head : center; centers[row, frame] = center;
                 }
             var pixels = new Color[texture.Width * texture.Height]; texture.GetData(pixels);
+            if (name == "Idle") previewSource = VisibleFrame(pixels, texture.Width, clip.Width, clip.Height);
             var silhouette = new Texture2D(device, texture.Width, texture.Height); silhouette.SetData(FlashPixels(pixels));
             sheets[name] = new(texture, silhouette, clip, rows, anchors, heads, centers);
         }
@@ -61,8 +62,34 @@ internal sealed class SpriteSet : IDisposable
     public void Update(Fighter actor, double dt)
     {
         string animation = Animation(actor);
-        if (animation != previous) { previous = animation; clock = 0; }
-        else clock += dt;
+        var previous = playback.GetValueOrDefault(actor.CombatantId);
+        playback[actor.CombatantId] = (animation, animation == previous.Animation ? previous.Clock + dt : 0);
+    }
+
+    public void ResetPose() => playback.Clear();
+
+    public bool Supports(string animation) => sheets.ContainsKey(animation);
+
+    public void DrawPreview(SpriteBatch batch, Rectangle box)
+    {
+        var idle = sheets["Idle"];
+        float scale = Math.Min(1, Math.Min((float)box.Width / previewSource.Width, (float)box.Height / previewSource.Height));
+        int width = (int)(previewSource.Width * scale), height = (int)(previewSource.Height * scale);
+        batch.Draw(idle.Texture, new Rectangle(box.Center.X - width / 2, box.Center.Y - height / 2, width, height),
+            previewSource, Color.White);
+    }
+
+    private static Rectangle VisibleFrame(Color[] pixels, int stride, int width, int height)
+    {
+        int left = width, top = height, right = -1, bottom = -1;
+        for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                if (pixels[y * stride + x].A == 0) continue;
+                left = Math.Min(left, x); top = Math.Min(top, y);
+                right = Math.Max(right, x); bottom = Math.Max(bottom, y);
+            }
+        return right < 0 ? new(0, 0, width, height) : new(left, top, right - left + 1, bottom - top + 1);
     }
 
     internal static Color[] FlashPixels(Color[] original) => original.Select(c => new Color(255, 255, 255, (int)c.A)).ToArray();
@@ -77,7 +104,7 @@ internal sealed class SpriteSet : IDisposable
     {
         string name = Animation(actor);
         return (name, name == actor.Active?.Definition.Animation && actor.State == BrainState.Executing ? actor.PhaseTime :
-            actor.Defeated ? actor.DefeatedTime : clock);
+            actor.Defeated ? actor.DefeatedTime : playback.GetValueOrDefault(actor.CombatantId).Clock);
     }
 
     public Vector2 Draw(SpriteBatch batch, Fighter actor, float flash = 0)

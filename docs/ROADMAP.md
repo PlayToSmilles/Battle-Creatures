@@ -46,22 +46,46 @@
 - [x] Multiplicadores de preparação, execução e recuperação nos dados dos golpes.
 - [x] Movimento manual/autônomo compartilhando colisão e preservando mira comprometida, investida, knockback e hitstop.
 - [x] 138 testes, validação visual de 13 cenários e publicação Windows x64 para revisão.
-- [ ] Revisão do responsável da PLE-003.3.
+- [x] Aprovação visual da PLE-003.3 pelo responsável.
+
+## Git Hygiene e suporte multiplataforma
+
+- [x] Aprovação final da auditoria e conferência dos 9.005 caminhos de evidências fora do índice.
+- [x] Restore bloqueado, build Release, 138 testes e publicações autocontidas Windows x64 e Linux x64 com MonoGame DesktopGL compartilhado.
+- [x] Execução automatizada do binário Linux no Arch em modo offscreen.
+- [x] Validação presencial da publicação multiplataforma no Arch Linux e no Windows concluída e aprovada pelo responsável.
 
 ## PLE-003.3B — Developer Lab
 
-Etapa futura; não implementada na PLE-003.3. Investigar e implementar um painel interno opcional, acessível somente como ferramenta de desenvolvimento, para visualizar, editar, testar, salvar e restaurar parâmetros de espécies e golpes sem recompilar. Usar diretamente as definições utilizadas pela simulação, mantendo uma única fonte de verdade e sem configuração paralela.
+- [x] **PLE-003.3B.1 — Investigação e planejamento**. Plano apresentado para aprovação. [Plano do Developer Lab](PLE-003.3B_PLAN.md)
+- [x] Aprovação do responsável para implementar a PLE-003.3B.2.
+- [x] **PLE-003.3B.2 — Painel e velocidade dos projéteis**. Piloto testado presencialmente e aprovado pelo responsável. [Relatório](PLE-003.3B.2_REPORT.md)
+- [x] **PLE-003.3B.3 — Campos de golpes e persistência**. Testada presencialmente e aprovada pelo responsável. [Relatório](PLE-003.3B.3_REPORT.md)
+- [x] **PLE-003.3B.4 — Dados de espécies**. Catálogo, atributos e golpes equipados no laboratório, seleção independente do duelo e perfil local. [Relatório para revisão](PLE-003.3B.4_REPORT.md)
+- [x] **PLE-003.3B.5 — Diagnóstico visual**. Camadas independentes da arena e leitura do estado de combate. Testada visualmente e aprovada pelo responsável. [Relatório](PLE-003.3B.5_REPORT.md)
+- [x] **PLE-003.3B.6 — Simulação em lote**. Executor sem renderização, métricas por combatente, espécie e golpe e exportação reproduzível em JSON. [Relatório para revisão](PLE-003.3B.6_REPORT.md)
 
-Prioridade inicial:
+## PLE-003.4 — Esquiva manual direcional
 
-- Potência, alcance, PP e recarga dos golpes.
-- Tempos das fases e velocidade dos projéteis.
-- Parâmetros de impacto.
-- Multiplicadores de movimentação por fase.
+- [x] Space com direção capturada, 22 px / 0,16 s, recarga de 0,8 s e nenhuma invulnerabilidade.
+- [x] Reutilizar geometria, estados, entrada e poeira existentes; bloquear ataques durante a esquiva e interromper por knockback.
+- [x] Preservar hitstop, pausa/reinício do Developer Lab e comportamento autônomo; indicação de disponibilidade no HUD.
+- [x] Build Release, 230 testes aprovados e publicação autocontida Windows x64. [Relatório](PLE-003.4_REPORT.md)
+- [x] Aprovação técnica e visual do responsável, registrada no pedido PLE-003.5.
 
-Validar alterações experimentais antes de aplicar. Preservar a consistência dos golpes já iniciados e projéteis existentes. Salvamento permanente somente por ação explícita; permitir restaurar os parâmetros. Investigar também os atributos de espécies hoje fixos em Fighter, sem criar classes por espécie desnecessárias.
+## PLE-003.5 — Áudio e efeitos sonoros provisórios
 
-Antes do painel, cumprir AGENTS: investigar o código e a arquitetura, planejar a integração proporcionalmente, implementar e validar. Nenhuma dependência de UI, interface do painel ou abstração antecipada está autorizada na PLE-003.3.
+- [x] Treze WAVs originais sintetizados offline, com script reproduzível que preserva arquivos existentes por padrão.
+- [x] Consumo de CombatEvent no Game, arquivos externos substituíveis, limite de vozes e tolerância a falhas de áudio.
+- [x] Mute/volume por F2/F3/F4, disponíveis durante a pausa do Developer Lab, sem áudio nas simulações em lote.
+- [x] Build Release, 258 testes aprovados e publicação autocontida Windows x64. [Relatório e substituição dos sons](PLE-003.5_REPORT.md)
+- [x] Aprovação técnica, visual e auditiva do responsável, registrada no pedido PLE-003.6A.
+
+## PLE-003.6 — Atributos e dano
+
+- [x] **PLE-003.6A — Investigação e planejamento**, aprovada no pedido PLE-003.6B. [Diagnóstico](PLE-003.6A_REPORT.md) e [referência permanente](COMBAT_REFERENCE.md).
+- [x] **PLE-003.6B — Categoria de dano e estágios**: categorias independentes, estágios limitados, HUD/Lab e proteção de perfis antigos; 286 testes e publicação Windows Release. [Relatório](PLE-003.6B_REPORT.md).
+- [ ] Validação manual e aprovação da PLE-003.6B pelo responsável.
 
 ## Após revisão
 

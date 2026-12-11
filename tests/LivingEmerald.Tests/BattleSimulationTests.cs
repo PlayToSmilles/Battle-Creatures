@@ -1,0 +1,219 @@
+using System.Collections.Immutable;
+using System.Numerics;
+using System.Text.Json;
+using LivingEmerald.Core;
+using LivingEmerald.Game;
+using Microsoft.Xna.Framework.Input;
+using Xunit;
+using Rectangle = Microsoft.Xna.Framework.Rectangle;
+using Route = LivingEmerald.Game.DeveloperLabPanel.InputResult;
+
+namespace LivingEmerald.Tests;
+
+public sealed class BattleSimulationTests
+{
+    private static Dictionary<string, MoveDefinition> Moves() => MoveData.Load(Path.Combine(BattleSpecies.Assets, "moves.json"));
+    private static SimulationArena Arena() => new(new(0, 0, 480, 270), [new(40, 180, 10, 12)], 160, 130, 210, 130);
+    private static BattleSimulation Create(int battles, int seed = 258, int limit = 30, bool mirror = false) =>
+        new(new(battles, seed, limit), Arena(), Moves(), BattleSpecies.Player(), mirror ? BattleSpecies.Player() : BattleSpecies.Enemy());
+
+    [Fact]
+    public void RepeatedRunsHaveIdenticalResultsAndSeedsSwapSidesInPairs()
+    {
+        var runner = Create(5, int.MaxValue);
+        var first = runner.Run();
+        var second = runner.Run();
+        Assert.Equal(JsonSerializer.Serialize(first), JsonSerializer.Serialize(second));
+        Assert.Equal(new[] { int.MaxValue, int.MaxValue, int.MinValue, int.MinValue, int.MinValue + 1 },
+            first.Battles.Select(b => b.Seed));
+        Assert.Equal(new[] { true, false, true, false, true }, first.Battles.Select(b => b.FirstOnLeft));
+        Assert.All(first.Combatants, stats =>
+        {
+            Assert.NotEmpty(stats.Moves);
+            Assert.Equal(5, stats.Wins + stats.Losses + stats.Draws);
+            Assert.Equal(stats.Wins / 5d, stats.WinRate);
+        });
+    }
+
+    [Fact]
+    public void ReportsOnlyHpActuallyLostAndRestoresEachBattlesInitialHpAndPp()
+    {
+        var moves = Moves();
+        moves["tackle"] = moves["tackle"] with { Power = 10_000, PP = 1 };
+        var first = BattleSpecies.Player();
+        var second = BattleSpecies.Enemy();
+        first.Species = TestSpecies(first.Species, "tackle", 4, .1f);
+        second.Species = TestSpecies(second.Species, "tackle", 4, .1f);
+        Assert.True(Damage.Calculate(new("first", first.Species, Vector2.Zero, Vector2.UnitX, moves, first.Animations),
+            new("second", second.Species, Vector2.Zero, -Vector2.UnitX, moves, second.Animations), moves["tackle"]) > 4);
+        var result = new BattleSimulation(new(4, 258, 20), Arena(), moves, first, second).Run();
+        Assert.All(result.Battles, battle =>
+        {
+            Assert.NotEqual(SimulationWinner.Draw, battle.Winner);
+            Assert.Equal(4, battle.FirstHP + battle.SecondHP);
+        });
+        Assert.Equal(4, result.Combatants.Sum(s => s.Wins));
+        Assert.Equal(4, result.Combatants.Sum(s => s.Losses));
+        Assert.Equal(16, result.Combatants.Sum(s => s.DamageDealt));
+        Assert.Equal(16, result.Combatants.Sum(s => s.DamageTaken));
+        var outcomes = result.Combatants.SelectMany(s => s.Moves).ToArray();
+        Assert.Equal(16, outcomes.Sum(m => m.Damage));
+        Assert.Equal(4, outcomes.Sum(m => m.Hits));
+        Assert.All(outcomes, move => Assert.True(move.Uses >= move.Hits + move.Misses));
+    }
+
+    [Fact]
+    public void TimeLimitAndNonDamagingEffectsHaveSeparateDenominators()
+    {
+        var moves = Moves();
+        var first = BattleSpecies.Player();
+        first.Species = TestSpecies(first.Species, "growl", 160, .1f);
+        var result = new BattleSimulation(new(2, 100, 8), Arena(), moves, first, first).Run();
+        Assert.Equal(2, result.TimeLimits);
+        Assert.Equal(2, result.Draws);
+        Assert.Equal(8, result.AverageSeconds);
+        Assert.All(result.Battles, battle =>
+        {
+            Assert.Equal(8 * Battle.UpdatesPerSecond, battle.Ticks);
+            Assert.Equal(SimulationWinner.Draw, battle.Winner);
+            Assert.Equal(160, battle.FirstHP);
+            Assert.Equal(160, battle.SecondHP);
+        });
+        Assert.All(result.Combatants, stats =>
+        {
+            var effect = Assert.Single(stats.Moves);
+            Assert.Equal("growl", effect.MoveId);
+            Assert.True(effect.Hits > 0);
+            Assert.False(effect.Offensive);
+            Assert.Null(effect.HitRate);
+            Assert.Equal(0, stats.DamageDealt);
+        });
+        var species = Assert.Single(result.Species);
+        Assert.Equal(4, species.Battles);
+        Assert.Equal(4, species.Draws);
+        Assert.Equal(160, species.AverageRemainingHP);
+    }
+
+    [Fact]
+    public void SnapshotProtectsTheRunAndTheVisibleBattleFromEachOther()
+    {
+        var moves = Moves();
+        var first = BattleSpecies.Player();
+        var second = BattleSpecies.Enemy();
+        var arena = Arena();
+        var visible = new Battle(new(arena.Bounds, arena.Obstacles), moves, first, second, arena.Left, arena.Right);
+        visible.Player.TakeDamage(7);
+        visible.Order(1);
+        visible.Update(Battle.FixedStepSeconds);
+        float time = visible.Time;
+        int hp = visible.Player.HP;
+        var position = visible.Player.Position;
+        int pp = visible.Player.Moves[1].PP;
+        var events = visible.Events.ToArray();
+        var runner = new BattleSimulation(new(2, 258, 30), arena, moves, first, second);
+        var expected = JsonSerializer.Serialize(runner.Run());
+        moves["water-gun"] = moves["water-gun"] with { ProjectileSpeed = 500 };
+        first.Animations["Shoot"].Ticks[0]++;
+        arena.Obstacles[0] = new Box(300, 200, 12, 12);
+        var result = runner.Run();
+        Assert.Equal(expected, JsonSerializer.Serialize(result));
+        Assert.Equal(time, visible.Time);
+        Assert.Equal(hp, visible.Player.HP);
+        Assert.Equal(position, visible.Player.Position);
+        Assert.Equal(pp, visible.Player.Moves[1].PP);
+        Assert.Equal(events, visible.Events);
+    }
+
+    [Fact]
+    public void CancellationKeepsOnlyCompletedBattlesAndTheirStatistics()
+    {
+        using var cancellation = new CancellationTokenSource();
+        var runner = Create(8);
+        var cancelled = runner.Run(cancellation.Token, n => { if (n == 2) cancellation.Cancel(); });
+        Assert.True(cancelled.Cancelled);
+        Assert.Equal(Create(2).Run().Battles, cancelled.Battles);
+        Assert.All(cancelled.Combatants, s => Assert.Equal(2, s.Battles));
+        var empty = runner.Run(cancellation.Token);
+        Assert.True(empty.Cancelled);
+        Assert.Empty(empty.Battles);
+        Assert.Null(empty.AverageSeconds);
+        Assert.All(empty.Combatants, s => Assert.Null(s.WinRate));
+    }
+
+    [Fact]
+    public async Task PanelUsesAppliedCatalogsAndPublishesReproducibleJson()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), $"living-emerald-simulation-{Guid.NewGuid():N}");
+        try
+        {
+            var files = new DeveloperLabFiles(folder);
+            var moves = Moves();
+            var species = BattleSpecies.Catalog;
+            var lab = new DeveloperLabPanel(moves, files, species);
+            var experimental = Moves();
+            experimental["water-gun"] = experimental["water-gun"] with { ProjectileSpeed = 211 };
+            var edited = species with { Species = species.Species.Select(s => s.Id == species.PlayerId ? s with { MaxHP = 171 } : s)
+                .ToImmutableArray() };
+            files.Save(experimental.Values);
+            files.SaveSpecies(edited, experimental);
+
+            Route Frame(int x = 0, int y = 0, bool down = false, Keys[]? presses = null) =>
+                lab.RouteInput(new Rectangle(0, 0, 480, 270), new Vector2(x, y), down ? ButtonState.Pressed : ButtonState.Released,
+                    new KeyboardState(), (presses ?? []).ToHashSet(), new Queue<char>(), true);
+            Route Click(int x, int y)
+            {
+                Frame(x, y, true);
+                return Frame(x, y);
+            }
+
+            Frame(presses: [Keys.F1]);
+            Click(400, 177); // Load move draft.
+            Click(446, 31);
+            Click(400, 177); // Load species draft.
+            Click(285, 30); // Simulation.
+            Assert.Equal(Route.RunSimulation, Click(350, 164));
+            // Loading profiles leaves the active catalog unchanged until Apply.
+            lab.StartSimulation((_, active, a, _) =>
+            {
+                Assert.Equal(150, active["water-gun"].ProjectileSpeed);
+                Assert.Equal(160, a.MaxHP);
+                throw new InvalidDataException("test");
+            });
+
+            Click(446, 31);
+            Assert.Equal(Route.Apply, Click(350, 150));
+            var visible = lab.Apply((active, catalog) => new(new(Arena().Bounds), active,
+                (catalog!.Species[0], BattleSpecies.Player().Animations), (catalog.Species[1], BattleSpecies.Enemy().Animations),
+                Arena().Left, Arena().Right))!;
+            Assert.Equal(171, visible.Player.HP);
+            Frame(presses: [Keys.F1]);
+            Click(285, 30);
+            Assert.Equal(Route.RunSimulation, Click(350, 164));
+            lab.StartSimulation((_, active, a, b) => new(new(2, 37, 2), Arena(), active,
+                (a, BattleSpecies.Player().Animations), (b, BattleSpecies.Enemy().Animations)));
+            string exports = Path.Combine(folder, "exports");
+            for (int i = 0; i < 200 && !Directory.Exists(exports); i++)
+            {
+                lab.PollSimulation();
+                Click(260, 191);
+                await Task.Delay(10);
+            }
+
+            using var data = JsonDocument.Parse(File.ReadAllText(Assert.Single(Directory.GetFiles(exports))));
+            var report = data.RootElement;
+            Assert.Equal(171, report.GetProperty("first").GetProperty("species").GetProperty("maxHP").GetInt32());
+            Assert.Equal(211, report.GetProperty("moves").EnumerateArray()
+                .Single(m => m.GetProperty("id").GetString() == "water-gun").GetProperty("projectileSpeed").GetInt32());
+            Assert.Equal(37, report.GetProperty("battles")[0].GetProperty("seed").GetInt32());
+            Assert.Equal(171, visible.Player.HP);
+            Assert.Equal(0, visible.Time);
+        }
+        finally
+        {
+            if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true);
+        }
+    }
+
+    private static SpeciesDefinition TestSpecies(SpeciesDefinition species, string move, int hp, float speed) =>
+        species with { MoveIds = [move, move, move, move], MaxHP = hp, Speed = speed };
+}

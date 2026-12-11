@@ -5,10 +5,12 @@ namespace LivingEmerald.Game;
 
 internal sealed class BattleHud(PixelCanvas p, int width, int height)
 {
+    internal static string EffectLabel(StatEffect effect) => StatEffect.Label(effect.Kind) +
+        (effect.Stage > 0 ? "+" : "") + effect.Stage;
     private static Color Ink => BattlefieldView.Ink;
     private static Color Cream => BattlefieldView.Cream;
     private static Color Muted => new(141, 174, 161);
-    public void Draw(Battle battle, bool showResult = true)
+    public void Draw(Battle battle, bool showResult = true, string? audioStatus = null)
     {
         p.Rect(0, 0, width, 40, Ink);
         p.Rect(0, 39, width, 1, new(75, 113, 92));
@@ -16,10 +18,16 @@ internal sealed class BattleHud(PixelCanvas p, int width, int height)
         p.Text("LIVING EMERALD", 22, 9, Cream, 2);
         p.Text("COMBAT LAB / 002", 23, 28, Muted);
         p.Text("TEMPO REAL", width - 86, 10, BattlefieldView.Teal);
-        p.Text("CAMPO DE TREINO", width - 110, 25, Muted);
+        string caption = audioStatus ?? "CAMPO DE TREINO";
+        p.Text(caption, width - caption.Length * 6 - 12, 25, Muted);
         Health(battle.Player, 12, 47, false);
         Health(battle.Enemy, width - 150, 47, true);
         p.Text("VS", width / 2 - 6, 55, new(242, 230, 173));
+        string dodge = battle.ControlMode != PlayerControlMode.Manual ? "ESPACO: MANUAL" :
+            battle.Player.IsManualDodging ? "ESPACO: ESQUIVA" : battle.Player.ManualDodgeCooldown > 0 ?
+            "ESPACO: " + battle.Player.ManualDodgeCooldown.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + "S" :
+            battle.CanManualDodge ? "ESPACO: PRONTO" : "ESPACO: AGUARDE";
+        p.Text(dodge, width / 2 - dodge.Length * 3, 70, battle.CanManualDodge ? BattlefieldView.Teal : Muted);
 
         int strip = height - 70;
         p.Rect(0, strip, width, 70, Ink);
@@ -77,5 +85,14 @@ internal sealed class BattleHud(PixelCanvas p, int width, int height)
         var hpColor = fighter.HP > fighter.MaxHP * .3 ? BattlefieldView.Teal : new Color(237, 143, 117);
         p.Rect(x + 24, y + 17, (int)(65f * fighter.HP / fighter.MaxHP), 5, hpColor);
         p.Text(fighter.HP.ToString(), x + 97, y + 16, Cream);
+        int offset = 0, row = y + 30;
+        foreach (var effect in fighter.Effects.OrderBy(e => e.Kind))
+        {
+            string text = EffectLabel(effect); int size = text.Length * 6 + 4;
+            if (offset + size > 138) { offset = 0; row += 10; }
+            p.Rect(x + offset, row, size, 9, Ink);
+            p.Text(text, x + offset + 2, row + 1, effect.Stage > 0 ? BattlefieldView.Teal : new(242, 166, 144));
+            offset += size;
+        }
     }
 }

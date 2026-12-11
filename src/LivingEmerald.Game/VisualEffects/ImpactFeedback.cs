@@ -1,5 +1,6 @@
 using System.Numerics;
 using LivingEmerald.Core;
+using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace LivingEmerald.Game.VisualEffects;
 
@@ -19,8 +20,9 @@ internal sealed class ImpactFeedback
         float duration = impact.FlashMs / 1000;
         if (duration > 0)
         {
-            float previous = flashes.GetValueOrDefault(e.TargetId).Remaining;
-            flashes[e.TargetId] = (Math.Max(previous, duration), Math.Max(previous, duration));
+            string target = e.TargetCombatantId.Length > 0 ? e.TargetCombatantId : e.TargetId;
+            float previous = flashes.GetValueOrDefault(target).Remaining;
+            flashes[target] = (Math.Max(previous, duration), Math.Max(previous, duration));
         }
         if (impact.Shake > 0)
         {
@@ -47,13 +49,21 @@ internal sealed class ImpactFeedback
     public void Clear() { flashes.Clear(); shakeTime = 0; shakeAmplitude = 0; Offset = Vector2.Zero; shakeFrame = 0; }
 }
 
-internal static class CombatViewport
+internal readonly record struct CombatViewport(int X, int Y, int Scale)
 {
-    public static Vector2 ScreenToWorld(Vector2 screen, int viewportWidth, int viewportHeight,
-        int logicalWidth, int logicalHeight, Vector2 shake)
+    public static CombatViewport Fit(int viewportWidth, int viewportHeight, int logicalWidth, int logicalHeight)
     {
         int scale = Math.Max(1, Math.Min(viewportWidth / logicalWidth, viewportHeight / logicalHeight));
-        var letterbox = new Vector2((viewportWidth - logicalWidth * scale) / 2, (viewportHeight - logicalHeight * scale) / 2);
-        return (screen - letterbox) / scale - shake;
+        return new((viewportWidth - logicalWidth * scale) / 2, (viewportHeight - logicalHeight * scale) / 2, scale);
     }
+
+    public Vector2 ScreenToLogical(Vector2 screen) => (screen - new Vector2(X, Y)) / Scale;
+
+    public Rectangle VisibleArea(int viewportWidth, int viewportHeight, int logicalWidth, int logicalHeight) =>
+        Rectangle.Intersect(new(0, 0, logicalWidth, logicalHeight),
+            new(-X / Scale, -Y / Scale, viewportWidth / Scale, viewportHeight / Scale));
+
+    public static Vector2 ScreenToWorld(Vector2 screen, int viewportWidth, int viewportHeight,
+        int logicalWidth, int logicalHeight, Vector2 shake) =>
+        Fit(viewportWidth, viewportHeight, logicalWidth, logicalHeight).ScreenToLogical(screen) - shake;
 }

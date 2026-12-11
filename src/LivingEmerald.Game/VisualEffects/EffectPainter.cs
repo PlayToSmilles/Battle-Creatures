@@ -96,11 +96,15 @@ internal sealed class EffectPainter(PixelCanvas p)
         }
         if (e.Kind == "stat")
         {
-            var c = e.MoveId == "growl" ? Voice : new Color(242, 191, 159);
+            var c = e.Stage > 0 ? BattlefieldView.Teal : e.Stage < 0 ? new Color(242, 191, 159) : BattlefieldView.Cream;
             var at = point + new V(0, -10 - t * 5);
-            p.Text(e.MoveId == "growl" ? "ATQ" : "DEF", (int)at.X - 9, (int)at.Y - 6, Alpha(c, fade));
-            for (int i = 0; i < 2; i++)
-            { Line(at + new V(-3, i * 3), at + new V(0, 2 + i * 3), Alpha(c, fade)); Line(at + new V(0, 2 + i * 3), at + new V(3, i * 3), Alpha(c, fade)); }
+            p.Text(e.Text, (int)at.X - e.Text.Length * 3, (int)at.Y - 6, Alpha(c, fade));
+            for (int i = 0; i < (!e.StageChanged || e.Stage == 0 ? 0 : 2); i++)
+            {
+                int sign = e.Stage > 0 ? -1 : 1;
+                Line(at + new V(-3, i * 3 * sign), at + new V(0, (2 + i * 3) * sign), Alpha(c, fade));
+                Line(at + new V(0, (2 + i * 3) * sign), at + new V(3, i * 3 * sign), Alpha(c, fade));
+            }
             return;
         }
         if (e.Kind is "breath" or "sound")

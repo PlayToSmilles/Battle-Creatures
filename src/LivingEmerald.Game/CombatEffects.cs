@@ -5,7 +5,7 @@ using NVector2 = System.Numerics.Vector2;
 namespace LivingEmerald.Game;
 
 // Coordinates and lifetime only. Never writes into Battle, Fighter or Projectile.
-internal sealed class CombatEffects(PixelCanvas canvas, SpriteSet mudkip, SpriteSet squirtle)
+internal sealed class CombatEffects(PixelCanvas canvas, IReadOnlyDictionary<string, SpriteSet> sprites)
 {
     private readonly EffectTimeline timeline = new();
     private readonly EffectPainter painter = new(canvas);
@@ -18,19 +18,20 @@ internal sealed class CombatEffects(PixelCanvas canvas, SpriteSet mudkip, Sprite
     public bool FreshDamage => timeline.Bursts.Any(e => e.Kind == "number" && e.Age < .22f);
     public int PeakBursts { get; private set; }
     public int PeakMarks { get; private set; }
-    private SpriteSet Sprites(Fighter actor) => actor.SpeciesId == "0258" ? mudkip : squirtle;
+    private SpriteSet Sprites(Fighter actor) => sprites[actor.SpeciesId];
     public void Clear() { timeline.Clear(); shots.Clear(); dustClocks.Clear(); Feedback.Clear(); }
 
     public void Add(CombatEvent e, Battle battle)
     {
         Feedback.Add(e);
-        var source = e.SourceId == battle.Player.SpeciesId ? battle.Player : battle.Enemy;
-        var target = source == battle.Player ? battle.Enemy : battle.Player;
+        var source = e.SourceCombatantId == battle.Player.CombatantId ? battle.Player : battle.Enemy;
+        var target = e.TargetCombatantId == battle.Player.CombatantId ? battle.Player :
+            e.TargetCombatantId == battle.Enemy.CombatantId ? battle.Enemy : source == battle.Player ? battle.Enemy : battle.Player;
         var definition = source.Moves.FirstOrDefault(m => m.Definition.Id == e.MoveId)?.Definition;
         var anchors = definition == null || e.Kind == "prepare" ? Sprites(source).CurrentAnchors(source) :
             Sprites(source).HitAnchors(e.Kind is "launch" or "wave" ? e.Position : source.Position, definition.Animation, e.Direction);
         var origin = e.MoveId == "tail-whip" ? anchors.Body - e.Direction * 6 : anchors.Head + e.Direction * 3;
-        var impact = e.Kind == "hit" ? (e.Outcome == "attribute" ? Sprites(target).CurrentAnchors(target).Head : Sprites(target).CurrentAnchors(target).Body) : e.Position + new NVector2(0, -7);
+        var impact = e.Kind is "hit" or "stat" ? (e.Outcome == "attribute" || e.Kind == "stat" ? Sprites(target).CurrentAnchors(target).Head : Sprites(target).CurrentAnchors(target).Body) : e.Position + new NVector2(0, -7);
         if (e.Kind == "launch" && e.Shot is { } shot)
         {
             // Same frame as the real spawn. A fixed render offset places its origin at the head;
@@ -49,11 +50,17 @@ internal sealed class CombatEffects(PixelCanvas canvas, SpriteSet mudkip, Sprite
         foreach (var actor in new[] { battle.Player, battle.Enemy })
         {
             if (battle.AdvancedTime <= 0) continue;
-            if (actor.State != BrainState.Executing || actor.Active?.Definition.Id != "tackle" || actor.Velocity.LengthSquared() <= 1)
-            { dustClocks[actor.SpeciesId] = 0; continue; }
-            float clock = dustClocks.GetValueOrDefault(actor.SpeciesId) - dt;
-            if (clock <= 0) { timeline.Dust(actor.Position, actor.Aim); clock = .045f; }
-            dustClocks[actor.SpeciesId] = clock;
+            bool rushing = actor.IsManualDodging || actor.State == BrainState.Executing && actor.Active?.Definition.Id == "tackle";
+            if (!rushing || actor.Velocity.LengthSquared() <= 1)
+            { dustClocks[actor.CombatantId] = 0; continue; }
+            float clock = dustClocks.GetValueOrDefault(actor.CombatantId) - dt;
+            if (clock <= 0)
+            {
+                timeline.Dust(actor.Position, actor.IsManualDodging ? actor.ManualDodgeDirection : actor.Aim,
+                    actor.IsManualDodging ? "" : "tackle");
+                clock = .045f;
+            }
+            dustClocks[actor.CombatantId] = clock;
         }
         PeakBursts = Math.Max(PeakBursts, BurstCount); PeakMarks = Math.Max(PeakMarks, MarkCount);
     }

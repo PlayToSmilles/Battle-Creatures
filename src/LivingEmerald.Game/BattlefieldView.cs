@@ -51,7 +51,8 @@ internal sealed class BattlefieldView(PixelCanvas canvas, SpriteBatch batch, int
         }
     }
 
-    public void Entities(Battle battle, SpriteSet mudkip, SpriteSet squirtle, IEnumerable<(float Y, Action Draw)>? extraDraws = null, Func<string, float>? flash = null)
+    public void Entities(Battle battle, IReadOnlyDictionary<string, SpriteSet> sprites,
+        IEnumerable<(float Y, Action Draw)>? extraDraws = null, Func<string, float>? flash = null)
     {
         var draws = new List<(float Y, Action Draw)>();
         foreach (var obstacle in battle.World.Obstacles)
@@ -64,7 +65,7 @@ internal sealed class BattlefieldView(PixelCanvas canvas, SpriteBatch batch, int
             var creature = actor;
             draws.Add((creature.Position.Y, () =>
             {
-                var head = (creature == battle.Player ? mudkip : squirtle).Draw(batch, creature, flash?.Invoke(creature.SpeciesId) ?? 0);
+                var head = sprites[creature.SpeciesId].Draw(batch, creature, flash?.Invoke(creature.CombatantId) ?? 0);
                 if (creature == battle.Player && !creature.Defeated)
                 {
                     int x = (int)head.X, y = (int)head.Y - 9;

@@ -1,0 +1,36 @@
+{
+  "playerId": "0258",
+  "enemyId": "0007",
+  "species": [
+    {
+      "id": "0258",
+      "name": "Mudkip",
+      "maxHP": 160,
+      "attack": 65,
+      "defense": 58,
+      "specialAttack": 62,
+      "specialDefense": 60,
+      "speed": 44,
+      "radius": 8,
+      "element": "Water",
+      "moveIds": ["tackle", "water-gun", "mud-slap", "growl"],
+      "spriteDirectory": "sprites/0258",
+      "animationPath": "sprites/0258/AnimData.xml"
+    },
+    {
+      "id": "0007",
+      "name": "Squirtle",
+      "maxHP": 160,
+      "attack": 65,
+      "defense": 58,
+      "specialAttack": 62,
+      "specialDefense": 60,
+      "speed": 44,
+      "radius": 8,
+      "element": "Water",
+      "moveIds": ["tackle", "water-gun", "bubble", "tail-whip"],
+      "spriteDirectory": "sprites/0007",
+      "animationPath": "sprites/0007/AnimData.xml"
+    }
+  ]
+}

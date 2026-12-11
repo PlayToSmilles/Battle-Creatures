@@ -2,14 +2,14 @@
 
 Mudkip: Tackle, Water Gun, Mud-Slap, Growl. Squirtle: Tackle, Water Gun, Bubble, Tail Whip. Ambos têm quatro espaços; não há aprendizado ou troca de golpes.
 
-| Golpe | Categoria | Tipo / potência | Alcance | Preparação / execução mínima / recuperação | Recarga | PP |
+| Golpe | Execução | Tipo / potência | Alcance | Preparação / execução mínima / recuperação | Recarga | PP |
 |---|---|---|---:|---|---:|---:|
 | Tackle | Investida | Normal / 40 | 54 | 0,36 / 0,46 / 0,40 s | 2,2 s | 35 |
 | Water Gun | Projétil | Água / 40 | 148 | 0,44 / 0,56 / 0,32 s | 2,6 s | 25 |
 | Mud-Slap | Projétil | Terra / 20 | 116 | 0,40 / 0,56 / 0,32 s | 3,4 s | 10 |
-| Growl | Atributo | Normal / ataque ×0,7 por 7 s | 94 | 0,30 / 0,55 / 0,30 s | 5 s | 40 |
+| Growl | Atributo | Normal / Attack -1 por 7 s | 94 | 0,30 / 0,55 / 0,30 s | 5 s | 40 |
 | Bubble | Projétil | Água / 40 | 156 | 0,52 / 0,56 / 0,36 s | 3,2 s | 30 |
-| Tail Whip | Atributo | Normal / defesa ×0,7 por 7 s | 90 | 0,34 / 0,55 / 0,32 s | 5 s | 30 |
+| Tail Whip | Atributo | Normal / Defense -1 por 7 s | 90 | 0,34 / 0,55 / 0,32 s | 5 s | 30 |
 
 Unidades de alcance/velocidade são pixels lógicos do mundo, não tiles. Execução real = maior valor entre execução mínima e duração XML da animação da espécie. Os corpos usam Attack/Shoot/Charge e o HitFrame original; não há duração de sprites idêntica assumida entre espécies.
 
@@ -28,9 +28,9 @@ Tackle avança a 230 unidades/s, colide fisicamente e causa dano uma única vez 
 Simplificações deliberadas:
 
 - HP 160, ataque 65, defesa 58, ataque especial 62, defesa especial 60 e velocidade 44 para ambos, para experimentar o sistema. Não são estatísticas calculadas de espécies reais. Ambos são Água.
-- Fórmula determinística baseada em nível de referência 12: `floor((((2*12/5 + 2) * potência * ataque/defesa / 50) + 2) * STAB * tipo)`, mínimo 1. Investida usa atributos físicos, projéteis usam especiais; STAB 1,5 e Água contra Água 0,5. Sem crítico, variação aleatória, IV/EV, habilidades ou tabela completa de tipos.
-- Mud-Slap reduz velocidade para ×0,7 por 3 s, em vez de precisão. Isso torna seu efeito observável no movimento. Bubble é um projétil mais lento/maior, sem redução de velocidade adicional.
-- Growl afeta apenas ataque físico; Tail Whip, defesa física. Efeitos expiram e renovam duração sem acumular multiplicadores.
+- Fórmula determinística baseada em nível de referência 12: `floor((((2*12/5 + 2) * potência * ataque/defesa / 50) + 2) * STAB * tipo)`, mínimo 1. DamageCategory Physical usa Attack/Defense efetivos, Special usa SpecialAttack/SpecialDefense efetivos e Status não causa dano direto; a execução é independente; STAB 1,5 e Água contra Água 0,5. Sem crítico, variação aleatória, IV/EV, habilidades ou tabela completa de tipos.
+- Mud-Slap aplica Speed -1 (×2/3) por 3 s, em vez de precisão. Isso torna seu efeito observável no movimento. Bubble é um projétil mais lento/maior, sem redução de velocidade adicional.
+- Growl afeta apenas ataque físico; Tail Whip, defesa física. Estágios somam entre -2 e +2, com fatores 0,5; 2/3; 1; 1,5; 2. Reaplicação usa a maior duração, inclusive no limite; opostos cancelam, zero remove o efeito e expiração retorna a zero. HP fica fora do sistema.
 - Charge pode ser interrompida pela transição de preparação para execução; os quadros exibidos mantêm suas durações. Hurt pode interromper repouso/movimento; uma ação comprometida continua até a recuperação, salvo derrota.
 - Atingir zero HP encerra o combate; projéteis restantes são descartados. Não há cura, captura ou save. R recria as entidades e zera todas as condições da batalha.
 

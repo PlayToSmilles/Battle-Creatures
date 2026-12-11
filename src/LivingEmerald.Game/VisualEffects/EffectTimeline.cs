@@ -13,12 +13,16 @@ internal sealed class EffectTimeline
     private int serial;
     public void Add(CombatEvent e, Vector2 origin, Vector2 impact)
     {
-        if (e.Kind == "prepare" && e.MoveId == "growl") AddBurst("breath", e, origin, .24f);
+        if (e.Kind == "stat") AddBurst("stat", e, impact, .65f);
+        else if (e.Kind == "prepare" && e.MoveId == "growl") AddBurst("breath", e, origin, .24f);
         else if (e.Kind == "launch") AddBurst("muzzle", e, origin, .14f);
         else if (e.Kind == "wave") AddBurst(e.MoveId == "tail-whip" ? "arc" : "sound", e, origin, e.MoveId == "tail-whip" ? .28f : .40f);
         else if (e.Kind == "hit")
         {
-            AddBurst(e.Outcome == "attribute" ? "stat" : "impact", e, impact, e.Outcome == "attribute" ? .65f : e.MoveId == "tackle" ? .18f : .32f);
+            AddBurst(e.Outcome == "attribute" ? "stat" : "impact", e.Stat is {} stat ? e with { Text = stat.Caption } : e,
+                impact, e.Outcome == "attribute" ? .65f : e.MoveId == "tackle" ? .18f : .32f);
+            if (e.Stat is {} change && e.Outcome != "attribute")
+                AddBurst("stat", e with { Text = change.Caption }, impact + new Vector2(0, -12), .65f);
             if (e.Outcome != "attribute" && (e.HpLost == null || e.HpLost > 0))
                 AddBurst("number", e.HpLost is int hp ? e with { Text = "-" + hp } : e, impact, .65f);
             if (e.MoveId == "mud-slap") AddMark(e);
@@ -29,7 +33,8 @@ internal sealed class EffectTimeline
             if (e.MoveId == "mud-slap" && e.Outcome == "obstacle") AddMark(e);
         }
     }
-    public void Dust(Vector2 foot, Vector2 direction) => AddBurst("dust", new("", foot, Element.Normal, MoveId: "tackle", Direction: direction), foot, .25f);
+    public void Dust(Vector2 foot, Vector2 direction, string moveId = "tackle") =>
+        AddBurst("dust", new("", foot, Element.Normal, MoveId: moveId, Direction: direction), foot, .25f);
     private void AddMark(CombatEvent e)
     {
         if (marks.Count == MaxMarks) marks.RemoveAt(0);
@@ -38,7 +43,8 @@ internal sealed class EffectTimeline
     private void AddBurst(string kind, CombatEvent e, Vector2 point, float duration)
     {
         if (bursts.Count == MaxBursts) bursts.RemoveAt(0);
-        bursts.Add(new(kind, e.MoveId, point, e.Direction, e.Text, e.Outcome, duration, serial++));
+        bursts.Add(new(kind, e.MoveId, point, e.Direction, e.Text, e.Outcome, duration, serial++, e.Stat?.Stage ?? 0,
+            e.Stat?.Kind == StatChangeKind.Changed));
     }
     public void Update(float dt)
     {
@@ -49,13 +55,15 @@ internal sealed class EffectTimeline
     public void Clear() { bursts.Clear(); marks.Clear(); serial = 0; }
 }
 internal sealed class VisualEffect(string kind, string moveId, Vector2 position, Vector2 direction,
-    string text, string outcome, float duration, int seed)
+    string text, string outcome, float duration, int seed, int stage = 0, bool stageChanged = false)
 {
     public string Kind { get; } = kind;
     public string MoveId { get; } = moveId;
     public Vector2 Position { get; } = position;
     public Vector2 Direction { get; } = direction;
     public string Text { get; } = text;
+    public int Stage { get; } = stage;
+    public bool StageChanged { get; } = stageChanged;
     public string Outcome { get; } = outcome;
     public float Duration { get; } = duration;
     public int Seed { get; } = seed;

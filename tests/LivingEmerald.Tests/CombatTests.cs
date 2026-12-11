@@ -12,8 +12,7 @@ public sealed class CombatTests(ITestOutputHelper output)
     {
         var moves = MoveData.Load(Path.Combine(Assets, "moves.json"));
         return new(new WorldGeometry(new(0, 0, 600, 300)), moves,
-            AnimationClip.Load(Path.Combine(Assets, "sprites/0258/AnimData.xml")),
-            AnimationClip.Load(Path.Combine(Assets, "sprites/0007/AnimData.xml")), new(200, 150), new(200 + distance, 150),
+            BattleSpecies.Player(), BattleSpecies.Enemy(), new(200, 150), new(200 + distance, 150),
             initialControl: PlayerControlMode.Autonomous);
     }
     internal static void FreezeEnemy(Battle b, float phaseTime = -1000)
@@ -37,10 +36,10 @@ public sealed class CombatTests(ITestOutputHelper output)
         Assert.Equal(5, Damage.Calculate(b.Player, b.Enemy, b.Player.Moves[1].Definition));
         int normal = Damage.Calculate(b.Player, b.Enemy, b.Player.Moves[0].Definition);
         Assert.Equal(8, normal);
-        b.Enemy.ApplyEffect(AttributeKind.Defense, .5f, 4);
+        b.Enemy.ApplyEffect(AttributeKind.Defense, -2, 4);
         Assert.True(Damage.Calculate(b.Player, b.Enemy, b.Player.Moves[0].Definition) > normal);
         Assert.Equal(5, Damage.Calculate(b.Player, b.Enemy, b.Player.Moves[1].Definition));
-        b.Player.ApplyEffect(AttributeKind.Attack, .5f, 4);
+        b.Player.ApplyEffect(AttributeKind.Attack, -2, 4);
         Assert.Equal(normal, Damage.Calculate(b.Player, b.Enemy, b.Player.Moves[0].Definition));
     }
     [Fact] public void OrderDoesNotDealInstantDamageOrConsumePp()
@@ -115,25 +114,25 @@ public sealed class CombatTests(ITestOutputHelper output)
         var world = new WorldGeometry(new(0, 0, 600, 300), new[] { new Box(240, 130, 5, 40) });
         Assert.False(world.ClearLine(new(220, 150), new(280, 150), 3));
         var moves = MoveData.Load(Path.Combine(Assets, "moves.json"));
-        var blocked = new Battle(world, moves, b.Player.Animations, b.Enemy.Animations, new(200, 150), new(280, 150),
+        var blocked = new Battle(world, moves, (b.Player.Species, b.Player.Animations), (b.Enemy.Species, b.Enemy.Animations), new(200, 150), new(280, 150),
             initialControl: PlayerControlMode.Autonomous);
         FreezeEnemy(blocked);
         blocked.Projectiles.Add(new(blocked.Player, moves["water-gun"], new(220, 150), Vector2.UnitX));
         Advance(blocked, .5f);
         Assert.Equal(160, blocked.Enemy.HP); Assert.Empty(blocked.Projectiles); Assert.Equal(1, blocked.Misses);
     }
-    [Fact] public void TemporaryAttributeEffectsExpireAndRefreshWithoutStacking()
+    [Fact] public void TemporaryAttributeStagesAccumulateAndExpire()
     {
         var b = Create();
-        b.Player.ApplyEffect(AttributeKind.Attack, .7f, 1);
-        b.Player.ApplyEffect(AttributeKind.Attack, .7f, 1);
-        Assert.Single(b.Player.Effects); Assert.Equal(.7f, b.Player.Multiplier(AttributeKind.Attack));
+        b.Player.ApplyEffect(AttributeKind.Attack, -1, 1);
+        b.Player.ApplyEffect(AttributeKind.Attack, -1, 1);
+        Assert.Single(b.Player.Effects); Assert.Equal(.5f, b.Player.Multiplier(AttributeKind.Attack));
         Advance(b, 1.2f); Assert.Equal(1, b.Player.Multiplier(AttributeKind.Attack));
     }
     [Fact] public void GrowlAndTailWhipTargetCorrespondingAttributes()
     {
         var b = Create(70); FreezeEnemy(b); b.Order(3); Advance(b, 2);
-        Assert.Equal(.7f, b.Enemy.Multiplier(AttributeKind.Attack));
+        Assert.Equal(2f / 3, b.Enemy.Multiplier(AttributeKind.Attack));
         Assert.Equal(1, b.Enemy.Multiplier(AttributeKind.Defense)); Assert.Equal(160, b.Enemy.HP);
         var whip = b.Enemy.Moves[3].Definition;
         Assert.Equal(AttributeKind.Defense, whip.Debuff);
@@ -146,7 +145,7 @@ public sealed class CombatTests(ITestOutputHelper output)
     }
     [Fact] public void ResetRestoresEntireBattle()
     {
-        var b = Create(); b.Player.TakeDamage(40); b.Player.ApplyEffect(AttributeKind.Speed, .5f, 4);
+        var b = Create(); b.Player.TakeDamage(40); b.Player.ApplyEffect(AttributeKind.Speed, -2, 4);
         b.Player.Moves[0].PP = 1; b.Player.Moves[0].Cooldown = 5;
         b.Player.Position = new(40, 40); b.Enemy.TakeDamage(10000); b.Reset();
         Assert.False(b.Finished); Assert.Equal(160, b.Player.HP); Assert.Equal(160, b.Enemy.HP);
@@ -204,7 +203,7 @@ public sealed class CombatTests(ITestOutputHelper output)
             var template = Create();
             var b = new Battle(new WorldGeometry(new(24, 82, 432, 118),
                 new[] { new Box(78, 100, 18, 13), new Box(382, 159, 20, 13) }),
-                MoveData.Load(Path.Combine(Assets, "moves.json")), template.Player.Animations, template.Enemy.Animations,
+                MoveData.Load(Path.Combine(Assets, "moves.json")), (template.Player.Species, template.Player.Animations), (template.Enemy.Species, template.Enemy.Animations),
                 new(163.2f, 143.1f), new(316.8f, 124.2f), initialControl: PlayerControlMode.Autonomous);
             for (int i = 0; i < 60 * 150 && !b.Finished; i++)
             {

@@ -1,0 +1,161 @@
+using System.Collections.Immutable;
+using System.Globalization;
+using LivingEmerald.Core;
+
+namespace LivingEmerald.Game;
+
+internal sealed partial class DeveloperLabPanel
+{
+    private enum Choice { None, Element, Move, Species }
+    private sealed record SpeciesField(string Label, Func<SpeciesDefinition, string> Read,
+        Func<SpeciesDefinition, string, SpeciesDefinition> Edit, Choice Choices = Choice.None);
+
+    private static readonly SpeciesField[] attributes =
+    [
+        new("NOME", s => s.Name, (s, value) => s with { Name = value }),
+        new("HP MAXIMO", s => s.MaxHP.ToString(CultureInfo.InvariantCulture), (s, value) => s with { MaxHP = ParseInteger(value) }),
+        Stat("ATAQUE", s => s.Attack, (s, value) => s with { Attack = value }),
+        Stat("DEFESA", s => s.Defense, (s, value) => s with { Defense = value }),
+        Stat("ATAQUE ESPECIAL", s => s.SpecialAttack, (s, value) => s with { SpecialAttack = value }),
+        Stat("DEFESA ESPECIAL", s => s.SpecialDefense, (s, value) => s with { SpecialDefense = value }),
+        Stat("VELOCIDADE  PX/S", s => s.Speed, (s, value) => s with { Speed = value }),
+        Stat("RAIO DE COLISAO  PX", s => s.Radius, (s, value) => s with { Radius = value }),
+        new("TIPO PRIMARIO", s => s.Element.ToString(), (s, value) => s with { Element = Enum.Parse<Element>(value) }, Choice.Element)
+    ];
+
+    private static readonly SpeciesField[] loadout = Enumerable.Range(0, 4).Select(slot =>
+        new SpeciesField($"GOLPE {slot + 1}", s => s.MoveIds[slot],
+            (s, value) => s with { MoveIds = s.MoveIds.SetItem(slot, value) }, Choice.Move)).ToArray();
+
+    private readonly SpeciesCatalog? originalSpecies;
+    private SpeciesCatalog? activeSpecies;
+    private Dictionary<(string Id, SpeciesField Field), string> speciesDraft = [];
+    private string draftPlayer = "", draftEnemy = "";
+    private bool speciesTab;
+    private int speciesIndex, speciesSection, speciesField;
+
+    private SpeciesDefinition SelectedSpecies => originalSpecies!.Species[speciesIndex];
+    private SpeciesDefinition ActiveSpecies => activeSpecies!.Species.First(s => s.Id == SelectedSpecies.Id);
+    private SpeciesField CurrentSpeciesField => speciesSection == 1 ? loadout[speciesField] : attributes[speciesField];
+    private Choice CurrentChoice => speciesTab
+        ? speciesSection == 2 ? Choice.Species : CurrentSpeciesField.Choices : Choice.None;
+    private string SpeciesSectionName => speciesSection switch { 1 => "GOLPES EQUIPADOS", 2 => "DUELO", _ => "ATRIBUTOS" };
+    private string SpeciesFieldName => speciesSection == 2 ? speciesField == 0 ? "JOGADOR" : "RIVAL" : CurrentSpeciesField.Label;
+
+    private string SpeciesValue
+    {
+        get => speciesSection == 2 ? speciesField == 0 ? draftPlayer : draftEnemy : SpeciesText(SelectedSpecies, CurrentSpeciesField);
+        set
+        {
+            if (speciesSection != 2) speciesDraft[(SelectedSpecies.Id, CurrentSpeciesField)] = value;
+            else if (speciesField == 0) draftPlayer = value;
+            else draftEnemy = value;
+        }
+    }
+
+    private string SpeciesComparison(SpeciesCatalog catalog, SpeciesDefinition species) => speciesSection == 2
+        ? speciesField == 0 ? catalog.PlayerId : catalog.EnemyId
+        : CurrentSpeciesField.Read(species);
+
+    private static SpeciesField Stat(string label, Func<SpeciesDefinition, float> read,
+        Func<SpeciesDefinition, float, SpeciesDefinition> edit) =>
+        new(label, s => read(s).ToString("R", CultureInfo.InvariantCulture), (s, value) => edit(s, ParseNumber(value)));
+
+    private string SpeciesText(SpeciesDefinition species, SpeciesField field) =>
+        speciesDraft.TryGetValue((species.Id, field), out var text) ? text : field.Read(species);
+
+    private bool SpeciesPending => originalSpecies != null &&
+        (draftPlayer != activeSpecies!.PlayerId || draftEnemy != activeSpecies.EnemyId ||
+        originalSpecies.Species.Zip(activeSpecies.Species).Any(pair =>
+            attributes.Concat(loadout).Any(attribute => SpeciesText(pair.First, attribute) != attribute.Read(pair.Second))));
+
+    private void NavigateSpecies(int step)
+    {
+        switch (focus)
+        {
+            case Control.Next:
+                speciesIndex = Wrap(speciesIndex + step, originalSpecies!.Species.Length);
+                speciesField = 0;
+                break;
+            case Control.SectionNext:
+                speciesSection = Wrap(speciesSection + step, 3);
+                speciesField = 0;
+                break;
+            case Control.FieldNext:
+                int count = speciesSection switch { 1 => loadout.Length, 2 => 2, _ => attributes.Length };
+                speciesField = Wrap(speciesField + step, count);
+                break;
+            case Control.Value when CurrentChoice != Choice.None:
+                var choices = CurrentChoice switch
+                {
+                    Choice.Move => original.Select(move => move.Id).ToArray(),
+                    Choice.Species => originalSpecies!.Species.Select(species => species.Id).ToArray(),
+                    _ => Enum.GetNames<Element>()
+                };
+                SpeciesValue = choices[Wrap(Array.IndexOf(choices, SpeciesValue) + step, choices.Length)];
+                SetStatus("");
+                break;
+        }
+    }
+
+    private string DisplayValue(string value) => CurrentChoice switch
+    {
+        Choice.Move => active[value].Name,
+        Choice.Species => SpeciesText(originalSpecies!.Species.First(s => s.Id == value), attributes[0]),
+        _ => value
+    };
+
+    private SpeciesCatalog? BuildSpeciesCandidate(IReadOnlyDictionary<string, MoveDefinition> moves)
+    {
+        if (originalSpecies == null) return null;
+        var candidate = ImmutableArray.CreateBuilder<SpeciesDefinition>(originalSpecies.Species.Length);
+        foreach (var species in originalSpecies.Species)
+        {
+            var edited = species;
+            foreach (var field in attributes.Concat(loadout))
+            {
+                if (!speciesDraft.TryGetValue((species.Id, field), out var value)) continue;
+                try { edited = field.Edit(edited, value); }
+                catch (FormatException error)
+                {
+                    throw new InvalidDataException($"{species.Name} / {field.Label}: {error.Message}", error);
+                }
+            }
+            candidate.Add(edited);
+        }
+        return SpeciesData.Validate(new(draftPlayer, draftEnemy, candidate.MoveToImmutable()), moves);
+    }
+
+    private void ReadSpeciesDraft(SpeciesCatalog catalog)
+    {
+        if (catalog.Species.Length != originalSpecies!.Species.Length)
+            throw new InvalidDataException("O perfil deve conter as especies originais.");
+        var edits = new Dictionary<(string Id, SpeciesField Field), string>();
+        foreach (var species in originalSpecies.Species)
+        {
+            var loaded = catalog.Species.FirstOrDefault(s => s.Id == species.Id);
+            if (loaded == null || loaded.SpriteDirectory != species.SpriteDirectory || loaded.AnimationPath != species.AnimationPath)
+                throw new InvalidDataException($"{species.Id}: preserve o identificador e os caminhos dos recursos.");
+            foreach (var field in attributes.Concat(loadout))
+            {
+                string value = field.Read(loaded);
+                if (value != field.Read(species)) edits.Add((species.Id, field), value);
+            }
+        }
+        speciesDraft = edits;
+        draftPlayer = catalog.PlayerId;
+        draftEnemy = catalog.EnemyId;
+    }
+
+    private void RestoreSpecies(bool all)
+    {
+        if (all)
+        {
+            speciesDraft.Clear();
+            draftPlayer = originalSpecies!.PlayerId;
+            draftEnemy = originalSpecies.EnemyId;
+        }
+        else foreach (var field in attributes.Concat(loadout)) speciesDraft.Remove((SelectedSpecies.Id, field));
+        SetStatus(all ? "Especies e duelo restaurados no rascunho." : "Especie restaurada no rascunho.");
+    }
+}

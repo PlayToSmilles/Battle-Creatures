@@ -4,7 +4,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
-    <!-- Keep restore/build/test and Windows publishing on the same locked runtime graph. -->
-    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <!-- Keep restore, build, tests, and both publications on the same locked runtime graph. -->
+    <RuntimeIdentifiers>win-x64;linux-x64</RuntimeIdentifiers>
   </PropertyGroup>
 </Project>

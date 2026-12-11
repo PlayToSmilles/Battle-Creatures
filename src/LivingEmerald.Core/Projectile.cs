@@ -15,4 +15,5 @@ public sealed class Projectile(Fighter owner, MoveDefinition move, Vector2 origi
 // Optional presentation metadata; no consumer is required for the simulation to run.
 public sealed record CombatEvent(string Kind, Vector2 Position, Element Element, string Text = "",
     string MoveId = "", string SourceId = "", Vector2 Direction = default, string Outcome = "", Projectile? Shot = null,
-    int? HpLost = null, string TargetId = "", ImpactSettings? Feedback = null);
+    int? HpLost = null, string TargetId = "", ImpactSettings? Feedback = null,
+    string SourceCombatantId = "", string TargetCombatantId = "", StatChange? Stat = null);
