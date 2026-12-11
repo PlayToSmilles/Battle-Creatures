@@ -1,12 +1,18 @@
 # Pokémon Living Emerald — Combat Lab
 
-Protótipo nativo Windows em **C# / MonoGame DesktopGL**. Na PLE-003.3, Mudkip começa com **controle manual, mira pelo mouse e movimento durante golpes conforme a fase**; Tab alterna para o modo autônomo. Squirtle permanece inteiramente autônomo e usa os mesmos multiplicadores. Inicia diretamente no campo de grama com dois obstáculos.
+Protótipo para Windows x64 e Linux x64 em **C# / MonoGame DesktopGL**. Na PLE-003.3, Mudkip começa com **controle manual, mira pelo mouse e movimento durante golpes conforme a fase**; Tab alterna para o modo autônomo. Squirtle permanece inteiramente autônomo e usa os mesmos multiplicadores. Inicia diretamente no campo de grama com dois obstáculos.
 
 ```powershell
 dotnet run --project src/LivingEmerald.Game -c Release
 ```
 
-Ou abra `artifacts/windows/LivingEmerald.Game.exe`, após a publicação descrita em [BUILD](docs/BUILD.md). O pacote publicado inclui o runtime .NET; mantenha a pasta inteira junta.
+Após publicar conforme [BUILD](docs/BUILD.md), execute `artifacts/windows/LivingEmerald.Game.exe` no Windows ou `./artifacts/linux/LivingEmerald.Game` no Linux. O pacote inclui o runtime .NET. Mantenha a pasta inteira junta.
+
+No Arch Linux, a partir da raiz do repositório e em uma sessão gráfica:
+
+```bash
+./artifacts/linux/LivingEmerald.Game
+```
 
 | Tecla | Ação |
 |---|---|
@@ -39,6 +45,10 @@ A PLE-003.1 foi aprovada pelo responsável. A PLE-003.2 acrescenta knockback cur
 
 WASD/setas agora também permitem movimento durante ações, conforme a fase e o perfil em `assets/moves.json`. A mira permanece capturada na ordem: é possível recuar enquanto Water Gun sai para a direção oposta. Tackle bloqueia movimento voluntário na preparação/execução e mantém sua investida; a recuperação permite metade da velocidade. Manual e autônomo usam a mesma regra. Controles e HUD preservados.
 
-[Relatório PLE-003.3](docs/PLE-003.3_REPORT.md). O Developer Lab foi registrado como etapa futura PLE-003.3B no [roadmap](docs/ROADMAP.md); o painel ainda não foi implementado.
+A PLE-003.3 recebeu aprovação visual do responsável. [Relatório PLE-003.3](docs/PLE-003.3_REPORT.md)
 
-[Auditoria Git Hygiene](docs/GIT_HYGIENE_REPORT.md): inventário, limpeza do índice, procedência dos assets e reprodução em clone limpo. A publicação foi autorizada após a revisão da auditoria; as evidências locais foram preservadas.
+## Developer Lab
+
+Passe `--developer-lab` ao executável para habilitar a engrenagem. Clique nela ou use **F1** para pausar e abrir o painel. Na aba **Debug**, marque as camadas que quer acompanhar e feche o painel para jogar com elas ativas. Na seção **Duelo**, escolha as espécies do jogador e do rival. Use **Aplicar e reiniciar** para testar o rascunho. A aba **SIM** executa lotes a partir das definições ativas e exporta os resultados em JSON. [Comandos e localização dos perfis](docs/BUILD.md) · [Relatório da simulação](docs/PLE-003.3B.6_REPORT.md)
+
+A auditoria Git Hygiene recebeu aprovação final. As evidências estão fora do índice e podem ser recuperadas pelo commit histórico. [Relatório de auditoria](docs/GIT_HYGIENE_REPORT.md)

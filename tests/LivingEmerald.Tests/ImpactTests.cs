@@ -10,12 +10,11 @@ public sealed class ImpactTests
 {
     private const float Dt = 1f / 60;
     private static readonly string Assets = Path.Combine(AppContext.BaseDirectory, "assets");
-    private static Battle Create(Vector2? player = null, Vector2? enemy = null, WorldGeometry? world = null,
+    internal static Battle Create(Vector2? player = null, Vector2? enemy = null, WorldGeometry? world = null,
         Dictionary<string, MoveDefinition>? moves = null)
     {
         var b = new Battle(world ?? new(new(0, 0, 600, 300)), moves ?? MoveData.Load(Path.Combine(Assets, "moves.json")),
-            AnimationClip.Load(Path.Combine(Assets, "sprites/0258/AnimData.xml")),
-            AnimationClip.Load(Path.Combine(Assets, "sprites/0007/AnimData.xml")), player ?? new(200, 150), enemy ?? new(250, 150));
+            BattleSpecies.Player(), BattleSpecies.Enemy(), player ?? new(200, 150), enemy ?? new(250, 150));
         CombatTests.FreezeEnemy(b);
         return b;
     }

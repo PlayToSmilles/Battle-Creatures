@@ -46,22 +46,24 @@
 - [x] Multiplicadores de preparação, execução e recuperação nos dados dos golpes.
 - [x] Movimento manual/autônomo compartilhando colisão e preservando mira comprometida, investida, knockback e hitstop.
 - [x] 138 testes, validação visual de 13 cenários e publicação Windows x64 para revisão.
-- [ ] Revisão do responsável da PLE-003.3.
+- [x] Aprovação visual da PLE-003.3 pelo responsável.
+
+## Git Hygiene e suporte multiplataforma
+
+- [x] Aprovação final da auditoria e conferência dos 9.005 caminhos de evidências fora do índice.
+- [x] Restore bloqueado, build Release, 138 testes e publicações autocontidas Windows x64 e Linux x64 com MonoGame DesktopGL compartilhado.
+- [x] Execução automatizada do binário Linux no Arch em modo offscreen.
+- [x] Validação presencial da publicação multiplataforma no Arch Linux e no Windows concluída e aprovada pelo responsável.
 
 ## PLE-003.3B — Developer Lab
 
-Etapa futura; não implementada na PLE-003.3. Investigar e implementar um painel interno opcional, acessível somente como ferramenta de desenvolvimento, para visualizar, editar, testar, salvar e restaurar parâmetros de espécies e golpes sem recompilar. Usar diretamente as definições utilizadas pela simulação, mantendo uma única fonte de verdade e sem configuração paralela.
-
-Prioridade inicial:
-
-- Potência, alcance, PP e recarga dos golpes.
-- Tempos das fases e velocidade dos projéteis.
-- Parâmetros de impacto.
-- Multiplicadores de movimentação por fase.
-
-Validar alterações experimentais antes de aplicar. Preservar a consistência dos golpes já iniciados e projéteis existentes. Salvamento permanente somente por ação explícita; permitir restaurar os parâmetros. Investigar também os atributos de espécies hoje fixos em Fighter, sem criar classes por espécie desnecessárias.
-
-Antes do painel, cumprir AGENTS: investigar o código e a arquitetura, planejar a integração proporcionalmente, implementar e validar. Nenhuma dependência de UI, interface do painel ou abstração antecipada está autorizada na PLE-003.3.
+- [x] **PLE-003.3B.1 — Investigação e planejamento**. Plano apresentado para aprovação. [Plano do Developer Lab](PLE-003.3B_PLAN.md)
+- [x] Aprovação do responsável para implementar a PLE-003.3B.2.
+- [x] **PLE-003.3B.2 — Painel e velocidade dos projéteis**. Piloto testado presencialmente e aprovado pelo responsável. [Relatório](PLE-003.3B.2_REPORT.md)
+- [x] **PLE-003.3B.3 — Campos de golpes e persistência**. Testada presencialmente e aprovada pelo responsável. [Relatório](PLE-003.3B.3_REPORT.md)
+- [x] **PLE-003.3B.4 — Dados de espécies**. Catálogo, atributos e golpes equipados no laboratório, seleção independente do duelo e perfil local. [Relatório para revisão](PLE-003.3B.4_REPORT.md)
+- [x] **PLE-003.3B.5 — Diagnóstico visual**. Camadas independentes da arena e leitura do estado de combate. Testada visualmente e aprovada pelo responsável. [Relatório](PLE-003.3B.5_REPORT.md)
+- [x] **PLE-003.3B.6 — Simulação em lote**. Executor sem renderização, métricas por combatente, espécie e golpe e exportação reproduzível em JSON. [Relatório para revisão](PLE-003.3B.6_REPORT.md)
 
 ## Após revisão
 

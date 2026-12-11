@@ -74,8 +74,7 @@ public sealed class EffectsTests
     {
         string assets = Path.Combine(AppContext.BaseDirectory, "assets");
         var b = new Battle(new(new(0, 0, 600, 300)), MoveData.Load(Path.Combine(assets, "moves.json")),
-            AnimationClip.Load(Path.Combine(assets, "sprites/0258/AnimData.xml")),
-            AnimationClip.Load(Path.Combine(assets, "sprites/0007/AnimData.xml")), new(200, 150), new(250, 150));
+            BattleSpecies.Player(), BattleSpecies.Enemy(), new(200, 150), new(250, 150));
         CombatTests.FreezeEnemy(b, -100);
         b.Order(1);
         for (int i = 0; i < 100; i++) b.Update(1f / 60);

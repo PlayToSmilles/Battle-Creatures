@@ -12,8 +12,7 @@ public sealed class CombatTests(ITestOutputHelper output)
     {
         var moves = MoveData.Load(Path.Combine(Assets, "moves.json"));
         return new(new WorldGeometry(new(0, 0, 600, 300)), moves,
-            AnimationClip.Load(Path.Combine(Assets, "sprites/0258/AnimData.xml")),
-            AnimationClip.Load(Path.Combine(Assets, "sprites/0007/AnimData.xml")), new(200, 150), new(200 + distance, 150),
+            BattleSpecies.Player(), BattleSpecies.Enemy(), new(200, 150), new(200 + distance, 150),
             initialControl: PlayerControlMode.Autonomous);
     }
     internal static void FreezeEnemy(Battle b, float phaseTime = -1000)
@@ -115,7 +114,7 @@ public sealed class CombatTests(ITestOutputHelper output)
         var world = new WorldGeometry(new(0, 0, 600, 300), new[] { new Box(240, 130, 5, 40) });
         Assert.False(world.ClearLine(new(220, 150), new(280, 150), 3));
         var moves = MoveData.Load(Path.Combine(Assets, "moves.json"));
-        var blocked = new Battle(world, moves, b.Player.Animations, b.Enemy.Animations, new(200, 150), new(280, 150),
+        var blocked = new Battle(world, moves, (b.Player.Species, b.Player.Animations), (b.Enemy.Species, b.Enemy.Animations), new(200, 150), new(280, 150),
             initialControl: PlayerControlMode.Autonomous);
         FreezeEnemy(blocked);
         blocked.Projectiles.Add(new(blocked.Player, moves["water-gun"], new(220, 150), Vector2.UnitX));
@@ -204,7 +203,7 @@ public sealed class CombatTests(ITestOutputHelper output)
             var template = Create();
             var b = new Battle(new WorldGeometry(new(24, 82, 432, 118),
                 new[] { new Box(78, 100, 18, 13), new Box(382, 159, 20, 13) }),
-                MoveData.Load(Path.Combine(Assets, "moves.json")), template.Player.Animations, template.Enemy.Animations,
+                MoveData.Load(Path.Combine(Assets, "moves.json")), (template.Player.Species, template.Player.Animations), (template.Enemy.Species, template.Enemy.Animations),
                 new(163.2f, 143.1f), new(316.8f, 124.2f), initialControl: PlayerControlMode.Autonomous);
             for (int i = 0; i < 60 * 150 && !b.Finished; i++)
             {

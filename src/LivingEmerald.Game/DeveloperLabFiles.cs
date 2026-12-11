@@ -1,0 +1,79 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using LivingEmerald.Core;
+
+namespace LivingEmerald.Game;
+
+internal sealed class DeveloperLabFiles(string? directory = null)
+{
+    private string Root
+    {
+        get
+        {
+            if (directory != null) return directory;
+            string userData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData,
+                Environment.SpecialFolderOption.DoNotVerify);
+            if (string.IsNullOrEmpty(userData)) throw new IOException("Pasta de dados do usuario indisponivel.");
+            return Path.Combine(userData, "Battle-Creatures", "DeveloperLab");
+        }
+    }
+
+    public string ProfilePath => Path.Combine(Root, "moves-experiment.json");
+    public string SpeciesPath => Path.Combine(Root, "species-experiment.json");
+
+    public Dictionary<string, MoveDefinition> Load() => MoveData.Load(ProfilePath);
+
+    public void Save(IEnumerable<MoveDefinition> moves) =>
+        Write(ProfilePath, stream => MoveData.Write(stream, moves), path => MoveData.Load(path), overwrite: true);
+
+    public string Export(IEnumerable<MoveDefinition> moves) =>
+        Write(ExportPath("moves"), stream => MoveData.Write(stream, moves), path => MoveData.Load(path), overwrite: false);
+
+    public SpeciesCatalog LoadSpecies(IReadOnlyDictionary<string, MoveDefinition> moves) => SpeciesData.Load(SpeciesPath, moves);
+
+    public void SaveSpecies(SpeciesCatalog catalog, IReadOnlyDictionary<string, MoveDefinition> moves) =>
+        Write(SpeciesPath, stream => SpeciesData.Write(stream, catalog), path => SpeciesData.Load(path, moves), overwrite: true);
+
+    public string ExportSpecies(SpeciesCatalog catalog, IReadOnlyDictionary<string, MoveDefinition> moves) =>
+        Write(ExportPath("species"), stream => SpeciesData.Write(stream, catalog), path => SpeciesData.Load(path, moves), overwrite: false);
+
+    private static readonly JsonSerializerOptions resultsJson = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        WriteIndented = true,
+        Converters = { new JsonStringEnumConverter() }
+    };
+
+    public string ExportSimulation(BattleSimulationResult result) =>
+        Write(ExportPath("simulation"), stream => JsonSerializer.Serialize(stream, result, resultsJson),
+            path =>
+            {
+                using var input = File.OpenRead(path);
+                using var document = JsonDocument.Parse(input);
+            }, overwrite: false);
+
+    private string ExportPath(string prefix) => Path.Combine(Root, "exports",
+        $"{prefix}-{DateTime.UtcNow:yyMMdd-HHmmss}-{Guid.NewGuid().ToString("N")[..5]}.json");
+
+    private static string Write(string path, Action<Stream> serialize, Action<string> validate, bool overwrite)
+    {
+        string folder = Path.GetDirectoryName(path)!;
+        Directory.CreateDirectory(folder);
+        string temporary = Path.Combine(folder, $".lab-{Guid.NewGuid():N}.tmp");
+        try
+        {
+            using (var stream = new FileStream(temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                serialize(stream);
+                stream.Flush(flushToDisk: true);
+            }
+            validate(temporary);
+            File.Move(temporary, path, overwrite);
+            return path;
+        }
+        finally
+        {
+            if (File.Exists(temporary)) File.Delete(temporary);
+        }
+    }
+}

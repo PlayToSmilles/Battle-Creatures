@@ -1,26 +1,102 @@
-# Build e execução Windows
+# Build e execução em Windows e Linux
 
-Ferramentas previamente instaladas: Windows 11 Pro x64, Git 2.54.0.windows.1, SDK .NET 10.0.300 e 10.0.302, runtime .NET 10.0.10. Foi escolhido **SDK 10.0.302** em `global.json`, alvo `net10.0` e **MonoGame.Framework.DesktopGL 3.8.6.1**, versão estável consultada no NuGet. Não foram instalados SDKs, templates globais ou componentes Windows nesta etapa.
+Para compilar, use o **SDK .NET 10.0.302** ou um patch compatível com `global.json`. A solução usa `net10.0` e **MonoGame.Framework.DesktopGL 3.8.6.1**. Os mesmos projetos compilam para Windows x64 (`win-x64`) e Linux x64 (`linux-x64`).
 
 Pacotes de teste fixados: Microsoft.NET.Test.Sdk 17.14.1, xUnit 2.9.3 e runner Visual Studio 3.1.4. Dependências transitivas e hashes estão nos `packages.lock.json`. DesktopGL traz SDL 2.32.10.2, OpenAL 1.24.3.4 e NVorbis 0.10.4 pelos pacotes MonoGame; não é preciso instalar SDL globalmente. Não se usa MGCB: PNGs são carregados diretamente, e fonte/terreno/VFX são primitivas originais.
 
-No PowerShell, a partir de `D:\dev\Pokemon`:
+Na raiz do repositório, em PowerShell ou Bash:
 
-```powershell
-dotnet restore LivingEmerald.sln
-dotnet build LivingEmerald.sln -c Release
-dotnet test LivingEmerald.sln -c Release
-dotnet run --project src/LivingEmerald.Game -c Release
+```text
+dotnet restore LivingEmerald.sln --locked-mode
+dotnet build LivingEmerald.sln -c Release --no-restore
+dotnet test LivingEmerald.sln -c Release --no-build --no-restore
+dotnet run --project src/LivingEmerald.Game -c Release --no-build
 ```
 
-Publicação autocontida Windows x64, sem exigir SDK/runtime .NET no computador que executa:
+## Publicação autocontida
+
+Gere os dois pacotes na raiz do repositório nos marcos de entrega. O runtime .NET acompanha cada publicação. Mantenha a pasta publicada inteira, incluindo as bibliotecas nativas, `assets/` e `CREDITS.md`. O Git ignora `artifacts/`. [Publicação autocontida no .NET](https://learn.microsoft.com/dotnet/core/deploying/#publish-as-self-contained)
+
+```text
+dotnet publish src/LivingEmerald.Game/LivingEmerald.Game.csproj -c Release -r win-x64 --self-contained true -p:RestoreLockedMode=true -o artifacts/windows
+dotnet publish src/LivingEmerald.Game/LivingEmerald.Game.csproj -c Release -r linux-x64 --self-contained true -p:RestoreLockedMode=true -o artifacts/linux
+```
+
+### Executar no Windows x64
 
 ```powershell
-dotnet publish src/LivingEmerald.Game/LivingEmerald.Game.csproj -c Release -r win-x64 --self-contained true -o artifacts/windows
 & .\artifacts\windows\LivingEmerald.Game.exe
 ```
 
-Manter **toda a pasta publicada**, inclusive DLLs nativas, runtime e `assets/`. A GPU precisa suportar o OpenGL usado pelo DesktopGL. O build e a execução são nativos no Windows; não executar comandos WSL. O executável não lê ROM e não depende do projeto arquivado.
+Para validar a inicialização e o encerramento em Windows nativo a partir da raiz do repositório:
+
+```powershell
+$game = Start-Process -FilePath .\artifacts\windows\LivingEmerald.Game.exe -ArgumentList '--smoke-seconds', '4', '--report', 'artifacts/windows-smoke.json' -WorkingDirectory (Get-Location).Path -Wait -PassThru
+$game.ExitCode
+Get-Content .\artifacts\windows-smoke.json
+```
+
+O diagnóstico deve retornar código 0 e registrar `cleanExit: true`.
+
+Para habilitar a engrenagem do Developer Lab:
+
+```powershell
+& .\artifacts\windows\LivingEmerald.Game.exe --developer-lab
+```
+
+### Executar no Linux x64 e no Arch Linux
+
+Use uma sessão gráfica X11 ou Wayland com suporte a OpenGL. No Arch, mantenha o driver gráfico da máquina instalado e o ambiente de áudio disponível. O pacote leva SDL, OpenAL e .NET. A sessão gráfica, o driver e as bibliotecas do sistema, como glibc e ICU, são fornecidos pela distribuição.
+
+```bash
+./artifacts/linux/LivingEmerald.Game
+```
+
+Para habilitar a engrenagem no Linux:
+
+```bash
+./artifacts/linux/LivingEmerald.Game --developer-lab
+```
+
+Clique na engrenagem ou pressione **F1** para abrir o painel. Use as setas do painel ou **Tab** e as setas do teclado para navegar. Na aba **Espécies**, use **Atributos** para editar valores e tipo primário, **Golpes equipados** para os quatro espaços e **Duelo** para selecionar jogador e rival. As setas no campo alternam as opções de catálogos. Os campos numéricos aceitam ponto ou vírgula decimal.
+
+Na aba **Debug**, escolha as camadas pelo mouse ou por **Tab** e **Enter**. O seletor **Slot** usa os golpes equipados pelo jogador na batalha atual. As camadas ficam visíveis ao fechar o painel, inclusive após **R**, e podem ser limpas por **Desligar tudo**. A seleção vale durante a sessão.
+
+Nos editores de golpes e espécies, salvar, carregar, restaurar e exportar operam sobre o rascunho da aba aberta. **Aplicar e reiniciar** valida e ativa os dois catálogos juntos. Ao abrir o jogo novamente, carregue os perfis desejados e aplique. **Restaurar tudo** em Espécies também restaura o duelo inicial.
+
+Os perfis `moves-experiment.json` e `species-experiment.json` ficam em `%LOCALAPPDATA%\Battle-Creatures\DeveloperLab` no Windows e em `$XDG_DATA_HOME/Battle-Creatures/DeveloperLab` no Linux, normalmente `~/.local/share/Battle-Creatures/DeveloperLab`. **Exportar JSON** cria um arquivo novo no subdiretório `exports`. A edição dos assets canônicos passa por revisão do arquivo exportado.
+
+Na aba **SIM**, escolha os dois combatentes, a quantidade de batalhas, a semente inicial e o limite em segundos. Use **Iniciar simulação** para executar com os catálogos ativos. O painel mantém a arena pausada durante o lote. **Cancelar simulação** ou **Esc** conserva os resultados das batalhas concluídas. **Exportar JSON** grava os dados da execução em `exports`. [Política de IA, sementes e métricas](PLE-003.3B.6_REPORT.md)
+
+O argumento do laboratório é incompatível com `--vfx-review`, `--impact-review` e `--movement-review`, que conduzem batalhas de diagnóstico próprias.
+
+Se a cópia do pacote perder a permissão de execução, restaure-a com `chmod +x artifacts/linux/LivingEmerald.Game`. Para um diagnóstico automatizado com uma janela gráfica, use:
+
+```bash
+mkdir -p artifacts/linux-diagnostics
+./artifacts/linux/LivingEmerald.Game --auto-demo --smoke-seconds 15 \
+  --capture artifacts/linux-diagnostics/replay.png \
+  --report artifacts/linux-diagnostics/replay.json
+```
+
+## Integração arquitetural
+
+A configuração anterior declarava apenas `win-x64`. O `Directory.Build.props` agora declara os dois RIDs e os lockfiles de Core, Game e Tests registram os dois grafos com as mesmas versões de pacotes. Foi preservado o carregamento compartilhado a partir de `AppContext.BaseDirectory` e `Path.Combine`. A revisão conferiu a grafia dos caminhos e as bibliotecas nativas trazidas pelo MonoGame para cada RID.
+
+## Validação da manutenção multiplataforma
+
+| Destino | Publicação autocontida | Execução |
+| --- | --- | --- |
+| Windows x64 | Gerada em `artifacts/windows`. Executável PE32+ x64 GUI, runtime, SDL, OpenAL, recursos e avisos conferidos. | Validação presencial da publicação anterior ao Developer Lab concluída e aprovada pelo responsável. |
+| Linux x64 | Gerada em `artifacts/linux`. Executável ELF x64, runtime, SDL, OpenAL, recursos e avisos conferidos. | Diagnóstico offscreen executado no Arch. Validação presencial da publicação anterior ao Developer Lab concluída e aprovada pelo responsável. |
+
+O restore em modo bloqueado e o build Release passaram. Os 138 testes passaram com o runner de console xUnit, pois o VSTest depende de um socket local indisponível no ambiente de validação. Ambas as publicações incluem os seis arquivos de licença e avisos de `assets/licenses/` e `CREDITS.md`. Os textos .NET para Windows e Linux são equivalentes após normalização dos finais de linha. [Créditos e licenças](CREDITS.md)
+
+Para repetir o diagnóstico offscreen no Arch, prefixe o comando de diagnóstico com `SDL_VIDEODRIVER=offscreen LIBGL_ALWAYS_SOFTWARE=1`. O diagnóstico executado a partir de fora do repositório registrou 901 atualizações, 16 impactos, quatro PNGs e encerramento normal.
+
+Os resultados da publicação mais recente estão no [relatório da PLE-003.3B.6](PLE-003.3B.6_REPORT.md).
+
+## Diagnósticos históricos
 
 PLE-002: a execução normal começa no modo manual. WASD/setas movem, mouse mira, 1–4 atacam, Tab alterna para autônomo, R reinicia e Esc sai. Aguarde o fim da ação caso Tab mostre troca agendada. A confirmação física de WASD/setas, Tab e Esc foi fornecida pelo responsável nesta etapa. A mira pelo mouse foi acrescentada em seguida, conforme sua solicitação. Consulte o [relatório da PLE-002](PLE-002_REPORT.md) para as evidências e resultados atuais.
 
@@ -83,25 +159,20 @@ Evidência definitiva em `docs/evidence/ple003-3/final/`; relatório em [PLE-003
 
 Esta sequência aplica-se ao projeto com as mudanças revisadas de build/lockfiles da auditoria, cuja publicação foi autorizada após a revisão. A validação usou clone real do GitHub, checkout esparso sem docs/evidence e aplicação somente dos metadados locais propostos.
 
-Pré-requisitos: Windows x64, Git, SDK .NET 10.0.302 ou patch compatível com global.json, acesso a nuget.org no primeiro restore e GPU compatível com DesktopGL para executar. O repositório privado requer autenticação Git.
+Use Git, o SDK fixado em `global.json` e acesso ao NuGet no primeiro restore. Use os comandos de build e publicação acima após clonar o repositório.
 
-```powershell
+```text
 git clone https://github.com/PlayToSmilles/Battle-Creatures.git
-Set-Location Battle-Creatures
-dotnet restore LivingEmerald.sln --locked-mode
-dotnet build LivingEmerald.sln -c Release --no-restore
-dotnet test LivingEmerald.sln -c Release --no-build --no-restore
-dotnet publish src/LivingEmerald.Game/LivingEmerald.Game.csproj -c Release -r win-x64 --self-contained true -p:RestoreLockedMode=true -o artifacts/windows
-& .\artifacts\windows\LivingEmerald.Game.exe
+cd Battle-Creatures
 ```
 
-RuntimeIdentifiers=win-x64 no Directory.Build.props mantém o mesmo grafo de dependências durante restore/build/test/publicação. O ajuste não muda versões de pacotes nem jogabilidade. Atualizações deliberadas de dependências e avisos de software devem ser revisadas separadamente.
+`Directory.Build.props` declara os dois RIDs para manter o grafo de dependências em restore, build, testes e publicação. Os arquivos `packages.lock.json` registram o grafo resolvido de cada projeto.
 
 Não há gráfico externo obrigatório para baixar à parte. Os sprites mínimos, XML, créditos e licenças estão em assets; URLs fixadas e SHA-256 ficam em assets/provenance/imported-assets.json. Se algum arquivo se perder, restaurar apenas sua URL individual e conferir o hash, sem importar coleções completas. A reprodução técnica não concede permissão de redistribuir os sprites oficiais: consultar CREDITS.
 
 SDK, Git e pacotes NuGet são os pré-requisitos externos. O runtime .NET entra na publicação autocontida. A auditoria também validou restore em cache NuGet isolado, sem cache HTTP global. A pesquisa não usada pelo runtime está documentada em ASSET_RESEARCH.md e research/effects-manifest.json; suas imagens não precisam ser obtidas para compilar ou executar.
 
-A política de .gitignore mantém evidências, logs, bin/obj, artifacts, TestResults, backups e dados pessoais locais. Os arquivos de docs/evidence foram retirados somente do índice mediante autorização após a auditoria, preservando as cópias locais. Os relatórios históricos permanecem versionados e suas evidências continuam no arquivo local e no commit inicial.
+A política de ignore mantém evidências, logs, bin/obj, artifacts, TestResults, backups e dados pessoais fora do índice. Os relatórios técnicos históricos continuam versionados. O commit de limpeza retirou as evidências do índice, e os 9.005 arquivos do commit inicial foram recuperados e verificados nesta cópia local. [Auditoria Git Hygiene](GIT_HYGIENE_REPORT.md)
 
 Para recuperar as evidências históricas quando o commit estiver disponível localmente, sem reescrever o histórico:
 

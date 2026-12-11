@@ -1,10 +1,14 @@
 # Git Hygiene — auditoria do repositório
 
-Auditoria de 10/12/2026, repositório PlayToSmilles/Battle-Creatures, main em 8997ee7d373a083ce36698c6e91d98d013f9ee32. A visibilidade permanece privada. A auditoria original foi entregue sem commit, push ou alteração do índice. Após a revisão, o responsável autorizou a publicação; o registro abaixo preserva as constatações originais. Não houve force push, reescrita de histórico ou alteração de jogabilidade.
+Auditoria de 10/12/2026, repositório PlayToSmilles/Battle-Creatures, com base em `8997ee7d373a083ce36698c6e91d98d013f9ee32`. O responsável aprovou a auditoria e a revisão visual da PLE-003.3. Esta manutenção foi preparada na branch local `Linux` para revisão.
 
-## Execução autorizada após a auditoria
+## Aprovação final e conferência do índice
 
-O responsável solicitou subir as mudanças para o GitHub. A entrega inclui a retirada dos 9.005 caminhos de docs/evidence exclusivamente do índice com git rm --cached, preservando as cópias locais, e os 121 arquivos úteis documentados ao final. O commit normal inclui ignore, documentação, metadados de build/lockfiles e avisos de licença revisados. O histórico anterior e a visibilidade privada são preservados. A validação descrita abaixo corresponde ao conteúdo de build entregue. As propostas e referências a alterações locais nas seções originais registram o estado anterior à autorização.
+O commit existente `3a15d31` já retirou os 9.005 caminhos de `docs/evidence/` do índice e inclui as melhorias de ignore, documentação, licenças e procedência. Nesta cópia, `git rm -r --cached --dry-run -- docs/evidence/` retornou que o caminho não correspondia a arquivos no índice. A lista de retiradas de `3a15d31` corresponde exatamente à árvore de `docs/evidence/` no commit original, incluindo a contagem por extensão do inventário aprovado. Portanto, a autorização de retirada já está atendida neste índice.
+
+Esta cópia local foi criada a partir do commit posterior à retirada e não continha as evidências. Os **9.005 arquivos** foram recuperados para `docs/evidence/` a partir de `8997ee7`. Cada arquivo foi conferido pelo identificador do blob do Git. São **149.456.755 bytes** na forma armazenada no Git. A medição de 150.430.457 bytes abaixo é a do checkout da auditoria original. A pasta está ignorada e o índice segue com **121 caminhos rastreados**, zero evidências e zero alterações preparadas.
+
+O índice, a branch remota e o histórico ficaram intactos nesta manutenção. As próximas seções preservam as medições e os resultados históricos da auditoria.
 
 ## Inventário e tamanho
 
@@ -25,11 +29,11 @@ Conteúdo rastreado: **144,03 MiB**. Evidências: **143,46 MiB**, cerca de 99,6%
 
 Git: **64,35 MiB em packs**; o diretório .git medido inicialmente ocupa **70.628.861 bytes (67,36 MiB)**, incluindo índice/logs/metadados locais. São medidas distintas do tamanho do checkout e não estimam o armazenamento interno do GitHub.
 
-A proposta de retirada ainda não foi aplicada. Mesmo após um futuro commit normal de limpeza, os objetos antigos continuarão no histórico. Um clone completo ainda baixará esse histórico; não se promete reduzir imediatamente os packs. Um clone --depth 1 de um futuro tip limpo poderá ser menor, sem reescrever o remoto. Hoje o commit inicial ainda contém as evidências.
+Os objetos antigos continuam no histórico após o commit normal de limpeza. Um clone completo ainda baixa esse histórico. Um clone com `--depth 1` pode evitar esse download quando o tip já está limpo.
 
 ## Arquivos desnecessários rastreados
 
-Propor a retirada de **docs/evidence/** exclusivamente do índice: **9.005 caminhos**, preservando integralmente os arquivos locais. Composição: 8.845 PNGs, 73 JSONs de diagnóstico/API, 61 logs, 14 TRX, 10 TXT, um README de pesquisa e uma paleta de referência.
+O inventário aprovado de `docs/evidence/` contém **9.005 caminhos**. São 8.845 PNGs, 73 JSONs de diagnóstico/API, 61 logs, 14 TRX, 10 TXT, um README de pesquisa e uma paleta de referência.
 
 Foram encontrados 956 grupos de arquivos idênticos dentro das evidências: **1.631 cópias excedentes / 20.765.491 bytes (19,80 MiB)**. Essa contagem cobre duplicatas exatas, não frames apenas parecidos. Os maiores arquivos são sete review.json de aproximadamente 3,0–3,45 MB; não há arquivo individual acima de 10 MB.
 
@@ -37,9 +41,9 @@ Não foram encontrados executáveis, DLLs, PDBs, bin/obj/artifacts/TestResults r
 
 A documentação técnica manual que estava no README de pesquisa dentro das evidências foi preservada em [ASSET_RESEARCH.md](ASSET_RESEARCH.md). Os dados essenciais de procedência das nove imagens e uma paleta foram consolidados em [effects-manifest.json](research/effects-manifest.json). As imagens de referência não integram o jogo. Nenhum arquivo local do projeto foi apagado ou movido.
 
-A lista exata dos 9.005 caminhos está no arquivo local docs/evidence/git-hygiene/proposed-untrack.txt. Ela é saída da auditoria e também deve permanecer ignorada, evitando versionar outro inventário gerado enorme.
+A auditoria gravou a lista em `docs/evidence/git-hygiene/proposed-untrack.txt` no checkout original. Esse relatório gerado ficou fora do Git. Nesta cópia, o inventário exato pode ser reproduzido com `git ls-tree -r --name-only 8997ee7 -- docs/evidence/`.
 
-### Comandos propostos, não executados
+### Comandos da limpeza aprovada
 
 ```powershell
 # Revisar os caminhos antes de qualquer alteração do índice:
@@ -61,7 +65,7 @@ Preservadas as seis regras anteriores: bin, obj, .vs, artifacts, TestResults e *
 - Dados locais de execução e caches: .local, local-data, saves e packages.
 - Arquivos de ambiente e credenciais conhecidos, secrets/credentials e chaves privadas/certificados pessoais. Exemplos .env.example/.env.template são permitidos.
 
-**PNG, JSON e XML não são ignorados globalmente.** Assets, projetos, lockfiles e documentação continuam permitidos. A política identifica exatamente os 9.005 arquivos antigos de evidências como rastreados que agora correspondem ao ignore. Ignorar não os remove automaticamente: o índice e o remoto continuam contendo esses arquivos até uma futura limpeza autorizada.
+**PNG, JSON e XML continuam permitidos no Git.** A regra de `docs/evidence/` atua pelo caminho e mantém os recursos do jogo, projetos, lockfiles e documentação disponíveis para versionamento.
 
 ## Credenciais e informações locais
 
@@ -105,7 +109,7 @@ Validação do candidato sem evidências:
 - Os 46 hashes de assets originais conferiram.
 - Os dois avisos adicionais do runtime conferiram dentro da publicação por SHA-256.
 
-Logs/resultados ficam em docs/evidence/git-hygiene e não devem ser versionados. O clone de validação permanece local. O remoto ainda não recebeu essas correções: esta é validação do candidato, não uma afirmação de que o commit publicado foi alterado.
+Os logs/resultados dessa validação histórica foram produzidos na cópia original e ficaram fora do Git. O resultado Windows acima corresponde ao candidato de auditoria anterior à manutenção multiplataforma.
 
 Nenhum gráfico externo é obrigatório para baixar separadamente: os recursos mínimos e seus termos estão vendorizados. SDK .NET, Git e pacotes NuGet são os pré-requisitos externos. [BUILD](BUILD.md) documenta versões, comandos portáveis e restauração pontual por manifesto. Imagens de pesquisa e evidências não são necessárias para compilar, testar ou executar.
 
@@ -117,9 +121,21 @@ Reutilizados o build compartilhado, o carregamento de assets, o glob de publica�
 
 Limites: o histórico continua pesado, regex não prova ausência absoluta de segredos, o SDK já estava instalado e a execução foi Windows x64. Permissões sobre gráficos oficiais seguem sem liberação geral para distribuição externa.
 
+Na manutenção final, foram conferidos o grafo compartilhado em `Directory.Build.props`, os lockfiles de Core, Game e Tests, o apphost, os binários nativos de SDL e OpenAL, o glob de publicação e a resolução de caminhos por `AppContext.BaseDirectory`. Cada plataforma usa o mesmo projeto e os mesmos recursos. As versões de pacotes, o código de produção e os dados de combate foram preservados. A velocidade dos projéteis e o Developer Lab ficaram fora desta manutenção.
+
+### Validação da manutenção final
+
+- Restore em modo bloqueado e build Release aprovados. O runner de console xUnit executou os **138 testes** com zero falhas e zero ignorados. O VSTest está limitado pelo acesso a sockets locais neste ambiente.
+- As duas publicações autocontidas foram geradas e verificadas. Cada uma contém os 61 arquivos de `assets/`, incluindo seis arquivos de licença ou avisos, além de `CREDITS.md`. Os caminhos e bytes conferem com os respectivos arquivos do repositório.
+- Os hashes dos avisos .NET foram conferidos nos pacotes de runtime e host dos dois RIDs. A diferença é apenas LF/CRLF. As duas publicações usam os originais já versionados e o manifesto registra a procedência equivalente no pacote Linux. [Manifesto dos avisos .NET](../assets/provenance/dotnet-notices.json)
+- O executável Windows foi inspecionado como PE32+ x64 para Windows GUI. As DLLs nativas e o runtime incluído também são x64. O responsável concluiu e aprovou a validação presencial da publicação Windows desta manutenção.
+- O executável Linux ELF x64 rodou no Arch Linux com SDL offscreen e OpenGL Mesa por software. O diagnóstico registrou 901 atualizações, 16 impactos e encerramento normal. O responsável também concluiu e aprovou a validação presencial dessa publicação no Arch. [Comandos de execução e publicação](BUILD.md)
+
 ## Lista completa a conservar
 
-Os 115 arquivos úteis originais permanecem. Somam-se seis arquivos pequenos: esta auditoria, a pesquisa técnica, seu manifesto e três arquivos de avisos/procedência do runtime. O candidato terá **121 caminhos**, cerca de **0,67 MiB** de arquivos de trabalho, depois da retirada proposta (incluindo os novos avisos/documentos). Todos os relatórios anteriores, AGENTS, projetos, lockfiles, dados e recursos necessários estão incluídos. Mudanças novas/modificadas continuam sem staging ou commit.
+Os 115 arquivos úteis originais e os seis acréscimos da auditoria formam os **121 caminhos** do índice atual. Eles incluem os relatórios, regras, projetos, lockfiles, dados e recursos necessários. As alterações da manutenção estão na árvore de trabalho para revisão, sem staging ou commit.
+
+O índice contém **705.237 bytes**. Os mesmos 121 caminhos somam **714.047 bytes** na árvore de trabalho com as alterações desta manutenção. Esses totais excluem o histórico, as evidências e as publicações locais.
 
 ```text
 .gitattributes

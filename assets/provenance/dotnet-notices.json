@@ -6,6 +6,12 @@
     "version": "10.0.10",
     "packageUrl": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-x64/10.0.10/microsoft.netcore.app.runtime.win-x64.10.0.10.nupkg",
     "pathInPackage": "LICENSE.TXT",
+    "linuxEquivalent": {
+      "package": "Microsoft.NETCore.App.Runtime.linux-x64",
+      "packageUrl": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.linux-x64/10.0.10/microsoft.netcore.app.runtime.linux-x64.10.0.10.nupkg",
+      "sha256": "CFC21F5E8BD655AE997EEC916138B707B1D290B83272C02A95C9F821B8C87310",
+      "difference": "Line endings only (LF in the Linux package, CRLF in the shared copy)"
+    },
     "scope": "Pinned .NET runtime component; not a license for game code or graphics"
   },
   {
@@ -15,6 +21,12 @@
     "version": "10.0.10",
     "packageUrl": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.win-x64/10.0.10/microsoft.netcore.app.runtime.win-x64.10.0.10.nupkg",
     "pathInPackage": "THIRD-PARTY-NOTICES.TXT",
+    "linuxEquivalent": {
+      "package": "Microsoft.NETCore.App.Runtime.linux-x64",
+      "packageUrl": "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.runtime.linux-x64/10.0.10/microsoft.netcore.app.runtime.linux-x64.10.0.10.nupkg",
+      "sha256": "66F1D4E44973185519BB4AA8A9718EB22FC7AF2CC532E3AE9CFC4C127EE7FC54",
+      "difference": "Line endings only (LF in the Linux package, CRLF in the shared copy)"
+    },
     "scope": "Pinned .NET runtime component; not a license for game code or graphics"
   }
 ]

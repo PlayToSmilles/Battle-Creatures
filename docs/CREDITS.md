@@ -26,10 +26,10 @@ O flash usa uma máscara branca gerada em memória a partir do alfa dos sprites 
 
 Investigação: [máscara de cor SpriteBatch](https://docs.monogame.net/api/Microsoft.Xna.Framework.Graphics.SpriteBatch.html), [multiplicação de cores](https://docs.monogame.net/articles/tutorials/building_2d_games/06_working_with_textures/), [Texture2D](https://docs.monogame.net/api/Microsoft.Xna.Framework.Graphics.Texture2D.html) e [BlendState](https://docs.monogame.net/api/Microsoft.Xna.Framework.Graphics.BlendState.html). Tint multiplicativo não clareia pixels pretos; foi escolhida uma silhueta branca sobreposta, preservando alfa, criada uma vez no carregamento, sem shader/dependência adicional.
 
-- .NET runtime Windows x64 10.0.10: LICENSE e THIRD-PARTY-NOTICES originais do pacote Microsoft.NETCore.App.Runtime.win-x64 preservados em `assets/licenses/dotnet-10.0.10-*`, com origem e hashes em `assets/provenance/dotnet-notices.json`. O glob de conteúdo existente inclui esses avisos na publicação autocontida; os termos abrangem esse componente, não o código do jogo ou os sprites.
+- Os pacotes de runtime e host .NET 10.0.10 para Windows x64 e Linux x64 contêm os mesmos textos de LICENSE e THIRD-PARTY-NOTICES, com finais de linha diferentes entre plataformas. Ambas as publicações levam os arquivos originais do pacote Windows em `assets/licenses/dotnet-10.0.10-*`. O manifesto registra a origem e os hashes para cada plataforma. Os termos abrangem os componentes .NET. [Manifesto dos avisos .NET](../assets/provenance/dotnet-notices.json)
 - MonoGame 3.8.6.1: MS-PL e avisos da distribuição, cópia em `assets/licenses/MonoGame-LICENSE.txt`.
 - SDL / pacote MonoGame.Library.SDL 2.32.10.2: licença preservada em `assets/licenses/SDL-LICENSE.txt`.
-- OpenAL Soft / pacote 1.24.3.4: licença e avisos compostos preservados em `assets/licenses/OpenAL-LICENSE.txt`, incluindo LGPL e porções BSD. Manter DLL dinâmica e termos originais; consultar o arquivo integral antes de redistribuir.
+- OpenAL Soft / pacote 1.24.3.4: licença e avisos compostos preservados em `assets/licenses/OpenAL-LICENSE.txt`, incluindo LGPL e porções BSD. Manter a biblioteca dinâmica e os termos originais ao redistribuir.
 - NVorbis 0.10.4: licença preservada em `assets/licenses/NVorbis-LICENSE.txt`.
 - xUnit, Microsoft.NET.Test.Sdk e runner: ferramentas de teste; não fazem parte do runtime do jogo. Licenças dos respectivos pacotes NuGet.
 

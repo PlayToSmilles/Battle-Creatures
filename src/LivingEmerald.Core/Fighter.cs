@@ -12,21 +12,23 @@ public sealed class MoveSlot(MoveDefinition definition)
 
 public sealed class Fighter
 {
-    public string Name { get; }
-    public string SpeciesId { get; }
+    public SpeciesDefinition Species { get; }
+    public string CombatantId { get; }
+    public string Name => Species.Name;
+    public string SpeciesId => Species.Id;
     public Vector2 Position { get; set; }
     public Vector2 Velocity { get; internal set; }
     public Vector2 Facing { get; internal set; }
     public int Direction => ((int)MathF.Round(MathF.Atan2(-Facing.Y, Facing.X) / (MathF.PI / 4)) + 10) % 8;
-    public float Radius { get; } = 8;
-    public int MaxHP { get; } = 160;
-    public int HP { get; private set; } = 160;
-    public float Attack { get; } = 65;
-    public float Defense { get; } = 58;
-    public float SpecialAttack { get; } = 62;
-    public float SpecialDefense { get; } = 60;
-    public float Speed { get; } = 44;
-    public Element Element => Element.Water;
+    public float Radius => Species.Radius;
+    public int MaxHP => Species.MaxHP;
+    public int HP { get; private set; }
+    public float Attack => Species.Attack;
+    public float Defense => Species.Defense;
+    public float SpecialAttack => Species.SpecialAttack;
+    public float SpecialDefense => Species.SpecialDefense;
+    public float Speed => Species.Speed;
+    public Element Element => Species.Element;
     public BrainState State { get; internal set; }
     public MoveSlot[] Moves { get; }
     public int? PendingSlot { get; internal set; }
@@ -39,7 +41,7 @@ public sealed class Fighter
     public float ReactionClock { get; internal set; }
     public float DecisionClock { get; internal set; } = 1.4f;
     internal float BlockedTime { get; set; }
-    internal float EscapeTime { get; set; }
+    public float EscapeTime { get; internal set; }
     internal Vector2 EscapeDirection { get; set; }
     public int NavigationRecoveries { get; internal set; }
     public Vector2 Aim { get; internal set; }
@@ -84,11 +86,11 @@ public sealed class Fighter
         KnockbackRemaining = Math.Max(0, KnockbackDuration - knockbackElapsed);
     }
 
-    public Fighter(string name, string id, Vector2 position, Vector2 facing,
-        IEnumerable<MoveDefinition> moves, Dictionary<string, AnimationClip> animations)
+    public Fighter(string combatantId, SpeciesDefinition species, Vector2 position, Vector2 facing,
+        IReadOnlyDictionary<string, MoveDefinition> moves, Dictionary<string, AnimationClip> animations)
     {
-        Name = name; SpeciesId = id; Position = position; Facing = facing;
-        Moves = moves.Select(m => new MoveSlot(m)).ToArray();
+        CombatantId = combatantId; Species = species; Position = position; Facing = facing; HP = MaxHP;
+        Moves = species.MoveIds.Select(id => new MoveSlot(moves[id])).ToArray();
         if (Moves.Length != 4) throw new ArgumentException("Exactly four slots required");
         Animations = animations;
     }

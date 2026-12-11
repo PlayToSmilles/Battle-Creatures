@@ -14,8 +14,7 @@ public sealed class MovementDuringAttackTests
     private static Battle Create(WorldGeometry? world = null, PlayerControlMode mode = PlayerControlMode.Manual)
     {
         var b = new Battle(world ?? new(new(0, 0, 600, 300)), Moves(),
-            AnimationClip.Load(Path.Combine(Assets, "sprites/0258/AnimData.xml")),
-            AnimationClip.Load(Path.Combine(Assets, "sprites/0007/AnimData.xml")), new(200, 150), new(450, 150), initialControl: mode);
+            BattleSpecies.Player(), BattleSpecies.Enemy(), new(200, 150), new(450, 150), initialControl: mode);
         CombatTests.FreezeEnemy(b); return b;
     }
     private static void Commit(Battle b, Fighter actor, int slot, BrainState phase)

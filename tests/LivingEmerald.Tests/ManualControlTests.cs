@@ -11,8 +11,7 @@ public sealed class ManualControlTests
         string assets = Path.Combine(AppContext.BaseDirectory, "assets");
         var battle = new Battle(world ?? new WorldGeometry(new(0, 0, 600, 300)),
             MoveData.Load(Path.Combine(assets, "moves.json")),
-            AnimationClip.Load(Path.Combine(assets, "sprites/0258/AnimData.xml")),
-            AnimationClip.Load(Path.Combine(assets, "sprites/0007/AnimData.xml")), new(200, 150), new(450, 150));
+            BattleSpecies.Player(), BattleSpecies.Enemy(), new(200, 150), new(450, 150));
         // Stationary target fixture: the player still uses the complete combat/movement rules.
         CombatTests.FreezeEnemy(battle);
         return battle;

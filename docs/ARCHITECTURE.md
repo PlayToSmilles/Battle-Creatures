@@ -71,6 +71,18 @@ Investigados os bloqueios em Battle.UpdateManual e AutonomousController.Think, o
 - SpriteSet conserva os clips/metadados e evita Walk durante recuperação em movimento; CombatEffects ancora liberação na posição do evento. Demais VFX, flash, tremor, HUD e controles permanecem.
 - VisualReview e os scripts de auditoria/folhas anteriores foram estendidos com --movement-review e -Movement; nenhum capturador paralelo foi criado.
 
-Os atributos de espécie (HP, ataque, defesa, velocidade etc.) e os quatro espaços iniciais ainda são definidos no Fighter/Battle compartilhados. Não foram criadas classes por espécie nem migrado todo o cadastro por antecipação do editor. Os novos parâmetros da etapa estão todos em moves.json; o restante dessa migração deve ser investigado na PLE-003.3B.
+Na PLE-003.3, os atributos de espécie e os quatro espaços iniciais ainda eram definidos em `Fighter` e `Battle`. Essa migração foi retomada na PLE-003.3B.4.
 
 MoveDefinition/MovementSettings são records imutáveis; MoveSlot.Definition e Projectile.Move já retêm a definição usada pela ação/tiro. Não se adicionou hot reload ou mutação de definições. O Developer Lab futuro deverá decidir como aplicar edições validadas a próximas ações, preservando as referências das ações em curso, e exigir ação explícita para persistência. Não há editor, UI adicional, dependência ou sistema paralelo de configuração nesta etapa.
+
+## Integração do Developer Lab — PLE-003.3B.2
+
+O argumento `--developer-lab` instancia `DeveloperLabPanel` no Game. O painel desenha pelo `PixelCanvas`, usa a mesma escala inteira de `CombatViewport` e recebe os eventos de entrada antes do combate. A engrenagem e o painel usam coordenadas lógicas sem deslocamento de impacto. O retículo continua no mundo, compensado pelo shake.
+
+O painel consome os frames de abertura, edição e fechamento antes dos relógios de simulação e apresentação. A entrada do jogo acompanha a soltura das teclas mantidas durante a transição. O catálogo original e os records reutilizados ficam em memória, assim como os textos do rascunho. `MoveData.ValidateCatalog` valida a leitura e a aplicação. A troca da batalha ocorre após construir a nova instância com a arena e os clips existentes e usa a limpeza de efeitos do reset. `R` reinicia a instância atual com o catálogo ativo. [Relatório da implementação](PLE-003.3B.2_REPORT.md)
+
+Na PLE-003.3B.4, `SpeciesDefinition` reúne os dados compartilhados e `Fighter` conserva o estado de um combatente. Eventos mantêm os IDs de espécie dos diagnósticos e acrescentam IDs de combatante para roteamento de efeitos. O Game carrega um `SpriteSet` por espécie e mantém relógios de pose por combatente. [Relatório da migração](PLE-003.3B.4_REPORT.md)
+
+Na PLE-003.3B.5, `BattleDebugView` observa posições, ações, velocidade e slots da batalha em curso. Os traços usam o mesmo passe e shake da arena. Os textos usam a resolução lógica da interface. `Battle` compartilha a consulta de colisão de projéteis entre as atualizações normais e a previsão com os combatentes nas posições atuais. [Relatório do diagnóstico](PLE-003.3B.5_REPORT.md)
+
+Na PLE-003.3B.6, `BattleSimulation` roda novas instâncias de `Battle` sobre cópias dos dados ativos e agrega `CombatEvent`. O painel acompanha e cancela o lote em segundo plano. A seleção de golpes é ativada para os dois lados somente nessas instâncias, usando o mesmo `AutonomousController`. [Política, métricas e resultados](PLE-003.3B.6_REPORT.md)

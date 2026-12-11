@@ -22,8 +22,7 @@ public sealed class VisualRegressionTests(ITestOutputHelper output)
         var moves = MoveData.Load(Path.Combine(assets, "moves.json"));
         if (!configuredMovement) moves = moves.ToDictionary(p => p.Key, p => p.Value with { Movement = new() });
         var b = new Battle(new(new(24, 82, 432, 118), [new(78, 100, 18, 13), new(382, 159, 20, 13)]), moves,
-            AnimationClip.Load(Path.Combine(assets, "sprites/0258/AnimData.xml")),
-            AnimationClip.Load(Path.Combine(assets, "sprites/0007/AnimData.xml")), new(163.2f, 143.1f), new(316.8f, 124.2f),
+            BattleSpecies.Player(), BattleSpecies.Enemy(), new(163.2f, 143.1f), new(316.8f, 124.2f),
             impactPhysicsEnabled: impactPhysicsEnabled); // Keep the original golden replay; test new impact physics separately.
         using var stream = new MemoryStream();
         using var writer = new BinaryWriter(stream);

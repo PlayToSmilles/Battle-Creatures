@@ -4,11 +4,14 @@ namespace LivingEmerald.Core;
 
 public sealed class Battle
 {
+    public const int UpdatesPerSecond = 60;
+    public const float FixedStepSeconds = 1f / UpdatesPerSecond;
     private readonly Dictionary<string, MoveDefinition> definitions;
-    private readonly Dictionary<string, AnimationClip> mudkipAnimations, squirtleAnimations;
+    private readonly (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) player, enemy;
     private readonly Vector2 playerStart, enemyStart;
     private readonly int seed;
     private readonly PlayerControlMode initialControl;
+    private readonly bool autoSelectPlayer;
     private Vector2 manualMovement;
     private Vector2? manualAim, manualOrderAim;
     private Random random;
@@ -20,7 +23,7 @@ public sealed class Battle
     public float Time { get; private set; }
     public int Hits { get; private set; }
     public int Misses { get; private set; }
-    public string Message { get; private set; } = "Escolha um golpe. Mudkip se move sozinho.";
+    public string Message { get; private set; } = "";
     public bool Finished => Player.Defeated || Enemy.Defeated;
     public PlayerControlMode ControlMode { get; private set; }
     public PlayerControlMode? PendingControlMode { get; private set; }
@@ -30,27 +33,27 @@ public sealed class Battle
     public bool PausedThisUpdate { get; private set; }
 
     public Battle(WorldGeometry world, Dictionary<string, MoveDefinition> moves,
-        Dictionary<string, AnimationClip> mudkip, Dictionary<string, AnimationClip> squirtle,
+        (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) player,
+        (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) enemy,
         Vector2 playerPosition, Vector2 enemyPosition, int randomSeed = 258,
-        PlayerControlMode initialControl = PlayerControlMode.Manual, bool impactPhysicsEnabled = true)
+        PlayerControlMode initialControl = PlayerControlMode.Manual, bool impactPhysicsEnabled = true, bool autoSelectPlayer = false)
     {
-        World = world; definitions = moves; mudkipAnimations = mudkip; squirtleAnimations = squirtle;
+        World = world; definitions = moves; this.player = player; this.enemy = enemy;
         playerStart = playerPosition; enemyStart = enemyPosition; seed = randomSeed;
         this.initialControl = initialControl; ImpactPhysicsEnabled = impactPhysicsEnabled;
+        this.autoSelectPlayer = autoSelectPlayer;
         random = new Random(seed); Reset();
     }
 
     public void Reset()
     {
-        Player = new("Mudkip", "0258", playerStart, Vector2.UnitX,
-            new[] { "tackle", "water-gun", "mud-slap", "growl" }.Select(id => definitions[id]), mudkipAnimations);
-        Enemy = new("Squirtle", "0007", enemyStart, -Vector2.UnitX,
-            new[] { "tackle", "water-gun", "bubble", "tail-whip" }.Select(id => definitions[id]), squirtleAnimations);
+        Player = new("player", player.Species, playerStart, Vector2.UnitX, definitions, player.Animations);
+        Enemy = new("enemy", enemy.Species, enemyStart, -Vector2.UnitX, definitions, enemy.Animations);
         Time = 0; Hits = 0; Misses = 0; Projectiles.Clear(); Events.Clear(); random = new(seed);
         ControlMode = initialControl; PendingControlMode = null; manualMovement = Vector2.Zero;
         manualAim = null; manualOrderAim = null;
         HitstopRemaining = 0; AdvancedTime = 0; PausedThisUpdate = false;
-        Message = ControlMode == PlayerControlMode.Manual ? "WASD/setas para mover. 1-4 para atacar." : "Escolha um golpe. Mudkip se move sozinho.";
+        Message = ControlMode == PlayerControlMode.Manual ? "WASD/setas para mover. 1-4 para atacar." : $"Escolha um golpe. {Player.Name} se move sozinho.";
     }
 
     public void SetManualMovement(Vector2 direction) => manualMovement = WorldGeometry.NormalizeMovement(direction);
@@ -100,7 +103,7 @@ public sealed class Battle
     public bool Order(int slot)
     {
         if (slot < 0 || slot >= 4 || Finished) { Message = "Batalha encerrada. R para reiniciar."; return false; }
-        if (Player.Active != null) { Message = "Mudkip esta executando uma ordem."; return false; }
+        if (Player.Active != null) { Message = $"{Player.Name} esta executando uma ordem."; return false; }
         if (!Player.Moves[slot].Available)
         {
             Message = Player.Moves[slot].PP == 0 ? "Sem PP para esse golpe." : "Golpe em recarga.";
@@ -126,8 +129,8 @@ public sealed class Battle
         Player.Tick(dt); Enemy.Tick(dt);
         if (Finished) { Projectiles.Clear(); return; }
         if (ControlMode == PlayerControlMode.Manual) UpdateManual(dt);
-        else AutonomousController.Think(this, Player, Enemy, false, dt, random);
-        AutonomousController.Think(this, Enemy, Player, true, dt, random);
+        else AutonomousController.Think(this, Player, Enemy, enemy: false, autoSelectPlayer, dt, random);
+        AutonomousController.Think(this, Enemy, Player, enemy: true, autoSelect: true, dt, random);
         UpdateAction(Player, Enemy, dt);
         if (!Finished) UpdateAction(Enemy, Player, dt);
         UpdateProjectiles(dt);
@@ -154,7 +157,7 @@ public sealed class Battle
         actor.Released = false; actor.Contacted = false;
         actor.Velocity = Vector2.Zero; slot.PP--; slot.Cooldown = slot.Definition.Cooldown;
         Events.Add(new("prepare", actor.Position, slot.Definition.Element, slot.Definition.Name,
-            slot.Definition.Id, actor.SpeciesId, actor.Aim));
+            slot.Definition.Id, actor.SpeciesId, actor.Aim, SourceCombatantId: actor.CombatantId));
     }
 
     private void UpdateAction(Fighter actor, Fighter target, float dt)
@@ -187,11 +190,12 @@ public sealed class Battle
                 var shot = new Projectile(actor, move, actor.Position + actor.Aim * (actor.Radius + move.ProjectileRadius + 1), actor.Aim);
                 Projectiles.Add(shot);
                 Events.Add(new("launch", actor.Position, move.Element, MoveId: move.Id,
-                    SourceId: actor.SpeciesId, Direction: actor.Aim, Shot: shot));
+                    SourceId: actor.SpeciesId, Direction: actor.Aim, Shot: shot, SourceCombatantId: actor.CombatantId));
             }
             else if (move.Category == MoveCategory.Attribute)
             {
-                Events.Add(new("wave", actor.Position, move.Element, move.Name, move.Id, actor.SpeciesId, actor.Aim));
+                Events.Add(new("wave", actor.Position, move.Element, move.Name, move.Id, actor.SpeciesId, actor.Aim,
+                    SourceCombatantId: actor.CombatantId));
                 if (InRange(actor, target, move) && World.ClearLine(actor.Position, target.Position, 1)) ApplyHit(actor, target, move);
                 else Miss(actor.Position, move, actor, "range");
             }
@@ -224,19 +228,42 @@ public sealed class Battle
             if (Finished) break;
             var target = p.Owner == Player ? Enemy : Player;
             var next = p.Position + p.Direction * p.Move.ProjectileSpeed * dt;
-            // Test along the entire segment; obstacles stop the shot before it can hit a target behind them.
-            int steps = Math.Max(1, (int)MathF.Ceiling(Vector2.Distance(p.Position, next) / 1.5f));
-            for (int i = 1; i <= steps; i++)
+            if (FirstProjectileContact(p, next, target) is { } contact)
             {
-                var point = Vector2.Lerp(p.Position, next, i / (float)steps);
-                if (World.Blocked(point, p.Move.ProjectileRadius)) { p.Expired = true; Miss(point, p.Move, p.Owner, "obstacle", p); break; }
-                if (WorldGeometry.SegmentHitsCircle(p.Position, point, target.Position, target.Radius + p.Move.ProjectileRadius))
-                { p.Expired = true; ApplyHit(p.Owner, target, p.Move, p); break; }
+                p.Expired = true;
+                if (contact.Blocked) Miss(contact.Point, p.Move, p.Owner, "obstacle", p);
+                else ApplyHit(p.Owner, target, p.Move, p);
             }
             p.Position = next; p.Distance += p.Move.ProjectileSpeed * dt;
             if (!p.Expired && p.Distance >= p.Move.Range) { p.Expired = true; Miss(p.Position, p.Move, p.Owner, "expired", p); }
         }
         Projectiles.RemoveAll(p => p.Expired);
+    }
+
+    // Projection through the current scene, with both fighters held at their current positions.
+    public Vector2 ProjectProjectilePath(Projectile shot)
+    {
+        var bounds = World.Bounds;
+        float remaining = Math.Max(0, shot.Move.Range - shot.Distance);
+        // A straight segment cannot stay in the arena beyond its diagonal.
+        float diagonal = new Vector2(bounds.Width, bounds.Height).Length();
+        var end = shot.Position + shot.Direction * Math.Min(remaining, diagonal + 2);
+        var target = shot.Owner == Player ? Enemy : Player;
+        return FirstProjectileContact(shot, end, target)?.Point ?? end;
+    }
+
+    private (Vector2 Point, bool Blocked)? FirstProjectileContact(Projectile shot, Vector2 next, Fighter target)
+    {
+        // Obstacles stop the shot before it can hit a target behind them.
+        int steps = Math.Max(1, (int)MathF.Ceiling(Vector2.Distance(shot.Position, next) / 1.5f));
+        for (int i = 1; i <= steps; i++)
+        {
+            var point = Vector2.Lerp(shot.Position, next, i / (float)steps);
+            if (World.Blocked(point, shot.Move.ProjectileRadius)) return (point, true);
+            if (WorldGeometry.SegmentHitsCircle(shot.Position, point, target.Position, target.Radius + shot.Move.ProjectileRadius))
+                return (point, false);
+        }
+        return null;
     }
 
     private void ApplyHit(Fighter actor, Fighter target, MoveDefinition move, Projectile? shot = null)
@@ -256,12 +283,12 @@ public sealed class Battle
         string attribute = move.Debuff switch { AttributeKind.Attack => "ATAQUE", AttributeKind.Defense => "DEFESA", _ => "VELOCIDADE" };
         Events.Add(new("hit", target.Position, move.Element, damage > 0 ? "-" + damage : attribute + " -",
             move.Id, actor.SpeciesId, direction, move.Category == MoveCategory.Attribute ? "attribute" : "pokemon", shot,
-            lostHP, target.SpeciesId, move.Impact));
+            lostHP, target.SpeciesId, move.Impact, actor.CombatantId, target.CombatantId));
     }
     private void Miss(Vector2 p, MoveDefinition move, Fighter actor, string outcome, Projectile? shot = null)
     {
         Misses++;
         Events.Add(new("miss", p, move.Element, MoveId: move.Id, SourceId: actor.SpeciesId,
-            Direction: shot?.Direction ?? actor.Aim, Outcome: outcome, Shot: shot));
+            Direction: shot?.Direction ?? actor.Aim, Outcome: outcome, Shot: shot, SourceCombatantId: actor.CombatantId));
     }
 }

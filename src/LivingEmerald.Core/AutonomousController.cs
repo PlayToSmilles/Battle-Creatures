@@ -4,7 +4,7 @@ namespace LivingEmerald.Core;
 
 internal static class AutonomousController
 {
-    public static void Think(Battle battle, Fighter actor, Fighter target, bool enemy, float dt, Random random)
+    public static void Think(Battle battle, Fighter actor, Fighter target, bool enemy, bool autoSelect, float dt, Random random)
     {
         actor.Velocity = Vector2.Zero;
         if (actor.Defeated || target.Defeated) return;
@@ -36,7 +36,7 @@ internal static class AutonomousController
             Move(battle, actor, target, actor.DodgeDirection, actor.MoveSpeed * 1.65f, dt); return;
         }
 
-        if (enemy && actor.PendingSlot == null && actor.DecisionClock <= 0)
+        if (autoSelect && actor.PendingSlot == null && actor.DecisionClock <= 0)
         {
             actor.DecisionClock = 1.05f + (float)random.NextDouble() * .65f;
             var available = Enumerable.Range(0, 4).Where(i => actor.Moves[i].Available).ToArray();

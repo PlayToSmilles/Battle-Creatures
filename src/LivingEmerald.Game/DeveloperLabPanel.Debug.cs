@@ -1,0 +1,21 @@
+namespace LivingEmerald.Game;
+
+internal sealed partial class DeveloperLabPanel
+{
+    private static Control[] DebugFocusStops(bool speciesAvailable) =>
+    [
+        .. Enumerable.Range((int)Control.DebugFirst, BattleDebugView.Options.Length).Select(i => (Control)i),
+        Control.DebugSlotNext, Control.DebugClear, Control.Close, Control.DebugTab, Control.MovesTab,
+        .. (speciesAvailable ? new[] { Control.SpeciesTab, Control.SimulationTab } : Array.Empty<Control>())
+    ];
+
+    private bool debugTab;
+    public DebugLayer Layers { get; private set; }
+    public int DebugSlot { get; private set; }
+
+    private static int? DebugOptionIndex(Control control)
+    {
+        int index = control - Control.DebugFirst;
+        return index >= 0 && index < BattleDebugView.Options.Length ? index : null;
+    }
+}
