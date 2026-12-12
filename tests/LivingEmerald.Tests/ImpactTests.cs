@@ -50,7 +50,7 @@ public sealed class ImpactTests
         moves["water-gun"] = moves["water-gun"] with { Impact = new(20, 0, 0, 0) };
         var b = Create(moves: moves); Vector2 start = b.Enemy.Position;
         var hit = Hit(b); for (int i = 0; i < 20; i++) b.Update(Dt);
-        Assert.Equal(5, hit.HpLost); Assert.Equal(155, b.Enemy.HP);
+        Assert.Equal(5, hit.HpLost); Assert.Equal(b.Enemy.MaxHP - 5, b.Enemy.HP);
         Assert.InRange(b.Enemy.Position.X - start.X, 19.999f, 20.001f);
     }
     [Theory]
@@ -89,7 +89,7 @@ public sealed class ImpactTests
     {
         var b = Create(); b.SetManualAim(-Vector2.UnitX); b.Order(1);
         for (int i = 0; i < 180; i++) b.Update(Dt);
-        Assert.Equal(160, b.Enemy.HP); Assert.Equal(0, b.HitstopRemaining); Assert.Equal(0, b.Enemy.KnockbackRemaining);
+        Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP); Assert.Equal(0, b.HitstopRemaining); Assert.Equal(0, b.Enemy.KnockbackRemaining);
         var attribute = Create(); var e = Hit(attribute, 3);
         Assert.Equal(0, e.HpLost); Assert.Equal(0, attribute.HitstopRemaining); Assert.Equal(0, attribute.Enemy.KnockbackRemaining);
         Assert.True(attribute.Enemy.Multiplier(AttributeKind.Attack) < 1);
@@ -124,10 +124,10 @@ public sealed class ImpactTests
     {
         var b = Create(); var move = b.Player.Moves[1].Definition;
         for (int i = 0; i < 2; i++) b.Projectiles.Add(new(b.Player, move, b.Enemy.Position - Vector2.UnitX * 12, Vector2.UnitX));
-        b.Update(Dt); Assert.Equal(150, b.Enemy.HP); Assert.Equal(2, b.Hits);
+        b.Update(Dt); Assert.Equal(b.Enemy.MaxHP - 10, b.Enemy.HP); Assert.Equal(2, b.Hits);
         Assert.InRange(b.HitstopRemaining, 0, 1f / 60 + .00001f);
         for (int i = 0; i < 40; i++) b.Update(Dt);
-        Assert.Equal(150, b.Enemy.HP); Assert.Equal(2, b.Hits);
+        Assert.Equal(b.Enemy.MaxHP - 10, b.Enemy.HP); Assert.Equal(2, b.Hits);
     }
     [Fact] public void InputDuringStopIsCapturedAndStartsOnceAfterResume()
     {
@@ -142,7 +142,7 @@ public sealed class ImpactTests
     }
     [Fact] public void LethalDamageReportsOnlyLostHpAndFinishedBattleCannotMoveOrHitAgain()
     {
-        var b = Create(); b.Enemy.TakeDamage(157); var hit = Hit(b);
+        var b = Create(); b.Enemy.TakeDamage(b.Enemy.MaxHP - 3); var hit = Hit(b);
         Assert.Equal(3, hit.HpLost); Assert.True(b.Finished); Assert.Empty(b.Projectiles);
         var state = new EffectTimeline(); state.Add(hit, hit.Position, hit.Position);
         Assert.Equal("-3", Assert.Single(state.Bursts, e => e.Kind == "number").Text);
@@ -215,7 +215,7 @@ public sealed class ImpactTests
         for (int i = 0; i < 70; i++) b.Update(Dt);
         var e = Assert.Single(b.Events, e => e.Kind == "hit" && e.MoveId == "tail-whip");
         Assert.Equal(0, e.HpLost); Assert.Equal(0, b.Player.KnockbackRemaining); Assert.Equal(0, b.HitstopRemaining);
-        Assert.Equal(160, b.Player.HP); Assert.True(b.Player.Multiplier(AttributeKind.Defense) < 1);
+        Assert.Equal(b.Player.MaxHP, b.Player.HP); Assert.True(b.Player.Multiplier(AttributeKind.Defense) < 1);
         var feedback = new ImpactFeedback(); feedback.Add(e); Assert.Equal(0, feedback.FlashCount); Assert.False(feedback.Shaking);
     }
     [Fact] public void ChangingModeDuringHitstopWaitsForResume()

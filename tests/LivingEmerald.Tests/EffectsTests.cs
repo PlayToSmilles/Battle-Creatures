@@ -26,7 +26,11 @@ public sealed class EffectsTests
         Assert.Equal(kind, Assert.Single(state.Bursts).Kind);
         state.Add(new("miss", Vector2.Zero, Element.Normal, MoveId: move, Outcome: "range"), Vector2.Zero, Vector2.Zero);
         Assert.DoesNotContain(state.Bursts, e => e.Kind == "stat");
-        state.Add(new("hit", Vector2.Zero, Element.Normal, MoveId: move, Outcome: "attribute"), Vector2.Zero, new(3, 4));
+        var hit = new CombatEvent("hit", Vector2.Zero, Element.Normal, MoveId: move, Outcome: "attribute");
+        state.Add(hit, Vector2.Zero, new(3, 4));
+        Assert.DoesNotContain(state.Bursts, e => e.Kind == "stat");
+        var stat = new StatChange(move == "growl" ? AttributeKind.Attack : AttributeKind.Defense, 0, -1, 7, StatChangeKind.Changed);
+        state.Add(hit with { Stat = stat }, Vector2.Zero, new(3, 4));
         Assert.Contains(state.Bursts, e => e.Kind == "stat" && e.Position == new Vector2(3, 4));
     }
     [Fact] public void MissedTackleCannotShowContactOnOpponent()
@@ -83,7 +87,7 @@ public sealed class EffectsTests
         Assert.Equal("water-gun", impact.MoveId); Assert.Equal("0258", impact.SourceId);
         Assert.Equal(Vector2.UnitX, launch.Direction); Assert.Equal(launch.Direction, impact.Direction);
         Assert.Same(launch.Shot, impact.Shot); Assert.Equal("pokemon", impact.Outcome);
-        Assert.Equal(155, b.Enemy.HP);
+        Assert.Equal(b.Enemy.MaxHP - 5, b.Enemy.HP);
         var state = new EffectTimeline();
         state.Add(impact with { Kind = "miss", MoveId = "mud-slap", Outcome = "expired" }, Vector2.Zero, Vector2.Zero);
         Assert.Equal("fade", Assert.Single(state.Bursts).Kind); Assert.Empty(state.Marks);

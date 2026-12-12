@@ -36,7 +36,7 @@ public sealed class ManualDodgeTests
         Assert.InRange(Vector2.Distance(start + direction * 22, b.Player.Position), 0, .001f);
         Assert.Equal(direction, b.Player.Facing);
         Assert.Equal(direction, b.Player.ManualDodgeDirection);
-        Assert.Equal(160, b.Enemy.HP);
+        Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP);
         Assert.Equal(new[] { 35, 25, 10, 40 }, b.Player.Moves.Select(m => m.PP));
         Assert.DoesNotContain(b.Events, e => e.Kind is "prepare" or "hit");
     }
@@ -114,7 +114,7 @@ public sealed class ManualDodgeTests
         var b = Create(enemy: new(222, 150));
         Assert.True(b.TryManualDodge()); FinishDodge(b);
         Assert.True(Vector2.Distance(b.Player.Position, b.Enemy.Position) >= b.Player.Radius + b.Enemy.Radius - .001f);
-        Assert.Equal(160, b.Enemy.HP); Assert.Equal(0, b.Hits);
+        Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP); Assert.Equal(0, b.Hits);
     }
 
     [Theory]
@@ -161,7 +161,7 @@ public sealed class ManualDodgeTests
         // Spawn in front of the post-dodge-step position, on its ordinary collision path.
         b.Projectiles.Add(new(b.Enemy, move, b.Player.Position + new Vector2(14, 0), -Vector2.UnitX));
         b.Update(Dt);
-        Assert.Equal(155, b.Player.HP);
+        Assert.Equal(b.Player.MaxHP - 5, b.Player.HP);
         Assert.Equal(knockback == 0, b.Player.IsManualDodging);
         Assert.Equal(knockback > 0, b.Player.KnockbackRemaining > 0);
         Assert.False(b.TryManualDodge());
@@ -201,7 +201,7 @@ public sealed class ManualDodgeTests
         Assert.Equal(start, b.Player.Position); Assert.True(b.CanManualDodge);
         Assert.Equal(Vector2.Zero, b.Player.ManualDodgeDirection);
         Assert.Null(b.PendingControlMode);
-        Assert.True(b.TryManualDodge()); b.Player.TakeDamage(160);
+        Assert.True(b.TryManualDodge()); b.Player.TakeDamage(b.Player.MaxHP);
         Assert.False(b.Player.IsManualDodging); Assert.False(b.TryManualDodge());
         Assert.Equal(BrainState.Defeated, b.Player.State);
     }

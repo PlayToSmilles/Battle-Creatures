@@ -22,7 +22,7 @@ public sealed class SpeciesTests
     {
         var (species, animations) = BattleSpecies.Participant(id);
         Assert.Equal(name, species.Name);
-        Assert.Equal(160, species.MaxHP);
+        Assert.Equal(100, species.MaxHP);
         Assert.Equal((65f, 58f, 62f, 60f), (species.Attack, species.Defense, species.SpecialAttack, species.SpecialDefense));
         Assert.Equal((44f, 8f, Element.Water), (species.Speed, species.Radius, species.Element));
         Assert.Equal(new[] { "tackle", "water-gun", third, fourth }, species.MoveIds.ToArray());
@@ -88,8 +88,8 @@ public sealed class SpeciesTests
         Assert.Equal(enemyId, impact.TargetId);
         Assert.Equal(player.CombatantId, impact.SourceCombatantId);
         Assert.Equal(enemy.CombatantId, impact.TargetCombatantId);
-        Assert.Equal(158, player.HP);
-        Assert.True(enemy.HP < 160);
+        Assert.Equal(player.MaxHP - 2, player.HP);
+        Assert.True(enemy.HP < enemy.MaxHP);
         Assert.Equal(move.PP - 1, player.Moves[1].PP);
         Assert.Equal(move.PP, enemy.Moves[1].PP);
         Assert.True(player.Moves[1].Cooldown > 0);
@@ -145,7 +145,7 @@ public sealed class SpeciesTests
         Assert.Equal(205, active.Player.HP);
         var restored = lab.Apply();
         Assert.Equal("0258", restored.Enemy.SpeciesId);
-        Assert.Equal(160, restored.Player.HP);
+        Assert.Equal((100, 100), (restored.Player.HP, restored.Enemy.HP));
         Assert.Equal("tackle", restored.Player.Moves[0].Definition.Id);
     }
 
@@ -157,7 +157,7 @@ public sealed class SpeciesTests
         lab.Click(350, 115);
         lab.Frame("0");
         Assert.Equal(Route.Apply, lab.Click(350, 150));
-        Assert.Null(lab.Panel.Apply((_, _) => throw new InvalidOperationException("Invalid draft reached the battle factory.")));
+        Assert.Null(lab.Panel.Apply((_, _, _) => throw new InvalidOperationException("Invalid draft reached the battle factory.")));
         Assert.True(lab.Panel.IsOpen);
         lab.Click(400, 163); // Restore all.
         var restored = lab.Apply();
@@ -187,6 +187,52 @@ public sealed class SpeciesTests
             reopened.Frame(presses: [Keys.F1]);
             reopened.Click(400, 177);
             Assert.Equal("0007", reopened.Apply().Player.SpeciesId);
+        }
+        finally { directory.Delete(recursive: true); }
+    }
+
+    [Fact]
+    public void EditorRoundTripsBothTypesAndCanRemoveTheOptionalType()
+    {
+        var directory = Directory.CreateTempSubdirectory("battle-dual-type-");
+        try
+        {
+            var files = new DeveloperLabFiles(directory.FullName);
+            var lab = new Lab(files);
+            lab.OpenSpecies();
+            for (int i = 0; i < 8; i++) lab.Click(456, 91);
+            var names = Enum.GetValues<Element>();
+            int primarySteps = Array.IndexOf(names, Element.Fire) - Array.IndexOf(names, Element.Water);
+            for (int i = 0; i < primarySteps; i++) lab.Click(454, 115);
+            lab.Click(456, 91);
+            int optionalSteps = 1 + Array.IndexOf(names, Element.Flying);
+            for (int i = 0; i < optionalSteps; i++) lab.Click(454, 115);
+            lab.Click(280, 177); // Save draft.
+            lab.Click(280, 190); // Export the same draft.
+            var saved = files.LoadSpecies(Moves()).Species[0];
+            var exported = SpeciesData.Load(Assert.Single(Directory.GetFiles(Path.Combine(directory.FullName, "exports"))), Moves());
+            Assert.Equal((Element.Fire, Element.Flying), (saved.Element, saved.SecondaryElement!.Value));
+            Assert.Equal(saved.SecondaryElement, exported.Species[0].SecondaryElement);
+            Assert.Equal(Element.Flying, lab.Apply().Player.SecondaryElement);
+
+            var reopened = new Lab(files);
+            reopened.OpenSpecies();
+            reopened.Click(400, 177);
+            var applied = reopened.Apply();
+            Assert.Equal(Element.Fire, applied.Player.Element);
+            Assert.Equal(Element.Flying, applied.Player.SecondaryElement);
+            Assert.Null(applied.Enemy.SecondaryElement);
+
+            reopened.Frame(presses: [Keys.F1]);
+            for (int i = 0; i < 9; i++) reopened.Click(456, 91);
+            for (int i = 0; i < optionalSteps; i++) reopened.Click(431, 115);
+            Assert.Null(reopened.Apply().Player.SecondaryElement);
+
+            reopened.Frame(presses: [Keys.F1]);
+            reopened.Click(280, 163);
+            var restored = reopened.Apply();
+            Assert.Equal(Element.Water, restored.Player.Element);
+            Assert.Null(restored.Player.SecondaryElement);
         }
         finally { directory.Delete(recursive: true); }
     }
@@ -223,7 +269,7 @@ public sealed class SpeciesTests
         public Battle Apply()
         {
             Assert.Equal(Route.Apply, Click(350, 150));
-            return Assert.IsType<Battle>(Panel.Apply((moves, species) => CreateBattle(moves, species!)));
+            return Assert.IsType<Battle>(Panel.Apply((moves, species, _) => CreateBattle(moves, species!)));
         }
     }
 }

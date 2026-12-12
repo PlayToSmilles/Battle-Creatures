@@ -49,14 +49,15 @@ internal sealed partial class DeveloperLabPanel
             Number("DURACAO  S", m => m.DebuffDuration, (m, v) => m with { DebuffDuration = v }),
             Integer("DELTA DE ESTAGIO", m => m.StageDelta, (m, v) => m with { StageDelta = v }),
             new("ATRIBUTO AFETADO", m => m.Debuff?.ToString() ?? "None",
-                (m, v) => v == "None" ? m with { Debuff = null, StageDelta = 0, DebuffDuration = 0 } :
+                (m, v) => v == "None" ? m with { Debuff = null, StageDelta = 0, DebuffDuration = 0, DebuffChance = 100 } :
                     m with { Debuff = Enum.Parse<AttributeKind>(v) },
-                Choices: ["None", .. Enum.GetNames<AttributeKind>()]))
+                Choices: ["None", .. Enum.GetNames<AttributeKind>()]),
+            Number("CHANCE  0 A 100", m => m.DebuffChance, (m, v) => m with { DebuffChance = v }))
     ];
 
     private static bool Damaging(MoveDefinition move) => move.DamageCategory != DamageCategory.Status;
     private static bool Projectile(MoveDefinition move) => move.Category == MoveCategory.Projectile;
-    private bool ValueChoice => speciesTab ? CurrentChoice != Choice.None : SelectedField.Choices != null;
+    private bool ValueChoice => speciesTab ? CurrentChoice != Choice.None : !AccuracySection && SelectedField.Choices != null;
 
     private static Field Number(string label, Func<MoveDefinition, float> read, Func<MoveDefinition, float, MoveDefinition> edit,
         Func<MoveDefinition, bool>? available = null) =>
@@ -97,7 +98,7 @@ internal sealed partial class DeveloperLabPanel
     private void SelectSection(int index)
     {
         sectionIndex = index;
-        fields = sections[index].Fields.Where(field => field.IsAvailable(Selected)).ToArray();
+        if (!AccuracySection) fields = sections[index].Fields.Where(field => field.IsAvailable(Selected)).ToArray();
         fieldIndex = 0;
     }
 

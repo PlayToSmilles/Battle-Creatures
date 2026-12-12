@@ -33,11 +33,13 @@ internal sealed partial class DeveloperLabPanel
     private string editStart = "", status = "";
 
     public DeveloperLabPanel(Dictionary<string, MoveDefinition> moves, DeveloperLabFiles? profiles = null,
-        SpeciesCatalog? species = null)
+        SpeciesCatalog? species = null, ProjectileAccuracySettings? accuracy = null)
     {
         original = moves.Values.ToArray();
         if (original.Length == 0) throw new InvalidDataException("O editor precisa de pelo menos um golpe.");
         active = moves;
+        originalAccuracy = activeAccuracy = accuracy ?? ProjectileAccuracySettings.Default;
+        ReadAccuracyDraft(activeAccuracy);
         this.profiles = profiles ?? new();
         originalSpecies = activeSpecies = species;
         focusStops = species == null ? [.. focusOrder, Control.MovesTab, Control.DebugTab]
@@ -56,11 +58,13 @@ internal sealed partial class DeveloperLabPanel
     private MoveDefinition Selected => original[selectedIndex];
     private string ValueText
     {
-        get => simulationTab ? SimulationValue : speciesTab ? SpeciesValue : GetText(Selected, SelectedField);
+        get => simulationTab ? SimulationValue : speciesTab ? SpeciesValue :
+            AccuracySection ? accuracyDraft[fieldIndex] : GetText(Selected, SelectedField);
         set
         {
             if (simulationTab) SimulationValue = value;
             else if (speciesTab) SpeciesValue = value;
+            else if (AccuracySection) accuracyDraft[fieldIndex] = value;
             else draft[(Selected.Id, SelectedField)] = value;
         }
     }
@@ -175,14 +179,17 @@ internal sealed partial class DeveloperLabPanel
         _ => false
     };
 
-    public Battle? Apply(Func<Dictionary<string, MoveDefinition>, SpeciesCatalog?, Battle> createBattle)
+    public Battle? Apply(Func<Dictionary<string, MoveDefinition>, SpeciesCatalog?, ProjectileAccuracySettings, Battle> createBattle)
     {
         try
         {
             var candidate = BuildCandidate();
             var normalized = ReadDraft(candidate);
             var species = BuildSpeciesCandidate(candidate);
-            var battle = createBattle(candidate, species);
+            var accuracy = BuildAccuracy();
+            var battle = createBattle(candidate, species, accuracy);
+            activeAccuracy = accuracy;
+            ReadAccuracyDraft(accuracy);
             active = candidate;
             draft = normalized;
             activeSpecies = species;
@@ -193,6 +200,10 @@ internal sealed partial class DeveloperLabPanel
             return battle;
         }
         catch (InvalidDataException error)
+        {
+            SetStatus(error.Message, error: true);
+        }
+        catch (FormatException error)
         {
             SetStatus(error.Message, error: true);
         }
@@ -277,15 +288,17 @@ internal sealed partial class DeveloperLabPanel
             switch (action)
             {
                 case Control.Load:
-                    draft = ReadDraft(profiles.Load());
+                    var profile = profiles.LoadMoveProfile();
+                    draft = ReadDraft(profile.Moves);
+                    ReadAccuracyDraft(profile.Accuracy);
                     SetStatus("Perfil no rascunho. Aplique para testar.");
                     break;
                 case Control.Save:
-                    profiles.Save(BuildCandidate().Values);
+                    profiles.Save(BuildCandidate().Values, BuildAccuracy());
                     SetStatus("Rascunho salvo no perfil local.");
                     break;
                 case Control.Export:
-                    string path = profiles.Export(BuildCandidate().Values);
+                    string path = profiles.Export(BuildCandidate().Values, BuildAccuracy());
                     SetStatus("Exportado em exports/ " + Path.GetFileName(path));
                     break;
             }
@@ -323,12 +336,14 @@ internal sealed partial class DeveloperLabPanel
                 return InputResult.Apply;
             case Control.RestoreMove:
                 if (speciesTab) { RestoreSpecies(all: false); break; }
+                if (AccuracySection) { ReadAccuracyDraft(originalAccuracy); SetStatus("Precisao restaurada no rascunho."); break; }
                 foreach (var field in EditableFields(Selected)) draft.Remove((Selected.Id, field));
                 SetStatus("Golpe restaurado no rascunho.");
                 break;
             case Control.Restore:
                 if (speciesTab) { RestoreSpecies(all: true); break; }
                 draft.Clear();
+                ReadAccuracyDraft(originalAccuracy);
                 SetStatus("Padroes restaurados no rascunho.");
                 break;
             case Control.Save:
@@ -378,13 +393,13 @@ internal sealed partial class DeveloperLabPanel
         if (speciesTab) { NavigateSpecies(step); return; }
         switch (focus)
         {
-            case Control.Value when SelectedField.Choices is {} choices:
+            case Control.Value when !AccuracySection && SelectedField.Choices is {} choices:
                 ValueText = choices[Wrap(Array.IndexOf(choices, ValueText) + step, choices.Length)];
                 SetStatus("");
                 break;
             case Control.Next: SelectMove(Wrap(selectedIndex + step, original.Length)); break;
-            case Control.SectionNext: SelectSection(Wrap(sectionIndex + step, sections.Length)); break;
-            case Control.FieldNext: fieldIndex = Wrap(fieldIndex + step, fields.Length); break;
+            case Control.SectionNext: SelectSection(Wrap(sectionIndex + step, sections.Length + 1)); break;
+            case Control.FieldNext: fieldIndex = Wrap(fieldIndex + step, AccuracySection ? accuracyFields.Length : fields.Length); break;
         }
     }
 
@@ -563,7 +578,7 @@ internal sealed partial class DeveloperLabPanel
 
         canvas.Panel(panel.X, panel.Y, panel.Width, panel.Height, ink, teal);
         canvas.Text("PAUSA", panel.X + 4, panel.Y + 4, teal);
-        if (SpeciesPending || original.Any(move => EditableFields(move).Any(field => GetText(move, field) != field.Read(active[move.Id]))))
+        if (SpeciesPending || AccuracyPending || original.Any(move => EditableFields(move).Any(field => GetText(move, field) != field.Read(active[move.Id]))))
         {
             if (originalSpecies == null && panel.Width >= 258)
                 canvas.Text("PENDENTE", panel.X + 37, panel.Y + 4, teal);
@@ -651,14 +666,26 @@ internal sealed partial class DeveloperLabPanel
         else
         {
             Selector(Control.Previous, Control.Next, Selected.Name);
-            Text($"{Selected.Id} / {Selected.Element} / {Selected.Animation}", 31, cream);
-            Text(Selected.Debuff is { } effect ? $"{Selected.Category} / EFEITO {effect}" : Selected.Category.ToString(), 39, cream);
+            if (AccuracySection)
+            {
+                Text("COMPARTILHADO POR TODOS OS PROJETEIS", 31, cream);
+                Text("ANGULOS MAXIMOS DO DESVIO", 39, cream);
+            }
+            else
+            {
+                Text($"{Selected.Id} / {Selected.Element} / {Selected.Animation}", 31, cream);
+                Text(Selected.Debuff is { } effect ? $"{Selected.Category} / EFEITO {effect}" : Selected.Category.ToString(), 39, cream);
+            }
         }
-        Selector(Control.SectionPrevious, Control.SectionNext, speciesTab ? SpeciesSectionName : sections[sectionIndex].Name);
-        Selector(Control.FieldPrevious, Control.FieldNext, speciesTab ? SpeciesFieldName : SelectedField.Label);
+        Selector(Control.SectionPrevious, Control.SectionNext, speciesTab ? SpeciesSectionName :
+            AccuracySection ? "PRECISAO GLOBAL" : sections[sectionIndex].Name);
+        Selector(Control.FieldPrevious, Control.FieldNext, speciesTab ? SpeciesFieldName :
+            AccuracySection ? accuracyFields[fieldIndex] : SelectedField.Label);
 
-        string origin = "ORIG " + (speciesTab ? DisplayValue(SpeciesComparison(originalSpecies!, SelectedSpecies)) : SelectedField.Read(Selected));
-        string activeLabel = "ATIVO " + (speciesTab ? DisplayValue(SpeciesComparison(activeSpecies!, ActiveSpecies)) : SelectedField.Read(active[Selected.Id]));
+        string origin = "ORIG " + (speciesTab ? DisplayValue(SpeciesComparison(originalSpecies!, SelectedSpecies)) :
+            AccuracySection ? AccuracyText(originalAccuracy, fieldIndex) : SelectedField.Read(Selected));
+        string activeLabel = "ATIVO " + (speciesTab ? DisplayValue(SpeciesComparison(activeSpecies!, ActiveSpecies)) :
+            AccuracySection ? AccuracyText(activeAccuracy, fieldIndex) : SelectedField.Read(active[Selected.Id]));
         canvas.Text(Clip(origin, (panel.Width - 24) / 12), panel.X + 10, panel.Y + 76, cream);
         canvas.Text(Clip(activeLabel, (panel.Width - 24) / 12), panel.Center.X + 2, panel.Y + 76, teal);
         var entry = Bounds(panel, Control.Value);
@@ -694,7 +721,7 @@ internal sealed partial class DeveloperLabPanel
             Button(button, button switch
             {
                 Control.Apply => "APLICAR E REINICIAR",
-                Control.RestoreMove => speciesTab ? "RESTAURAR ESPECIE" : "RESTAURAR GOLPE",
+                Control.RestoreMove => speciesTab ? "RESTAURAR ESPECIE" : AccuracySection ? "RESTAURAR MIRA" : "RESTAURAR GOLPE",
                 Control.Restore => "RESTAURAR TUDO",
                 Control.Save => "SALVAR PERFIL",
                 Control.Load => "CARREGAR PERFIL",

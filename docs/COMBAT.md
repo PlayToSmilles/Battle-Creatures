@@ -27,9 +27,9 @@ Tackle avança a 230 unidades/s, colide fisicamente e causa dano uma única vez 
 
 Simplificações deliberadas:
 
-- HP 160, ataque 65, defesa 58, ataque especial 62, defesa especial 60 e velocidade 44 para ambos, para experimentar o sistema. Não são estatísticas calculadas de espécies reais. Ambos são Água.
-- Fórmula determinística baseada em nível de referência 12: `floor((((2*12/5 + 2) * potência * ataque/defesa / 50) + 2) * STAB * tipo)`, mínimo 1. DamageCategory Physical usa Attack/Defense efetivos, Special usa SpecialAttack/SpecialDefense efetivos e Status não causa dano direto; a execução é independente; STAB 1,5 e Água contra Água 0,5. Sem crítico, variação aleatória, IV/EV, habilidades ou tabela completa de tipos.
-- Mud-Slap aplica Speed -1 (×2/3) por 3 s, em vez de precisão. Isso torna seu efeito observável no movimento. Bubble é um projétil mais lento/maior, sem redução de velocidade adicional.
+- Mudkip e Squirtle são Água puro e têm 100 HP, ataque 65, defesa 58, ataque especial 62, defesa especial 60 e velocidade 44 px/s. Os atributos são provisórios e os 100 HP são o padrão inicial deste duelo. [Consolidação](PLE-003.6D_REPORT.md).
+- Fórmula determinística baseada em nível de referência 12: `floor((((2*12/5 + 2) * potência * ataque/defesa / 50) + 2) * STAB * tipo)`, mínimo 1 para golpes ofensivos não imunes. Physical usa Attack/Defense efetivos e Special usa SpecialAttack/SpecialDefense efetivos. Golpes Status aplicam seus efeitos no contato válido. O STAB é ×1,5 e a tabela de 18 tipos aplica ×0,5 a Água contra Água.
+- Mud-Slap reduz Accuracy em um estágio por 5 s em impactos elegíveis. Bubble tem 30% de chance de reduzir Speed em um estágio por 5 s em impactos elegíveis.
 - Growl afeta apenas ataque físico; Tail Whip, defesa física. Estágios somam entre -2 e +2, com fatores 0,5; 2/3; 1; 1,5; 2. Reaplicação usa a maior duração, inclusive no limite; opostos cancelam, zero remove o efeito e expiração retorna a zero. HP fica fora do sistema.
 - Charge pode ser interrompida pela transição de preparação para execução; os quadros exibidos mantêm suas durações. Hurt pode interromper repouso/movimento; uma ação comprometida continua até a recuperação, salvo derrota.
 - Atingir zero HP encerra o combate; projéteis restantes são descartados. Não há cura, captura ou save. R recria as entidades e zera todas as condições da batalha.

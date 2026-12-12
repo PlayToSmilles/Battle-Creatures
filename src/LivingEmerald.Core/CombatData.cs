@@ -3,10 +3,14 @@ using System.Text.Json.Serialization;
 
 namespace LivingEmerald.Core;
 
-public enum Element { Normal, Water, Ground }
+public enum Element
+{
+    Normal, Water, Ground, Fire, Electric, Grass, Ice, Fighting, Poison,
+    Flying, Psychic, Bug, Rock, Ghost, Dragon, Dark, Steel, Fairy
+}
 public enum MoveCategory { PhysicalDash, Projectile, Attribute }
 public enum DamageCategory { Physical, Special, Status }
-public enum AttributeKind { Attack, Defense, Speed, SpecialAttack, SpecialDefense }
+public enum AttributeKind { Attack, Defense, Speed, SpecialAttack, SpecialDefense, Accuracy }
 public enum BrainState { Idle, Moving, Approaching, Repositioning, Preparing, Executing, Recovering, Dodging, Defeated }
 
 // Experimental manual mechanic, independent of species speed and the AI's existing reaction.
@@ -22,7 +26,7 @@ public sealed record MoveDefinition(string Id, string Name, Element Element, int
     string Animation, float ProjectileSpeed = 0, float ProjectileRadius = 0,
     AttributeKind? Debuff = null, float DebuffDuration = 0, int StageDelta = 0,
     ImpactSettings? Impact = null, MovementSettings? Movement = null,
-    DamageCategory DamageCategory = (DamageCategory)(-1));
+    DamageCategory DamageCategory = (DamageCategory)(-1), float DebuffChance = 100);
 
 public sealed record MovementSettings(float Preparation = 0, float Execution = 0, float Recovery = 0);
 
@@ -32,6 +36,31 @@ public sealed record ImpactSettings(float Knockback = 0, float HitstopMs = 0, fl
     [JsonIgnore]
     public float HitstopSeconds => MathF.Round(HitstopMs * .06f) / 60;
 }
+
+public sealed record ProjectileAccuracySettings(
+    [property: JsonRequired] float MinusOneDegrees, [property: JsonRequired] float MinusTwoDegrees)
+{
+    public static ProjectileAccuracySettings Default { get; } = new(10, 20);
+
+    public float HalfAngleDegrees(int stage) => stage switch
+    {
+        -1 => MinusOneDegrees,
+        -2 => MinusTwoDegrees,
+        _ => 0
+    };
+
+    public float HalfAngleRadians(int stage) => HalfAngleDegrees(stage) * (MathF.PI / 180);
+
+    public ProjectileAccuracySettings Validate()
+    {
+        if (!float.IsFinite(MinusOneDegrees) || !float.IsFinite(MinusTwoDegrees) ||
+            MinusOneDegrees < 0 || MinusTwoDegrees < MinusOneDegrees || MinusTwoDegrees > 90)
+            throw new InvalidDataException("Precisao: use 0 a 90 graus, com -2 maior ou igual a -1.");
+        return this;
+    }
+}
+
+public sealed record MoveProfile(Dictionary<string, MoveDefinition> Moves, ProjectileAccuracySettings Accuracy);
 
 public static class MoveData
 {
@@ -49,23 +78,38 @@ public static class MoveData
     public static bool IsValidProjectileSpeed(float speed) =>
         float.IsFinite(speed) && speed > 0 && speed <= MaxProjectileSpeed;
 
-    public static Dictionary<string, MoveDefinition> Load(string path)
+    public static Dictionary<string, MoveDefinition> Load(string path) => LoadProfile(path).Moves;
+
+    public static MoveProfile LoadProfile(string path)
     {
-        string json = File.ReadAllText(path);
-        using var document = JsonDocument.Parse(json);
-        if (document.RootElement.ValueKind != JsonValueKind.Array)
+        using var document = JsonDocument.Parse(File.ReadAllText(path));
+        var entries = document.RootElement;
+        var accuracy = ProjectileAccuracySettings.Default;
+        if (entries.ValueKind == JsonValueKind.Object)
+        {
+            var profile = entries.Deserialize<SerializedMoveProfile>(CatalogJson)
+                ?? throw new InvalidDataException("Perfil de golpes vazio.");
+            accuracy = profile.Accuracy?.Validate() ?? throw new InvalidDataException("Perfil sem os angulos de precisao.");
+            entries = profile.Moves;
+        }
+        if (entries.ValueKind != JsonValueKind.Array)
             throw new InvalidDataException("Use um catalogo de golpes em lista.");
-        foreach (var entry in document.RootElement.EnumerateArray())
+        foreach (var entry in entries.EnumerateArray())
             if (entry.ValueKind == JsonValueKind.Object && entry.EnumerateObject().Any(p =>
                 p.Name.Equals("debuffMultiplier", StringComparison.OrdinalIgnoreCase)))
                 throw new InvalidDataException("Perfil antigo com multiplicador. Preserve o arquivo e exporte um novo.");
-        var moves = JsonSerializer.Deserialize<MoveDefinition[]>(json, CatalogJson)
+        var moves = entries.Deserialize<MoveDefinition[]>(CatalogJson)
             ?? throw new InvalidDataException("Missing move catalog");
-        return ValidateCatalog(moves);
+        return new(ValidateCatalog(moves), accuracy);
     }
+
+    private sealed record SerializedMoveProfile(ProjectileAccuracySettings? Accuracy, JsonElement Moves);
 
     public static void Write(Stream destination, IEnumerable<MoveDefinition> moves) =>
         JsonSerializer.Serialize(destination, moves, CatalogJson);
+
+    public static void WriteProfile(Stream destination, IEnumerable<MoveDefinition> moves, ProjectileAccuracySettings accuracy) =>
+        JsonSerializer.Serialize(destination, new { Accuracy = accuracy, Moves = moves }, CatalogJson);
 
     public static Dictionary<string, MoveDefinition> ValidateCatalog(IEnumerable<MoveDefinition> moves)
     {
@@ -99,6 +143,10 @@ public static class MoveData
             if (m.Debuff is {} attribute ? !StatEffect.IsValidChange(attribute, m.StageDelta, m.DebuffDuration) :
                 m.StageDelta != 0 || m.DebuffDuration != 0)
                 throw new InvalidDataException($"{m.Name}: efeito exige atributo, delta -2/-1/+1/+2 e duracao positiva.");
+            if (!float.IsFinite(m.DebuffChance) || m.DebuffChance is < 0 or > 100)
+                throw new InvalidDataException($"{m.Name}: chance de efeito de 0 a 100.");
+            if ((m.Debuff == null || m.DamageCategory == DamageCategory.Status) && m.DebuffChance != 100)
+                throw new InvalidDataException($"{m.Name}: chance variavel exige efeito de golpe ofensivo.");
         }
         return catalog;
     }
@@ -109,13 +157,20 @@ public static class MoveData
 
 public static class Damage
 {
-    public static int Calculate(Fighter attacker, Fighter defender, MoveDefinition move)
+    public static int Calculate(Fighter attacker, Fighter defender, MoveDefinition move) =>
+        Calculate(attacker, defender, move, out _);
+
+    internal static int Calculate(Fighter attacker, Fighter defender, MoveDefinition move, out float? effectiveness)
     {
+        effectiveness = null;
         if (move.Power == 0 || move.DamageCategory == DamageCategory.Status) return 0;
+        float type = ElementEffectiveness.Against(move.Element, defender.Element, defender.SecondaryElement);
+        effectiveness = type;
+        if (type == 0) return 0;
+
         float attack = attacker.Effective(move.DamageCategory == DamageCategory.Physical ? AttributeKind.Attack : AttributeKind.SpecialAttack);
         float defense = defender.Effective(move.DamageCategory == DamageCategory.Physical ? AttributeKind.Defense : AttributeKind.SpecialDefense);
-        float stab = attacker.Element == move.Element ? 1.5f : 1;
-        float type = move.Element == Element.Water && defender.Element == Element.Water ? .5f : 1;
+        float stab = attacker.Element == move.Element || attacker.SecondaryElement == move.Element ? 1.5f : 1;
         return Math.Max(1, (int)MathF.Floor(((2 * 12 / 5f + 2) * move.Power * attack / Math.Max(1, defense) / 50 + 2) * stab * type));
     }
 }

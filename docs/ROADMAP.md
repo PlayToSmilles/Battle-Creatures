@@ -85,8 +85,22 @@
 
 - [x] **PLE-003.6A — Investigação e planejamento**, aprovada no pedido PLE-003.6B. [Diagnóstico](PLE-003.6A_REPORT.md) e [referência permanente](COMBAT_REFERENCE.md).
 - [x] **PLE-003.6B — Categoria de dano e estágios**: categorias independentes, estágios limitados, HUD/Lab e proteção de perfis antigos; 286 testes e publicação Windows Release. [Relatório](PLE-003.6B_REPORT.md).
-- [ ] Validação manual e aprovação da PLE-003.6B pelo responsável.
+- [x] Validação manual e aprovação da PLE-003.6B pelo responsável, registradas no pedido da PLE-003.6C.1.
+- [x] **PLE-003.6C.1 — Precisão e efeitos secundários**. Accuracy de projéteis, efeito de Mud-Slap, chance de lentidão de Bubble e edição no Lab. Aprovada técnica e visualmente pelo responsável. [Relatório](PLE-003.6C.1_REPORT.md).
+- [x] **PLE-003.6C.2 — Efetividade elemental**. Tabela de 18 tipos, tipos duplos, STAB e imunidades de dano. Aprovada técnica e visualmente pelo responsável. [Relatório](PLE-003.6C.2_REPORT.md).
+- [x] **PLE-003.6C.3 — Balanceamento experimental**. Cinco lotes de HP e perfis isolados. O responsável validou visualmente os resultados e autorizou a adoção de 100 HP. [Relatório](PLE-003.6C.3_REPORT.md).
+- [x] **PLE-003.6D — Consolidação do balanceamento inicial**. Mudkip e Squirtle com 100 HP canônicos e publicações Windows/Linux. Aprovada visualmente pelo responsável. [Relatório](PLE-003.6D_REPORT.md).
+
+## MILESTONE-001 — Combat Foundation v0.1.0
+
+- [x] Fase inicial de combate encerrada pelo responsável após a aprovação visual da PLE-003.6D.
+- [x] Consolidação e tag interna `v0.1.0` autorizadas pelo responsável e registradas no Git local. [Changelog](../CHANGELOG.md)
+- [ ] Envio do marco a um remoto privado. O remoto consultado no GitHub está público.
 
 ## Após revisão
+
+- Avaliar a seleção de golpes contra imunidades e o planejamento de combinações de efeitos e ataques pela IA.
+- Definir progressão por níveis, revisar os atributos provisórios de Mudkip e Squirtle e balancear duelos entre espécies futuras.
+- Manter a possibilidade de substituir os recursos visuais e sonoros do protótipo.
 
 Avaliar melhorias de navegação local e equilíbrio. Só depois planejar integração com mapas de exploração e encontros no campo. Nenhuma cidade, inventário, captura, Pokédex, evolução ou expansão de mundo está incluída nesta entrega.
