@@ -26,7 +26,10 @@ public sealed record MoveDefinition(string Id, string Name, Element Element, int
     string Animation, float ProjectileSpeed = 0, float ProjectileRadius = 0,
     AttributeKind? Debuff = null, float DebuffDuration = 0, int StageDelta = 0,
     ImpactSettings? Impact = null, MovementSettings? Movement = null,
-    DamageCategory DamageCategory = (DamageCategory)(-1), float DebuffChance = 100);
+    DamageCategory DamageCategory = (DamageCategory)(-1), float DebuffChance = 100, MovePresentation? Presentation = null);
+
+// Passive presentation references only. No simulation rule selects or interprets a style.
+public sealed record MovePresentation(string VisualStyle, string SoundSet);
 
 public sealed record MovementSettings(float Preparation = 0, float Execution = 0, float Recovery = 0);
 
@@ -120,6 +123,9 @@ public static class MoveData
                 throw new InvalidDataException("ID de golpe ausente ou duplicado.");
             if (!Enum.IsDefined(m.DamageCategory))
                 throw new InvalidDataException("Categoria de dano ausente/invalida. Atualize o perfil antigo.");
+            if (m.Presentation is not { } presentation || string.IsNullOrWhiteSpace(presentation.VisualStyle) ||
+                string.IsNullOrWhiteSpace(presentation.SoundSet))
+                throw new InvalidDataException("Perfil sem associacao audiovisual. Preserve o arquivo antigo e exporte um novo catalogo.");
             if (!Enum.IsDefined(m.Category) || !Enum.IsDefined(m.Element))
                 throw new InvalidDataException($"{m.Name}: tipo, execucao ou atributo invalido.");
             if (m.DamageCategory == DamageCategory.Status && m.Power != 0 ||

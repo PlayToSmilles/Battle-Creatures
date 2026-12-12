@@ -17,4 +17,5 @@ public sealed class Projectile(Fighter owner, MoveDefinition move, Vector2 origi
 public sealed record CombatEvent(string Kind, Vector2 Position, Element Element, string Text = "",
     string MoveId = "", string SourceId = "", Vector2 Direction = default, string Outcome = "", Projectile? Shot = null,
     int? HpLost = null, string TargetId = "", ImpactSettings? Feedback = null,
-    string SourceCombatantId = "", string TargetCombatantId = "", StatChange? Stat = null, float? Effectiveness = null);
+    string SourceCombatantId = "", string TargetCombatantId = "", StatChange? Stat = null, float? Effectiveness = null,
+    MovePresentation? Presentation = null);

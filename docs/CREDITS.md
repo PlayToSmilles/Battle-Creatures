@@ -1,5 +1,9 @@
 # Créditos e condições dos recursos
 
+## Menu provisório original — PLE-004.5A
+
+`assets/ui/menu/background.png` e `buttons.png` são arte procedural original deste projeto, produzida offline por `scripts/Generate-MenuArtwork.ps1` (retângulos/polígonos de montanhas, árvores, rio e molduras). Não foram extraídos gráficos de jogos comerciais nem usadas novas fontes. O título e textos usam a fonte bitmap existente de PixelCanvas; um logo externo opcional poderá substituí-lo. Procedência e SHA-256 em `assets/provenance/menu-artwork.json`; contrato em `assets/ui/menu/README.md`. Esses recursos não alteram os termos dos sprites de terceiros abaixo.
+
 ## Sprites Mudkip e Squirtle
 
 Origem: [PMDCollab/SpriteCollab](https://github.com/PMDCollab/SpriteCollab), catálogo [sprites.pmdcollab.org](https://sprites.pmdcollab.org/). Revisão fixada: `d7cc48410e8df57b904372170c11e2156671b4eb`.
@@ -11,6 +15,16 @@ Os dois `credits.txt` atribuem essas animações a **CHUNSOFT**, entrada de 2020
 O repositório publica CC BY-NC 4.0, com atribuição e uso não comercial; a íntegra está em `assets/provenance/SpriteCollab-LICENSE.md`. Esses sprites são identificados como oficiais nos créditos. A licença publicada pela coleção **não concede direitos sobre a propriedade intelectual Pokémon nem demonstra relicenciamento dos sprites oficiais**. Nintendo, Creatures, GAME FREAK, Chunsoft/Spike Chunsoft e demais titulares mantêm seus direitos. Não tratar este protótipo ou a publicação local como autorização de distribuição pública/comercial.
 
 Formato investigado: [PMD Sprite Format](https://wiki.pmdo.pmdcollab.org/PMD_Sprite_Format). Durações em 1/60 s, oito linhas S→SE→E→NE→N→NW→W→SW, marcadores de sombra e offsets preservados.
+
+## Recursos gráficos provisórios — Treecko e Torchic (PLE-004.2)
+
+Importação isolada de `sprite/0252` (Treecko normal) e `sprite/0255` (Torchic normal), revisão SpriteCollab **b4fc2f503bb6a282f610d0cd579531eeed861238**. Não são registros do catálogo de combate nesta etapa.
+
+Foram preservados byte a byte **39 PNGs, dois AnimData.xml e dois credits.txt**. Treecko tem seis trios físicos (Idle, Walk, Attack, Charge, Hurt, Faint); Shoot é o alias de Charge declarado no XML, sem duplicar arquivos. Torchic tem sete trios, incluindo Shoot próprio. Os dois créditos originais atribuem as animações a **CHUNSOFT**, entradas de 2020-10-07. [Crédito Treecko](../assets/sprites/0252/credits.txt) · [Crédito Torchic](../assets/sprites/0255/credits.txt).
+
+URLs fixadas e SHA-256 individuais foram acrescentados ao manifesto `assets/provenance/imported-assets.json`, mantendo todos os registros anteriores. A licença LICENSE.md da nova revisão foi conferida: é idêntica à cópia já preservada em `assets/provenance/SpriteCollab-LICENSE.md` (SHA-256 `284233A8BC62AC54D878552845EF66AB94B25112E6FC8F902FCDFA6149748C31`). Os nomes de créditos originais e as ressalvas sobre recursos oficiais acima continuam aplicáveis. Não se presume autorização de distribuição pública/comercial. O remoto do projeto foi consultado e confirmou visibilidade privada; nenhum push foi feito.
+
+Importação mínima reproduzível em `scripts/Import-CreatureSprites.ps1`: confirma o inventário antes de baixar, verifica o blob Git original e recusa sobrescrever recursos locais. Não executar para substituir arquivos existentes. [Relatório e diagnóstico](PLE-004.2_REPORT.md).
 
 ## Efeitos e cenário
 
@@ -37,7 +51,9 @@ O novo código do projeto não aplica uma licença global aos recursos de tercei
 
 ## Áudio provisório original — PLE-003.5
 
-Os 13 WAVs em `assets/audio/sfx/` foram produzidos para este projeto por síntese matemática em `scripts/Generate-ProvisionalSfx.ps1`: ondas, ruído determinístico, filtros, envelopes e camadas. Não contêm amostras extraídas de jogos comerciais ou bibliotecas externas. Formato PCM mono, 16 bits, 44100 Hz. Origem, parâmetros de formato e hashes da revisão inicial estão em `assets/provenance/provisional-sfx.json`.
+A PLE-004.3 acrescentou sete WAVs originais do mesmo gerador offline: leaves/launch e impact, embers/launch e impact, claws/launch e impact, glare/launch. São sínteses matemáticas, sem amostras comerciais, em PCM mono 16 bits/44100 Hz. Os 13 arquivos anteriores permanecem byte a byte intactos; Pound/Quick Attack reutilizam Tackle, e Peck reutiliza liberação de Tackle e hit genérico. O manifesto provisional-sfx.json, revisão 2, conserva os registros antigos e acrescenta hashes/níveis dos sete arquivos novos. `-ExpansionOnly` limita a geração aos recursos novos e a proteção contra sobrescrita continua padrão. [Contrato e avaliação](PLE-004.3_REPORT.md).
+
+Os 13 WAVs iniciais em `assets/audio/sfx/` foram produzidos para este projeto por síntese matemática em `scripts/Generate-ProvisionalSfx.ps1`: ondas, ruído determinístico, filtros, envelopes e camadas. Não contêm amostras extraídas de jogos comerciais ou bibliotecas externas. Formato PCM mono, 16 bits, 44100 Hz. Origem, parâmetros de formato e hashes da revisão inicial estão em `assets/provenance/provisional-sfx.json`.
 
 São recursos provisórios substituíveis; a procedência dos futuros arquivos deve ser registrada ao incorporá-los ao fonte. A síntese original não altera os direitos sobre Pokémon ou outros recursos de terceiros. [Substituição e geração](PLE-003.5_REPORT.md).
 

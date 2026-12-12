@@ -1,0 +1,15 @@
+{
+  "origin": "Original procedural menu landscape and button faces; no sampled external artwork",
+  "generator": "scripts/Generate-MenuArtwork.ps1",
+  "revision": 1,
+  "files": [
+    {
+      "path": "assets/ui/menu/background.png",
+      "sha256": "E2EB4B3A3700A00CABF512938090C149E6494AE8CF8F303AF135E78D5A240BC8"
+    },
+    {
+      "path": "assets/ui/menu/buttons.png",
+      "sha256": "56F880FE7511E0E7360C73C1F54720DB1EA9EABA92D74892FB6F5DBA89C6CCA8"
+    }
+  ]
+}

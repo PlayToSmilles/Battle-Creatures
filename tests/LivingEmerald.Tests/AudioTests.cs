@@ -10,8 +10,9 @@ namespace LivingEmerald.Tests;
 public sealed class AudioTests
 {
     private static string Assets => Path.Combine(AppContext.BaseDirectory, "assets");
+    private static readonly Dictionary<string, MoveDefinition> catalog = MoveData.Load(Path.Combine(Assets, "moves.json"));
     private static CombatEvent Event(string kind, string move = "", int? hp = null) =>
-        new(kind, Vector2.Zero, Element.Normal, MoveId: move, HpLost: hp);
+        new(kind, Vector2.Zero, Element.Normal, MoveId: move, HpLost: hp, Presentation: catalog.GetValueOrDefault(move)?.Presentation);
 
     [Theory]
     [InlineData("execute", "tackle", null, "tackle/launch.wav")]
@@ -129,7 +130,7 @@ public sealed class AudioTests
     public void GeneratedResourcesAreDistinctMono44100Pcm16WithBoundedPeaksAndSimilarRms()
     {
         var hashes = new HashSet<string>(); var levels = new List<double>();
-        Assert.Equal(13, CombatAudio.Paths.Count());
+        Assert.Equal(20, CombatAudio.Paths.Count());
         foreach (string relative in CombatAudio.Paths)
         {
             string file = SpeciesData.ResolveAsset(Assets, "audio/sfx/" + relative);

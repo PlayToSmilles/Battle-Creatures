@@ -1,5 +1,59 @@
 # Arquitetura
 
+## Navegação da aplicação — PLE-004.5A/B/C
+
+`Screens/GameScreen.cs` contém os identificadores das quatro telas, os nós imutáveis ScreenState e a pilha concreta ScreenNavigation. Não é um framework de cenas: não há interfaces de telas, factories, DI, bus ou dependência de navegação no Core. MainMenuScreen executa entrada/desenho do menu; CharacterSelectionScreen executa a seleção e SettingsScreen edita preferências. PrototypeGame coordena a pilha e o ciclo da arena, preservando Battle e Lab.
+
+### Contrato da pilha
+
+- **Push** mantém o estado inferior e chama entrada apenas do novo topo. Cobrir não é sair ou destruir. Configurações ou seleção de personagem são empilhadas sobre o menu.
+- **Pop** chama saída do topo removido e retoma o mesmo nó inferior, sem nova entrada. A seleção do menu coberto é preservada; foco transitório de mouse é cancelado na retomada.
+- **Replace** chama saída/remove somente o topo e entra no substituto. Esc da arena normal troca a arena por um menu novo.
+- **Clear** encerra todos em ordem LIFO. Confirmar personagem usa Clear + Push(Arena), sem guardar menu ou batalha inferior para retomar.
+- As quatro operações enfileiram solicitações. ApplyTransitions aplica uma fotografia da fila em pontos seguros do Update, antes de despachar ou ao consumir uma ação de navegação. Pedidos gerados por callbacks ficam para o próximo ponto; o frame de transição não executa combate. Draw e os componentes de tela não aplicam transições.
+- As listas de desenho/atualização/entrada são snapshots somente de leitura. Comandos são entregues ao topo. Todos os quatro estados atuais bloqueiam entrada inferior, inclusive comandos não utilizados: não há fallthrough para combate.
+
+| Estado | Atualização inferior | Desenho inferior | Entrada / saída |
+|---|---|---|---|
+| MainMenu | Bloqueada | Bloqueado | Menu novo reinicia sua seleção; sem Battle.Update, IA, projéteis, relógios, VFX ou reprodução de áudio. |
+| Settings | Bloqueada | Continua: estado inferior, depois painel escurecido | Rascunho de preferências com áudio/vídeo/controles. Entrar não encerra o estado inferior; Voltar/Esc descarta edição e faz Pop. Aplicar permanece na tela. |
+| CharacterSelection | Bloqueada | Bloqueado | Iniciar jogo faz Push. Entrada seleciona PlayerId canônico; Voltar/Esc faz Pop e preserva o menu. Confirmação valida ID e encerra os estados anteriores. |
+| Arena | Bloqueada | Bloqueado | Entrada normal cria batalha com o personagem escolhido e EnemyId padrão por NewBattle/RestartBattle. Saída limpa efeitos/vozes, poses/entradas e usa Battle.Reset para encerrar o estado transitório. |
+
+As políticas são fixas para estes quatro estados. Pausa/inventário/diálogos não foram implementados. Futuras políticas diferentes exigem uma etapa autorizada; não há propagação implícita de comandos ou simulação em estados cobertos.
+
+### Recursos, entrada e descarte
+
+PrototypeGame possui GraphicsDevice, SpriteBatch, RenderTarget, PixelCanvas, SpriteSets e CombatAudio. MainMenuScreen possui suas texturas, carregadas uma vez na execução normal. Cobrir/pop não as descarta. Shutdown ignora transições pendentes e encerra os estados; depois UnloadContent descarta menu, áudio e recursos compartilhados pelo proprietário.
+
+O estado do menu não altera HP/PP/recargas. CharacterSelectionScreen lê diretamente SpeciesCatalog e as definições de golpes carregadas; não mantém tabelas de atributos ou recursos próprios. A lista usa quatro entradas por página, com setas circulares e controles de página pelo mouse quando necessário. SpriteSet.DrawPreview desenha um frame Idle estático sem alterar os relógios de combatentes. MainMenuScreen compartilha somente o desenho do fundo; seus recursos continuam sob sua propriedade.
+
+A confirmação cria uma cópia imutável do catálogo com apenas PlayerId substituído, mantendo EnemyId e as definições canônicas. PrototypeGame guarda essa escolha somente para a sessão e usa o NewBattle existente. Voltar da arena descarta a escolha; nova seleção começa no PlayerId canônico. Não há escolha de rival, persistência ou edição de dados na tela. O Battle alocado no coordenador fica resetado e inativo fora da arena. Registros opt-in de diagnóstico não são salvamento de sessão.
+
+O mouse usa CombatViewport.ScreenToLogical, sem outra fórmula de escala/letterbox. Setas/Enter e mouse operam o menu. Click exige pressionar e soltar no mesmo botão; foco perdido cancela o clique. Teclas mantidas na transição, inclusive movimento, Space, dígitos e comandos textuais, ficam bloqueadas até a soltura; filas são consumidas e o frame da troca retorna antes do combate. A navegação não usa os estados de Fighter/Battle.
+
+Execução sem flags começa no menu. Lab, revisão de recursos/golpes/impacto/movimento, capture/report, smoke e auto-demo mantêm arena direta e Esc para sair. --developer-lab não é reconstruído como estado: continua ferramenta exclusiva da arena de desenvolvimento. --menu-review envia teclas normais ao mesmo fluxo, incluindo cancelamento, quatro escolhas e confronto espelhado, e captura menu/configurações/quatro seleções, sem mutação especial da simulação; é exceção explícita ao bypass de capture/report.
+
+Limitações: PrototypeGame ainda coordena combate/diagnóstico anteriores. O título antigo no HUD da arena permanece legado. Arte externa: [contrato PNG](../assets/ui/menu/README.md). Relatórios [menu](PLE-004.5A_REPORT.md), [seleção](PLE-004.5B_REPORT.md) e [configurações](PLE-004.5C_REPORT.md).
+
+### Preferências da aplicação — PLE-004.5C
+
+PlayerSettings é o registro imutável validado das preferências ativas: áudio ligado, volume 70%, janela em escala 3 por padrão. PrototypeGame possui a única instância ativa e projeta seus valores em CombatAudio; F2/F3/F4 alteram esse mesmo registro na arena, em passos inteiros de 10%, sem salvamento automático. Reiniciar/trocar combate não redefine preferências. GameOptions mantém apenas argumentos de inicialização/diagnóstico, sem armazenar preferências ou parâmetros do Lab.
+
+SettingsScreen é um componente concreto de entrada/apresentação, sem dependência do menu, Core, disco ou GraphicsDeviceManager. Open copia as preferências ativas para Draft. Aplicar chama o coordenador, que valida, aplica vídeo no Update antes do retorno do frame, atualiza o registro ativo/áudio e salva. Voltar/Esc não chama aplicação; restaurar padrões muda somente Draft. O mesmo componente poderá ser empilhado sobre outro estado mediante autorização futura; não há menu de pausa nesta etapa. Não possui recursos gráficos próprios para descarte.
+
+A janela oferece escalas 1–4 apenas quando cabem nas dimensões atuais do monitor, reservando 32 pixels horizontais/64 verticais para decoração e área utilizável. A inicialização ajusta uma escala salva indisponível para a maior compatível abaixo da solicitada. Tela cheia usa HardwareModeSwitch=false e as dimensões atuais do display. RenderTarget lógico, PointClamp e CombatViewport permanecem os mesmos; não há alteração da resolução da simulação. Falha na aplicação tenta restaurar o modo anterior, com janela 1× como último recurso, e informa erro. Perda irrecuperável do dispositivo não pode garantir recuperação da renderização.
+
+SettingsFile segue a convenção LocalApplicationData já usada pelo DeveloperLabFiles, em `Battle-Creatures/settings.json`, fora de `DeveloperLab/`. Leitura inválida/inacessível usa padrões e fornece aviso; não grava durante carregamento. Aplicar preserva um arquivo inválido em `settings.json.invalid-<id>.bak` antes de substituí-lo, usando arquivo temporário validado e troca no mesmo diretório. Falha de gravação informa que a mudança vale apenas na execução atual. JSON usa soundEnabled, volumePercent, fullscreen e windowScale; rejeita campos desconhecidos, incompletos e valores fora dos limites.
+
+Argumentos explícitos de escala prevalecem sobre vídeo salvo, iniciando em janela e limitando a escala às opções utilizáveis; width/height continuam definindo a resolução lógica explicitamente solicitada. Lab/diagnósticos históricos ignoram preferências pessoais e não escrevem nelas. --menu-review usa exclusivamente uma pasta de preferências de teste ao lado de seu capture, permitindo validar persistência entre processos. Usar pasta nova para uma execução independente e outro nome de captura na mesma pasta para testar reinicialização.
+
+## Origem gráfica de aliases — PLE-004.2
+
+AnimationClip conserva Name lógico e ResourceName físico durante a resolução CopyOf existente. Os metadados de duração/Hit/Rush/Return são os da origem resolvida; o fallback histórico de HitTime não mudou. ResourceName é metadado de apresentação excluído dos JSONs históricos do simulador. SpriteSet resolve os três caminhos com ResourceName e mantém os clips por nome lógico, sem condições por espécie.
+
+Validação de dimensões e leitura de âncoras foram extraídas localmente do construtor de SpriteSet para métodos usados pelo carregador e testes. DrawFrame é compartilhado com o diagnóstico opt-in SpriteResourceReview, sob Diagnostics; esse arquivo existe para gerar folhas sem cadastrar espécies nem instanciar combate. Não há editor permanente, formato novo, dependência gráfica no Core ou cache sob demanda. [Relatório](PLE-004.2_REPORT.md).
+
 ## Categoria de dano e atributos — PLE-003.6B
 
 DamageCategory é independente de Element e MoveCategory. Damage consulta Fighter.Effective no impacto; StatEffect mantém estágio e um temporizador por atributo na coleção existente. Core centraliza limites, fatores e validação. HUD, Lab e diagnósticos leem essa fonte; CombatEvent transporta mudanças e expiração. Não há novo executor, sistema de movimento ou bus de eventos. O contrato rejeita multiplicadores legados e exportações do simulador usam FormatVersion 2. [Contrato e validação](PLE-003.6B_REPORT.md).

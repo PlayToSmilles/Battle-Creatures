@@ -330,7 +330,10 @@ public sealed class DeveloperLabTests
             File.Move(files.ProfilePath, Path.Combine(dir.FullName, "broken-preserved.json"));
             files.Save(lab.Original.Values.Select(move => move.Id == "water-gun" ? move with { Animation = "Other" } : move));
             lab.Click(new(400, 177));
-            files.Save(lab.Original.Values.Where(move => move.Id != "bubble"));
+            Assert.Throws<InvalidDataException>(() => files.Save(lab.Original.Values.Where(move => move.Id != "bubble")));
+            // Simulate a foreign profile arriving externally; Save now protects the existing catalog.
+            string subset = files.Export(lab.Original.Values.Where(move => move.Id != "bubble"));
+            File.Copy(subset, files.ProfilePath, overwrite: true);
             lab.Click(new(400, 177));
             Assert.Equal(188, lab.Apply().Player.Moves[1].Definition.ProjectileSpeed);
         }
@@ -434,6 +437,24 @@ public sealed class DeveloperLabTests
         lab.Open();
         lab.EditField("bubble", 6, 0, "25");
         Assert.Null(lab.Panel.Apply((_, _, _) => throw new InvalidOperationException("Invalid angles reached the battle factory.")));
+    }
+
+    [Theory]
+    [InlineData("pound")] [InlineData("leafage")] [InlineData("quick-attack")] [InlineData("leer")]
+    [InlineData("scratch")] [InlineData("ember")] [InlineData("peck")]
+    public void NewMovesAreEditableThroughTheExistingCatalogWithoutRegistrationCode(string id)
+    {
+        var lab = new Lab(); lab.Open();
+        lab.EditField(id, 0, 2, "17"); // PP, including the zero-power Status move.
+        int? applied = null;
+        Assert.NotNull(lab.Panel.Apply((moves, _, _) =>
+        {
+            applied = moves[id].PP;
+            Assert.Equal(lab.Original[id].Presentation, moves[id].Presentation);
+            return ImpactTests.Create(moves: moves);
+        }));
+        Assert.Equal(17, applied);
+        Assert.NotEqual(17, lab.Original[id].PP);
     }
 
     private sealed class Lab

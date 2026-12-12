@@ -180,7 +180,7 @@ public sealed class ElementEffectivenessTests
         var canonical = SpeciesData.Load(source, moves);
         Assert.All(canonical.Species, entry =>
         {
-            Assert.Equal(Element.Water, entry.Element);
+            Assert.Equal(entry.Id switch { "0252" => Element.Grass, "0255" => Element.Fire, _ => Element.Water }, entry.Element);
             Assert.Null(entry.SecondaryElement);
         });
         using var stream = new MemoryStream();

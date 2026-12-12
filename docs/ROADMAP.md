@@ -95,7 +95,56 @@
 
 - [x] Fase inicial de combate encerrada pelo responsável após a aprovação visual da PLE-003.6D.
 - [x] Consolidação e tag interna `v0.1.0` autorizadas pelo responsável e registradas no Git local. [Changelog](../CHANGELOG.md)
-- [ ] Envio do marco a um remoto privado. O remoto consultado no GitHub está público.
+- [x] Marco enviado ao GitHub e integrado à main com os dois históricos preservados. Visibilidade privada confirmada na PLE-004.2.
+
+## v0.2.0 — Creature Expansion
+
+- [x] Integração de v0.1.0 à main e criação de develop/v0.2.0 a partir de `dec25eeec9486c4ecb82bda6124c9ec227eed82d`, com 350 testes aprovados. Tag e milestone preservadas.
+- [x] **PLE-004.1 — Investigação arquitetural** concluída; [plano para aprovação](PLE-004.1_PLAN.md). Nenhuma criatura, golpe ou recurso novo implementado/importado.
+- [x] Aprovação da investigação PLE-004.1 e autorização do pipeline gráfico no pedido PLE-004.2. Conjuntos de golpes e demais adaptações continuam sujeitos à etapa própria.
+- [x] **PLE-004.2 — Pipeline gráfico e aliases:** nomes lógicos/origem física, validação e importação mínima de 43 arquivos; 375 testes aprovados e quatro folhas de contato. [Relatório](PLE-004.2_REPORT.md).
+- [ ] Revisão visual e aprovação dos recursos da PLE-004.2 pelo responsável.
+- [x] Aprovação técnica da PLE-004.2, registrada no pedido PLE-004.3. A revisão visual dos recursos permanece distinguida acima.
+- [x] **PLE-004.3 — Novos golpes e generalização audiovisual:** treze definições, estilos/conjuntos sonoros reutilizáveis, sete WAVs novos e diagnóstico isolado com clips reais; 401 testes aprovados. [Relatório](PLE-004.3_REPORT.md).
+- [ ] Avaliação visual/auditiva e aprovação da PLE-004.3 pelo responsável.
+- [x] Aprovação técnica da PLE-004.3, registrada no pedido PLE-004.4; avaliação visual/auditiva permanece distinguida acima.
+- [x] **PLE-004.4 — Cadastro de Treecko e Torchic:** quatro espécies no catálogo único, seleção pelo Lab, proteção de perfis antigos e publicação Windows jogável; 442 testes e 32 duelos curtos cobrindo os 16 pares. [Relatório](PLE-004.4_REPORT.md).
+- [ ] Aprovação da implementação jogável da PLE-004.4 pelo responsável. Próxima etapa após aprovação: **PLE-004.5A — Menu principal e navegação**.
+- [x] Aprovação técnica da PLE-004.4 registrada no pedido PLE-004.5A; aprovação jogável/visual permanece distinguida acima.
+
+### Direção do projeto e etapas posteriores
+
+Battle-Creatures é planejado como **RPG de mundo aberto com combate em tempo real**. A arena atual é provisória, destinada ao desenvolvimento e à validação do combate. Ela não define um produto de luta baseado em seleção de adversários. Esta atualização altera somente o planejamento: menus não fazem parte da PLE-004.3.
+
+Após concluir os novos golpes e cadastrar Treecko/Torchic:
+
+**PLE-004.5A — Menu principal e navegação (aprovada visualmente)**
+
+- [x] Tela inicial, Iniciar jogo, Configurações provisórias com Voltar e Sair.
+- [x] Pilha pequena com Push/Pop/Replace/Clear e ciclos explícitos; Core e Lab preservados.
+- [x] Navegação por teclado/mouse, arte original externa substituível e publicação Windows para revisão. [Relatório](PLE-004.5A_REPORT.md).
+- [x] Aprovação visual do responsável registrada no pedido PLE-004.5B.
+
+**PLE-004.5B — Seleção de personagem (aprovada visualmente)**
+
+- [x] Lista, atributos, tipos, golpes e prévias das criaturas pelo catálogo existente; escolher somente o personagem controlado pelo jogador.
+- [x] Push da seleção, Pop ao cancelar e Clear + Push da arena com a espécie escolhida e o EnemyId canônico; sessões independentes, incluindo espécies iguais.
+- [x] Manter a seleção livre de adversários exclusivamente no Developer Lab, sem seleção de oponente para o jogador comum.
+- [x] Componente concreto de seleção no Game, sem novo catálogo/carregador/construtor ou criação de personagem.
+- [x] 469 testes aprovados, diagnóstico nativo com quatro sessões e publicação Windows. [Relatório](PLE-004.5B_REPORT.md).
+- [x] Aprovação visual da seleção registrada no pedido PLE-004.5C.
+
+**PLE-004.5C — Configurações (implementada para revisão)**
+
+- [x] Áudio ativado/desativado, volume em passos de 10% e consulta dos controles; rascunho, Aplicar, Restaurar padrão e Voltar.
+- [x] Janela/tela cheia e escalas inteiras compatíveis com o monitor, sem alterar resolução lógica.
+- [x] Persistência local autorizada: settings.json separado do Lab, validação, preservação de arquivos inválidos e isolamento dos diagnósticos.
+- [x] 486 testes aprovados, execução nativa Windows e publicação jogável. [Relatório](PLE-004.5C_REPORT.md).
+- [ ] Aprovação visual e funcional das configurações pelo responsável.
+
+Separar navegação da aplicação, estado de combate e ferramentas de desenvolvimento; preservar o Core independente das interfaces. Reutilizar PixelCanvas, CombatAudio, catálogos, carregador gráfico e construção de Battle. Não antecipar gerenciamento complexo de telas, criação de personagem, níveis, progressão ou mundo aberto. A regressão, avaliação e publicação da v0.2.0 serão planejadas no marco pertinente.
+
+As etapas propostas dependem de aprovação individual. Trabalhar exclusivamente em develop/v0.2.0; não realizar commits/pushes automaticamente, modificar main ou alterar v0.1.0.
 
 ## Após revisão
 

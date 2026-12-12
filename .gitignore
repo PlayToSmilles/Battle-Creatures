@@ -45,6 +45,7 @@ Desktop.ini
 /exports/
 moves-experiment.json
 species-experiment.json
+settings.json
 
 # Credentials. Keep only sanitized example/template environment files.
 .env

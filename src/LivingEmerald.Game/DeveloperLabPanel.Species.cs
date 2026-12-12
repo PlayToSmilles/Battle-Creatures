@@ -135,7 +135,7 @@ internal sealed partial class DeveloperLabPanel
     private void ReadSpeciesDraft(SpeciesCatalog catalog)
     {
         if (catalog.Species.Length != originalSpecies!.Species.Length)
-            throw new InvalidDataException("O perfil deve conter as especies originais.");
+            throw new InvalidDataException("Perfil de outro catalogo de especies. Preserve o arquivo antigo e exporte um novo.");
         var edits = new Dictionary<(string Id, SpeciesField Field), string>();
         foreach (var species in originalSpecies.Species)
         {

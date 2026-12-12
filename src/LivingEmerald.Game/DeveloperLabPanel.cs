@@ -243,7 +243,7 @@ internal sealed partial class DeveloperLabPanel
 
     private Dictionary<(string Id, Field Field), string> ReadDraft(IReadOnlyDictionary<string, MoveDefinition> catalog)
     {
-        if (catalog.Count != original.Length) throw new InvalidDataException("O perfil deve conter todos os golpes originais.");
+        if (catalog.Count != original.Length) throw new InvalidDataException("Perfil de outro catalogo: preserve o arquivo e exporte os golpes atuais.");
         var edits = new Dictionary<(string Id, Field Field), string>();
         foreach (var move in original)
         {

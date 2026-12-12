@@ -42,7 +42,7 @@ public sealed class SpeciesTests
     [InlineData(6)]
     public void InvalidSpeciesOrReferencesAreRejected(int variation)
     {
-        var good = BattleSpecies.Catalog;
+        var good = BattleSpecies.HistoricalCatalog;
         var species = good.Species[0];
         var invalid = variation switch
         {
@@ -64,7 +64,7 @@ public sealed class SpeciesTests
     [InlineData("0007", "0258")]
     public void CombatantsKeepIndependentSlotsPositionDamageAndFeedback(string playerId, string enemyId)
     {
-        var battle = CreateBattle(Moves(), BattleSpecies.Catalog with { PlayerId = playerId, EnemyId = enemyId });
+        var battle = CreateBattle(Moves(), BattleSpecies.HistoricalCatalog with { PlayerId = playerId, EnemyId = enemyId });
         var player = battle.Player;
         var enemy = battle.Enemy;
         Assert.Equal((playerId, enemyId), (player.SpeciesId, enemy.SpeciesId));
@@ -104,7 +104,7 @@ public sealed class SpeciesTests
 
     [Fact] public void CollisionUsesEachCombatantsConfiguredRadius()
     {
-        var canonical = BattleSpecies.Catalog;
+        var canonical = BattleSpecies.HistoricalCatalog;
         var catalog = canonical with { Species = canonical.Species.SetItem(0, canonical.Species[0] with { Radius = 16 }) };
         var battle = CreateBattle(Moves(), catalog);
         battle.World.MoveFighter(battle.Player, battle.Enemy, Vector2.UnitX, 100, 1);
@@ -115,7 +115,7 @@ public sealed class SpeciesTests
 
     [Fact] public void MirroredSpeciesStillGiveOnlyTheRivalAutomaticOrders()
     {
-        var catalog = BattleSpecies.Catalog with { EnemyId = BattleSpecies.Catalog.PlayerId };
+        var catalog = BattleSpecies.HistoricalCatalog with { EnemyId = BattleSpecies.HistoricalCatalog.PlayerId };
         var battle = CreateBattle(Moves(), catalog);
         for (int frame = 0; frame < 400; frame++) battle.Update(Dt);
         Assert.Contains(battle.Events, e => e.Kind == "prepare" && e.SourceCombatantId == battle.Enemy.CombatantId);
@@ -170,7 +170,7 @@ public sealed class SpeciesTests
         try
         {
             var files = new DeveloperLabFiles(directory.FullName);
-            var catalog = BattleSpecies.Catalog with { PlayerId = "0007", EnemyId = "0007" };
+            var catalog = BattleSpecies.HistoricalCatalog with { PlayerId = "0007", EnemyId = "0007" };
             files.SaveSpecies(catalog, Moves());
             var exported = files.ExportSpecies(catalog, Moves());
             Assert.Equal("0007", SpeciesData.Load(exported, Moves()).PlayerId);
@@ -247,7 +247,7 @@ public sealed class SpeciesTests
 
     private sealed class Lab(DeveloperLabFiles? files = null)
     {
-        public DeveloperLabPanel Panel { get; } = new(Moves(), files, BattleSpecies.Catalog);
+        public DeveloperLabPanel Panel { get; } = new(Moves(), files, BattleSpecies.HistoricalCatalog);
 
         public Route Frame(string text = "", Keys[]? presses = null, int x = 0, int y = 0, bool down = false) =>
             Panel.RouteInput(new Rectangle(0, 0, 480, 270), new Vector2(x, y),

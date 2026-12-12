@@ -31,6 +31,36 @@
       "moveIds": ["tackle", "water-gun", "bubble", "tail-whip"],
       "spriteDirectory": "sprites/0007",
       "animationPath": "sprites/0007/AnimData.xml"
+    },
+    {
+      "id": "0252",
+      "name": "Treecko",
+      "maxHP": 100,
+      "attack": 55,
+      "defense": 48,
+      "specialAttack": 72,
+      "specialDefense": 58,
+      "speed": 56,
+      "radius": 8,
+      "element": "Grass",
+      "moveIds": ["pound", "leafage", "quick-attack", "leer"],
+      "spriteDirectory": "sprites/0252",
+      "animationPath": "sprites/0252/AnimData.xml"
+    },
+    {
+      "id": "0255",
+      "name": "Torchic",
+      "maxHP": 100,
+      "attack": 65,
+      "defense": 50,
+      "specialAttack": 76,
+      "specialDefense": 55,
+      "speed": 46,
+      "radius": 8,
+      "element": "Fire",
+      "moveIds": ["scratch", "ember", "peck", "growl"],
+      "spriteDirectory": "sprites/0255",
+      "animationPath": "sprites/0255/AnimData.xml"
     }
   ]
 }

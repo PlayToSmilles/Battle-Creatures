@@ -1,5 +1,97 @@
 # Build e execução em Windows e Linux
 
+## Configurações do jogo — PLE-004.5C
+
+```powershell
+& .\artifacts\windows-ple004-5c\LivingEmerald.Game.exe
+```
+
+No menu, abrir Configurações. As abas Áudio/Vídeo/Controles aceitam mouse ou setas/Enter; Up/Down/Tab percorrem o foco, Left/Right ajustam valores. As setas visuais nas linhas de volume/escala diminuem e aumentam pelo mouse. Aplicar efetiva e salva, Restaurar padrão modifica somente o rascunho, Voltar/Esc descarta edições. A janela só oferece escalas que cabem no monitor; a tela cheia preserva escala inteira/letterbox. A arena mantém F2 para som e F3/F4 para volume; atalhos alteram preferências ativas, mas só Aplicar salva permanentemente.
+
+Preferências em `%LOCALAPPDATA%\Battle-Creatures\settings.json` no Windows; no Linux, LocalApplicationData normalmente corresponde a `$XDG_DATA_HOME` ou `~/.local/share`, com a mesma subpasta. Não confundir com `DeveloperLab/`. Arquivo inválido permanece intacto no carregamento e ganha cópia `.invalid-<id>.bak` antes de um salvamento explícito. Avisos aparecem na tela de configurações. Escala explícita `--scale` prevalece sobre vídeo salvo e inicia em janela; flags históricas de diagnóstico/Lab usam padrões isolados.
+
+Para reproduzir a validação de navegação/vídeo sem tocar nas preferências pessoais:
+
+```powershell
+& .\artifacts\windows-ple004-5c\LivingEmerald.Game.exe --menu-review --capture D:\dev\Pokemon\docs\evidence\settings-novo\first.png --report D:\dev\Pokemon\docs\evidence\settings-novo\first.json
+& .\artifacts\windows-ple004-5c\LivingEmerald.Game.exe --menu-review --capture D:\dev\Pokemon\docs\evidence\settings-novo\restart.png --report D:\dev\Pokemon\docs\evidence\settings-novo\restart.json
+```
+
+Esse diagnóstico usa somente `Battle-Creatures/settings.json` dentro da pasta de capture; o segundo processo carrega o que o primeiro salvou. Não reutilizar nomes de capturas já existentes. [Relatório e limitações](PLE-004.5C_REPORT.md).
+
+## Seleção de personagem — PLE-004.5B
+
+Publicação Windows autocontida atual (pacotes anteriores preservados):
+
+```powershell
+& .\artifacts\windows-ple004-5b\LivingEmerald.Game.exe
+```
+
+Iniciar jogo abre a seleção. Setas escolhem a criatura, Enter ou o botão Jogar confirma; mouse seleciona as linhas. Esc/Voltar cancela sem encerrar o menu. A arena começa com o personagem escolhido contra o rival padrão (Squirtle); Esc retorna ao menu para outra sessão. Não é necessário .NET instalado para executar o pacote autocontido; manter toda a pasta da publicação.
+
+`--developer-lab` continua entrando diretamente na arena, com escolha livre de jogador/rival pelo Lab. Os modos históricos de diagnóstico também preservam acesso direto.
+
+O diagnóstico existente foi ampliado, sem outro sistema de captura:
+
+```powershell
+& .\artifacts\windows-ple004-5b\LivingEmerald.Game.exe --menu-review --capture D:\dev\Pokemon\docs\evidence\selecao-nova\menu.png --report D:\dev\Pokemon\docs\evidence\selecao-nova\runtime.json
+```
+
+Usar pasta nova. Percorre configurações, cancelamento e quatro sessões (Treecko, Squirtle, Torchic, Mudkip), incluindo confronto espelhado. Salva seis capturas e o relatório de execução. [Entrega e validação manual](PLE-004.5B_REPORT.md).
+
+## Menu principal e pilha de navegação — PLE-004.5A
+
+Publicação Windows autocontida em `artifacts/windows-ple004-5a-ready`, preservando pacotes anteriores:
+
+```powershell
+& .\artifacts\windows-ple004-5a-ready\LivingEmerald.Game.exe
+```
+
+Sem flags, abre o menu. Setas/Enter ou mouse escolhem Iniciar jogo, Configurações provisórias e Sair. Esc volta do placeholder ou da arena ao menu; no menu raiz não há tela anterior. Iniciar jogo sempre cria o duelo padrão novo. Configurações é um overlay sobre o menu preservado, com sua atualização/entrada bloqueadas. Não há seleção de personagem, pausa ou configurações funcionais nesta etapa.
+
+`--developer-lab` continua abrindo diretamente a arena com F1/engrenagem e as quatro espécies. Revisões, `--capture`, `--report`, `--smoke-seconds` e `--auto-demo` mantêm acesso direto e Esc para encerrar. O diagnóstico adicional abaixo percorre o fluxo normal sem entrada física, inclui retorno/reinício e salva somente duas capturas:
+
+```powershell
+& .\artifacts\windows-ple004-5a-ready\LivingEmerald.Game.exe --menu-review --capture D:\dev\Pokemon\docs\evidence\menu-review-novo\menu.png --report D:\dev\Pokemon\docs\evidence\menu-review-novo\runtime.json
+```
+
+Usar pasta nova. Arte: [contrato PNG e substituição sem recompilar](../assets/ui/menu/README.md). [Arquitetura da pilha](ARCHITECTURE.md) · [relatório](PLE-004.5A_REPORT.md).
+
+## Versão jogável atual — PLE-004.4
+
+Publicação Windows autocontida em `artifacts/windows-ple004-4`, preservando os pacotes anteriores:
+
+```powershell
+& .\artifacts\windows-ple004-4\LivingEmerald.Game.exe --developer-lab
+```
+
+O duelo inicial permanece Mudkip × Squirtle. F1/engrenagem → Espécies → seção Duelo → Jogador/Rival → Aplicar e reiniciar permite jogar com qualquer uma das quatro espécies, inclusive espelhos. Use as setas do seletor de seção/campo/valor. R reinicia a configuração ativa; Restaurar tudo no Lab só passa a valer após aplicar novamente. A seleção de espécies para edição dos atributos é distinta da seleção do participante do duelo. [Relatório e controles](PLE-004.4_REPORT.md).
+
+Perfis pessoais anteriores de duas espécies são preservados. O carregamento recusa o catálogo incompatível; salvar também impede sua sobrescrita. Exportar cria um perfil novo com as quatro espécies. Arquivar/renomear o arquivo antigo é uma ação explícita do responsável, sem migração automática. Nenhuma seleção de adversário fora do Lab foi criada.
+
+## Avaliação dos novos golpes — PLE-004.3
+
+Após build Release, executar em uma pasta de evidência nova:
+
+```powershell
+& .\src\LivingEmerald.Game\bin\Release\net10.0\LivingEmerald.Game.exe --new-moves-review --capture D:\dev\Pokemon\docs\evidence\ple004-3-review\combat.png --report D:\dev\Pokemon\docs\evidence\ple004-3-review\runtime.json
+.\scripts\Build-VfxContactSheets.ps1 -Evidence .\docs\evidence\ple004-3-review -Overview
+```
+
+São sete cenários reais, ~17,5 s, com Treecko/Torchic experimentais e alvo padrão Squirtle. O modo não altera species.json, não carrega/salva perfis pessoais e não cria um menu permanente. O mesmo VisualReview captura eventos, quadros e fases; o script existente gera somente duas folhas de resumo. F2/F3/F4 controlam áudio normalmente. [Resultados e limitações](PLE-004.3_REPORT.md).
+
+Perfis anteriores com seis golpes ou sem `presentation` são incompatíveis com o catálogo ampliado: carregar apresenta erro e salvar não sobrescreve o arquivo antigo. Exporte os treze golpes para um novo arquivo e arquive/renomeie o perfil anterior explicitamente antes de substituir seu caminho. Novos metadados audiovisuais são configurados em moves.json; o Lab continua sendo editor de balanceamento, sem criação de registros ou gerenciamento de estilos.
+
+## Diagnóstico isolado de recursos — PLE-004.2
+
+Após o build Release normal, execute na raiz (pasta de evidência nova; arquivos existentes são preservados):
+
+```powershell
+& .\src\LivingEmerald.Game\bin\Release\net10.0\LivingEmerald.Game.exe --sprite-review --capture D:\dev\Pokemon\docs\evidence\ple004-2-review\resources.png --report D:\dev\Pokemon\docs\evidence\ple004-2-review\resources.json
+```
+
+O modo opt-in usa GraphicsDevice, SpriteSet, PointClamp e as mesmas âncoras do jogo, gera duas folhas por recurso (direções e quadros) e encerra. Não cria Battle, não carrega perfis pessoais nem altera o catálogo. O JSON registra também a validação dos sprites antigos. Em Linux, usar o executável do build e caminhos correspondentes. Não combina com outros modos de revisão ou Developer Lab. [Resultados e limites](PLE-004.2_REPORT.md).
+
 ## PLE-003.6D — Teste e perfis
 
 As publicações atuais ficam em `artifacts/windows` e `artifacts/linux`. Mudkip e Squirtle iniciam com 100 HP. Abra o jogo com `--developer-lab` e pressione **F1**. Em **Espécies**, restaure os valores e clique em **Aplicar e reiniciar** para voltar ao catálogo canônico. Os cinco perfis do experimento continuam disponíveis em raízes separadas. [Como abrir os perfis](PLE-003.6C.3_REPORT.md#perfis-para-avaliação-manual).

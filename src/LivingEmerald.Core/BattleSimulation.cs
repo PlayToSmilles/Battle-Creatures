@@ -53,7 +53,7 @@ public sealed record BattleSimulationResult(SimulationSettings Settings, Simulat
     public int TimeLimits => Battles.Count(b => b.ReachedTimeLimit);
     public double? AverageSeconds => Battles.Length > 0 ? Battles.Average(b => b.Seconds) : null;
     public int UpdatesPerSecond => Battle.UpdatesPerSecond;
-    public int FormatVersion => 4;
+    public int FormatVersion => 5;
 }
 
 // Orchestrates independent instances of the production Battle, with no graphics or real-time waits.

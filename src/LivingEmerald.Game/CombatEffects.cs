@@ -19,6 +19,16 @@ internal sealed class CombatEffects(PixelCanvas canvas, IReadOnlyDictionary<stri
     public int PeakBursts { get; private set; }
     public int PeakMarks { get; private set; }
     private SpriteSet Sprites(Fighter actor) => sprites[actor.SpeciesId];
+    internal static void ValidatePresentation(IEnumerable<MoveDefinition> moves)
+    {
+        foreach (var move in moves)
+        {
+            if (move.Presentation is not { } style || !EffectPainter.Supports(style.VisualStyle, move.Category))
+                throw new InvalidDataException($"{move.Name}: estilo visual ausente, desconhecido ou sem projetil.");
+            if (!CombatAudio.Supports(style.SoundSet))
+                throw new InvalidDataException($"{move.Name}: conjunto sonoro desconhecido.");
+        }
+    }
     public void Clear() { timeline.Clear(); shots.Clear(); dustClocks.Clear(); Feedback.Clear(); }
 
     public void Add(CombatEvent e, Battle battle)
@@ -30,7 +40,7 @@ internal sealed class CombatEffects(PixelCanvas canvas, IReadOnlyDictionary<stri
         var definition = source.Moves.FirstOrDefault(m => m.Definition.Id == e.MoveId)?.Definition;
         var anchors = definition == null || e.Kind == "prepare" ? Sprites(source).CurrentAnchors(source) :
             Sprites(source).HitAnchors(e.Kind is "launch" or "wave" ? e.Position : source.Position, definition.Animation, e.Direction);
-        var origin = e.MoveId == "tail-whip" ? anchors.Body - e.Direction * 6 : anchors.Head + e.Direction * 3;
+        var origin = e.Presentation?.VisualStyle == "tail" ? anchors.Body - e.Direction * 6 : anchors.Head + e.Direction * 3;
         var impact = e.Kind is "hit" or "stat" ? (e.Outcome == "attribute" || e.Kind == "stat" ? Sprites(target).CurrentAnchors(target).Head : Sprites(target).CurrentAnchors(target).Body) : e.Position + new NVector2(0, -7);
         if (e.Kind == "launch" && e.Shot is { } shot)
         {
@@ -50,14 +60,14 @@ internal sealed class CombatEffects(PixelCanvas canvas, IReadOnlyDictionary<stri
         foreach (var actor in new[] { battle.Player, battle.Enemy })
         {
             if (battle.AdvancedTime <= 0) continue;
-            bool rushing = actor.IsManualDodging || actor.State == BrainState.Executing && actor.Active?.Definition.Id == "tackle";
+            bool rushing = actor.IsManualDodging || actor.State == BrainState.Executing && actor.Active?.Definition.Category == MoveCategory.PhysicalDash;
             if (!rushing || actor.Velocity.LengthSquared() <= 1)
             { dustClocks[actor.CombatantId] = 0; continue; }
             float clock = dustClocks.GetValueOrDefault(actor.CombatantId) - dt;
             if (clock <= 0)
             {
                 timeline.Dust(actor.Position, actor.IsManualDodging ? actor.ManualDodgeDirection : actor.Aim,
-                    actor.IsManualDodging ? "" : "tackle");
+                    actor.IsManualDodging ? "" : actor.Active!.Definition.Id);
                 clock = .045f;
             }
             dustClocks[actor.CombatantId] = clock;
@@ -79,10 +89,10 @@ internal sealed class CombatEffects(PixelCanvas canvas, IReadOnlyDictionary<stri
         foreach (var shot in battle.Projectiles.OrderBy(p => p.Position.Y))
         {
             if (!shots.TryGetValue(shot, out var visual)) continue;
-            yield return (shot.Position.Y, () => painter.Shot(shot.Move.Id, shot.Position + visual.Offset, shot.Direction, visual.Age, shot.Move.ProjectileRadius));
+            yield return (shot.Position.Y, () => painter.Shot(shot.Move.Presentation!.VisualStyle, shot.Position + visual.Offset, shot.Direction, visual.Age, shot.Move.ProjectileRadius));
         }
         foreach (var actor in new[] { battle.Player, battle.Enemy })
-            if (actor.State == BrainState.Executing && actor.Active?.Definition.Id == "tackle" && actor.Velocity.LengthSquared() > 1)
+            if (actor.State == BrainState.Executing && actor.Active?.Definition.Category == MoveCategory.PhysicalDash && actor.Velocity.LengthSquared() > 1)
                 yield return (actor.Position.Y - .01f, () => painter.Speed(Sprites(actor).CurrentAnchors(actor).Body, actor.Aim));
     }
     public void DrawOverlays()

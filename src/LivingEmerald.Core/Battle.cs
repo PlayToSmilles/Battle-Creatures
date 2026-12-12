@@ -198,7 +198,7 @@ public sealed class Battle
         actor.Released = false; actor.Contacted = false;
         actor.Velocity = Vector2.Zero; slot.PP--; slot.Cooldown = slot.Definition.Cooldown;
         Events.Add(new("prepare", actor.Position, slot.Definition.Element, slot.Definition.Name,
-            slot.Definition.Id, actor.SpeciesId, actor.Aim, SourceCombatantId: actor.CombatantId));
+            slot.Definition.Id, actor.SpeciesId, actor.Aim, SourceCombatantId: actor.CombatantId, Presentation: slot.Definition.Presentation));
     }
 
     private void UpdateAction(Fighter actor, Fighter target, float dt)
@@ -213,7 +213,7 @@ public sealed class Battle
                 actor.State = BrainState.Executing; actor.PhaseTime = 0;
                 if (move.Category == MoveCategory.PhysicalDash)
                     Events.Add(new("execute", actor.Position, move.Element, MoveId: move.Id,
-                        SourceId: actor.SpeciesId, Direction: actor.Aim, SourceCombatantId: actor.CombatantId));
+                        SourceId: actor.SpeciesId, Direction: actor.Aim, SourceCombatantId: actor.CombatantId, Presentation: move.Presentation));
                 // Aim remains the visible direction chosen at preparation; no homing.
             }
             return;
@@ -235,12 +235,12 @@ public sealed class Battle
                     actor.Aim, actor.IntendedAim);
                 Projectiles.Add(shot);
                 Events.Add(new("launch", actor.Position, move.Element, MoveId: move.Id,
-                    SourceId: actor.SpeciesId, Direction: actor.Aim, Shot: shot, SourceCombatantId: actor.CombatantId));
+                    SourceId: actor.SpeciesId, Direction: actor.Aim, Shot: shot, SourceCombatantId: actor.CombatantId, Presentation: move.Presentation));
             }
             else if (move.Category == MoveCategory.Attribute)
             {
                 Events.Add(new("wave", actor.Position, move.Element, move.Name, move.Id, actor.SpeciesId, actor.Aim,
-                    SourceCombatantId: actor.CombatantId));
+                    SourceCombatantId: actor.CombatantId, Presentation: move.Presentation));
                 if (InRange(actor, target, move) && World.ClearLine(actor.Position, target.Position, 1)) ApplyHit(actor, target, move);
                 else Miss(actor.Position, move, actor, "range");
             }
@@ -330,12 +330,12 @@ public sealed class Battle
         Hits++;
         Events.Add(new("hit", target.Position, move.Element, damage > 0 ? "-" + damage : change?.Caption ?? "",
             move.Id, actor.SpeciesId, direction, immune ? "immune" : move.Category == MoveCategory.Attribute ? "attribute" : "pokemon", shot,
-            lostHP, target.SpeciesId, immune ? null : move.Impact, actor.CombatantId, target.CombatantId, change, effectiveness));
+            lostHP, target.SpeciesId, immune ? null : move.Impact, actor.CombatantId, target.CombatantId, change, effectiveness, move.Presentation));
     }
     private void Miss(Vector2 p, MoveDefinition move, Fighter actor, string outcome, Projectile? shot = null)
     {
         Misses++;
         Events.Add(new("miss", p, move.Element, MoveId: move.Id, SourceId: actor.SpeciesId,
-            Direction: shot?.Direction ?? actor.Aim, Outcome: outcome, Shot: shot, SourceCombatantId: actor.CombatantId));
+            Direction: shot?.Direction ?? actor.Aim, Outcome: outcome, Shot: shot, SourceCombatantId: actor.CombatantId, Presentation: move.Presentation));
     }
 }
