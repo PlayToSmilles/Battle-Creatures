@@ -88,7 +88,7 @@ internal sealed class EffectPainter(PixelCanvas p)
     {
         var point = e.Position; float t = e.Progress, fade = 1 - t;
         float angle = MathF.Atan2(e.Direction.Y, e.Direction.X);
-        if (e.Kind == "number")
+        if (e.Kind is "number" or "effectiveness")
         {
             int x = (int)point.X - e.Text.Length * 3, y = (int)(point.Y - 15 - t * 11);
             p.Text(e.Text, x + 1, y + 1, Alpha(BattlefieldView.Ink, fade));

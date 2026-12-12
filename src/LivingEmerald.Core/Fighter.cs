@@ -29,6 +29,7 @@ public sealed class Fighter
     public float SpecialDefense => Species.SpecialDefense;
     public float Speed => Species.Speed;
     public Element Element => Species.Element;
+    public Element? SecondaryElement => Species.SecondaryElement;
     public BrainState State { get; internal set; }
     public MoveSlot[] Moves { get; }
     public int? PendingSlot { get; internal set; }
@@ -49,6 +50,7 @@ public sealed class Fighter
     internal Vector2 EscapeDirection { get; set; }
     public int NavigationRecoveries { get; internal set; }
     public Vector2 Aim { get; internal set; }
+    public Vector2 IntendedAim { get; internal set; }
     public Vector2 CastOrigin { get; internal set; }
     public bool Released { get; internal set; }
     public bool Contacted { get; internal set; }
@@ -178,7 +180,7 @@ public sealed record StatEffect(AttributeKind Kind, int Stage, float Remaining)
     public static string Label(AttributeKind kind) => kind switch
     {
         AttributeKind.Attack => "ATK", AttributeKind.Defense => "DEF", AttributeKind.Speed => "SPD",
-        AttributeKind.SpecialAttack => "SPA", AttributeKind.SpecialDefense => "SDF",
+        AttributeKind.SpecialAttack => "SPA", AttributeKind.SpecialDefense => "SDF", AttributeKind.Accuracy => "ACC",
         _ => throw new ArgumentOutOfRangeException(nameof(kind))
     };
 }

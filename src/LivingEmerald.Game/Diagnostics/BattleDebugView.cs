@@ -15,8 +15,17 @@ internal enum DebugLayer
 
 internal sealed class BattleDebugView(PixelCanvas canvas, int width, int height)
 {
-    internal static string AttributeReadout(Fighter actor, AttributeKind kind) => FormattableString.Invariant(
-        $"{StatEffect.Label(kind)} {actor.BaseAttribute(kind),5:0.#} {actor.Effective(kind),5:0.#} {actor.Stage(kind),3:+0;-0;0} {actor.EffectRemaining(kind),4:0.0}S");
+    internal static string AttributeReadout(Fighter actor, AttributeKind kind, ProjectileAccuracySettings? accuracy = null)
+    {
+        int stage = actor.Stage(kind);
+        float remaining = actor.EffectRemaining(kind);
+        string values = kind == AttributeKind.Accuracy
+            ? Invariant($"    - {(accuracy ?? ProjectileAccuracySettings.Default).HalfAngleDegrees(stage),4:0.#}G")
+            : Invariant($"{actor.BaseAttribute(kind),5:0.#} {actor.Effective(kind),5:0.#}");
+        return Invariant($"{StatEffect.Label(kind)} {values} {stage,3:+0;-0;0} {remaining,4:0.0}S");
+    }
+
+    private static readonly Color intendedAimColor = new(185, 215, 231, 190);
     internal static readonly (DebugLayer Layer, string Label, Color Color)[] Options =
     [
         (DebugLayer.Fighters, "CIRCULOS DOS COMBATENTES", new(97, 233, 253)),
@@ -53,6 +62,8 @@ internal sealed class BattleDebugView(PixelCanvas canvas, int width, int height)
                 var end = battle.ProjectProjectilePath(shot);
                 var color = ColorOf(DebugLayer.Trajectory);
                 Line(shot.Position, end, color, dashed: true);
+                if (Vector2.DistanceSquared(shot.IntendedDirection, shot.Direction) > 1e-6f)
+                    Line(shot.Position, shot.Position + shot.IntendedDirection * 25, intendedAimColor, dashed: true);
                 Arrow(shot.Position, shot.Direction * Math.Min(11, Vector2.Distance(shot.Position, end)), color);
                 Cross(end, 2, color);
             }
@@ -72,7 +83,11 @@ internal sealed class BattleDebugView(PixelCanvas canvas, int width, int height)
             Dot(actor.Position, ColorOf(DebugLayer.Fighters));
         }
         if (layers.HasFlag(DebugLayer.Aim) && actor.Active != null)
+        {
+            if (Vector2.DistanceSquared(actor.IntendedAim, actor.Aim) > 1e-6f)
+                Line(actor.CastOrigin, actor.CastOrigin + actor.IntendedAim * 25, intendedAimColor, dashed: true);
             Arrow(actor.CastOrigin, actor.Aim * 22, ColorOf(DebugLayer.Aim));
+        }
         if (layers.HasFlag(DebugLayer.Movement))
             Arrow(actor.Position, actor.Velocity * .25f, ColorOf(DebugLayer.Movement));
         if (!layers.HasFlag(DebugLayer.Anchors)) return;

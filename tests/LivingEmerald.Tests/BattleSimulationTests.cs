@@ -152,9 +152,11 @@ public sealed class BattleSimulationTests
             var lab = new DeveloperLabPanel(moves, files, species);
             var experimental = Moves();
             experimental["water-gun"] = experimental["water-gun"] with { ProjectileSpeed = 211 };
+            experimental["bubble"] = experimental["bubble"] with { DebuffChance = 42 };
             var edited = species with { Species = species.Species.Select(s => s.Id == species.PlayerId ? s with { MaxHP = 171 } : s)
                 .ToImmutableArray() };
-            files.Save(experimental.Values);
+            var customAccuracy = new ProjectileAccuracySettings(12, 26);
+            files.Save(experimental.Values, customAccuracy);
             files.SaveSpecies(edited, experimental);
 
             Route Frame(int x = 0, int y = 0, bool down = false, Keys[]? presses = null) =>
@@ -173,24 +175,25 @@ public sealed class BattleSimulationTests
             Click(285, 30); // Simulation.
             Assert.Equal(Route.RunSimulation, Click(350, 164));
             // Loading profiles leaves the active catalog unchanged until Apply.
-            lab.StartSimulation((_, active, a, _) =>
+            lab.StartSimulation((_, active, a, _, accuracy) =>
             {
                 Assert.Equal(150, active["water-gun"].ProjectileSpeed);
-                Assert.Equal(160, a.MaxHP);
+                Assert.Equal(100, a.MaxHP);
+                Assert.Equal(ProjectileAccuracySettings.Default, accuracy);
                 throw new InvalidDataException("test");
             });
 
             Click(446, 31);
             Assert.Equal(Route.Apply, Click(350, 150));
-            var visible = lab.Apply((active, catalog) => new(new(Arena().Bounds), active,
+            var visible = lab.Apply((active, catalog, _) => new(new(Arena().Bounds), active,
                 (catalog!.Species[0], BattleSpecies.Player().Animations), (catalog.Species[1], BattleSpecies.Enemy().Animations),
                 Arena().Left, Arena().Right))!;
             Assert.Equal(171, visible.Player.HP);
             Frame(presses: [Keys.F1]);
             Click(285, 30);
             Assert.Equal(Route.RunSimulation, Click(350, 164));
-            lab.StartSimulation((_, active, a, b) => new(new(2, 37, 2), Arena(), active,
-                (a, BattleSpecies.Player().Animations), (b, BattleSpecies.Enemy().Animations)));
+            lab.StartSimulation((_, active, a, b, accuracy) => new(new(2, 37, 2), Arena(), active,
+                (a, BattleSpecies.Player().Animations), (b, BattleSpecies.Enemy().Animations), accuracy));
             string exports = Path.Combine(folder, "exports");
             for (int i = 0; i < 200 && !Directory.Exists(exports); i++)
             {
@@ -205,6 +208,9 @@ public sealed class BattleSimulationTests
             Assert.Equal(211, report.GetProperty("moves").EnumerateArray()
                 .Single(m => m.GetProperty("id").GetString() == "water-gun").GetProperty("projectileSpeed").GetInt32());
             Assert.Equal(37, report.GetProperty("battles")[0].GetProperty("seed").GetInt32());
+            Assert.Equal(customAccuracy.MinusTwoDegrees, report.GetProperty("accuracy").GetProperty("minusTwoDegrees").GetSingle());
+            Assert.Equal(42, report.GetProperty("moves").EnumerateArray()
+                .Single(m => m.GetProperty("id").GetString() == "bubble").GetProperty("debuffChance").GetSingle());
             Assert.Equal(171, visible.Player.HP);
             Assert.Equal(0, visible.Time);
         }

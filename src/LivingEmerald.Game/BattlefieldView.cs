@@ -1,6 +1,8 @@
 using LivingEmerald.Core;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using V = System.Numerics.Vector2;
+using Matrix3x2 = System.Numerics.Matrix3x2;
 
 namespace LivingEmerald.Game;
 
@@ -46,7 +48,8 @@ internal sealed class BattlefieldView(PixelCanvas canvas, SpriteBatch batch, int
                 var c = ElementColor(active.Definition.Element);
                 p.Ring(actor.Position.X, actor.Position.Y, 12 + actor.PhaseTime * 10, c);
                 if (active.Definition.Category != MoveCategory.Attribute)
-                    for (int i = 2; i < 7; i++) p.Rect((int)(actor.Position.X + actor.Aim.X * i * 6), (int)(actor.Position.Y + actor.Aim.Y * i * 6) - 1, 2, 2, c);
+                    for (int i = 2; i < 7; i++)
+                        p.Rect((int)(actor.Position.X + actor.IntendedAim.X * i * 6), (int)(actor.Position.Y + actor.IntendedAim.Y * i * 6) - 1, 2, 2, c);
             }
         }
     }
@@ -94,9 +97,22 @@ internal sealed class BattlefieldView(PixelCanvas canvas, SpriteBatch batch, int
     public static Color ElementColor(Element element) => element switch
     { Element.Water => new(132, 222, 237), Element.Ground => new(213, 171, 101), _ => new(240, 216, 152) };
 
-    public void AimMarker(Battle battle, System.Numerics.Vector2? pointer)
+    public void AimMarker(Battle battle, V? pointer)
     {
         if (battle.ControlMode != PlayerControlMode.Manual || battle.Finished || pointer is not { } point) return;
+        var actor = battle.Player;
+        float halfAngle = battle.Accuracy.HalfAngleRadians(actor.Stage(AttributeKind.Accuracy));
+        var aim = point - actor.Position;
+        if (halfAngle > 0 && aim.LengthSquared() > 1 && actor.Moves.Any(slot => slot.Definition.Category == MoveCategory.Projectile))
+        {
+            var ray = V.Normalize(aim) * Math.Min(aim.Length(), 62);
+            var edge = new Color(248, 228, 132, 145);
+            DrawEdge(V.Transform(ray, Matrix3x2.CreateRotation(-halfAngle)));
+            DrawEdge(V.Transform(ray, Matrix3x2.CreateRotation(halfAngle)));
+            p.Text("ACC", (int)point.X + 7, (int)point.Y + 7, edge);
+
+            void DrawEdge(V offset) => p.Line(actor.Position.X, actor.Position.Y, actor.Position.X + offset.X, actor.Position.Y + offset.Y, edge);
+        }
         int x = (int)MathF.Round(point.X), y = (int)MathF.Round(point.Y);
         var color = battle.Player.Active == null ? Teal : new Color(240, 216, 152);
         p.Rect(x - 5, y, 3, 1, color); p.Rect(x + 3, y, 3, 1, color);

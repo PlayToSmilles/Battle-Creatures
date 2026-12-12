@@ -19,12 +19,26 @@ internal sealed class EffectTimeline
         else if (e.Kind == "wave") AddBurst(e.MoveId == "tail-whip" ? "arc" : "sound", e, origin, e.MoveId == "tail-whip" ? .28f : .40f);
         else if (e.Kind == "hit")
         {
-            AddBurst(e.Outcome == "attribute" ? "stat" : "impact", e.Stat is {} stat ? e with { Text = stat.Caption } : e,
-                impact, e.Outcome == "attribute" ? .65f : e.MoveId == "tackle" ? .18f : .32f);
-            if (e.Stat is {} change && e.Outcome != "attribute")
-                AddBurst("stat", e with { Text = change.Caption }, impact + new Vector2(0, -12), .65f);
-            if (e.Outcome != "attribute" && (e.HpLost == null || e.HpLost > 0))
-                AddBurst("number", e.HpLost is int hp ? e with { Text = "-" + hp } : e, impact, .65f);
+            if (e.Effectiveness is { } type && type != 1)
+            {
+                string text = type == 0 ? "IMUNE" : type > 1 ? "SUPER EFETIVO" : "POUCO EFETIVO";
+                var point = type == 0 ? impact : impact + new Vector2(0, 15);
+                AddBurst("effectiveness", e with { Text = text }, point, .65f);
+            }
+            if (e.Effectiveness == 0) return;
+
+            if (e.Outcome == "attribute")
+            {
+                if (e.Stat is { } applied) AddBurst("stat", e with { Text = applied.Caption }, impact, .65f);
+            }
+            else
+            {
+                AddBurst("impact", e, impact, e.MoveId == "tackle" ? .18f : .32f);
+                if (e.Stat is { } change)
+                    AddBurst("stat", e with { Text = change.Caption }, impact + new Vector2(0, -12), .65f);
+                if (e.HpLost == null || e.HpLost > 0)
+                    AddBurst("number", e.HpLost is int hp ? e with { Text = "-" + hp } : e, impact, .65f);
+            }
             if (e.MoveId == "mud-slap") AddMark(e);
         }
         else if (e.Kind == "miss" && e.Shot != null)

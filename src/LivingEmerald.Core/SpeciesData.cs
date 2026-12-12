@@ -1,11 +1,12 @@
 using System.Collections.Immutable;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace LivingEmerald.Core;
 
 public sealed record SpeciesDefinition(string Id, string Name, int MaxHP, float Attack, float Defense,
-    float SpecialAttack, float SpecialDefense, float Speed, float Radius, Element Element,
-    ImmutableArray<string> MoveIds, string SpriteDirectory, string AnimationPath);
+    float SpecialAttack, float SpecialDefense, float Speed, float Radius, [property: JsonRequired] Element Element,
+    ImmutableArray<string> MoveIds, string SpriteDirectory, string AnimationPath, Element? SecondaryElement = null);
 
 public sealed record SpeciesCatalog(string PlayerId, string EnemyId, ImmutableArray<SpeciesDefinition> Species);
 
@@ -33,8 +34,11 @@ public static class SpeciesData
                 !Positive(species.Attack, 1024) || !Positive(species.Defense, 1024) ||
                 !Positive(species.SpecialAttack, 1024) || !Positive(species.SpecialDefense, 1024))
                 throw new InvalidDataException($"{species.Id}: HP de 1 a 100000. Atributos positivos, ate 1024.");
-            if (!Positive(species.Speed, 720) || !Positive(species.Radius, 32) || !Enum.IsDefined(species.Element))
-                throw new InvalidDataException($"{species.Id}: velocidade ate 720, raio ate 32 e tipo valido.");
+            if (!Positive(species.Speed, 720) || !Positive(species.Radius, 32))
+                throw new InvalidDataException($"{species.Id}: velocidade ate 720 e raio ate 32.");
+            if (!Enum.IsDefined(species.Element) ||
+                species.SecondaryElement is { } secondary && (!Enum.IsDefined(secondary) || secondary == species.Element))
+                throw new InvalidDataException($"{species.Id}: os tipos devem ser validos e distintos.");
             if (species.MoveIds.IsDefault || species.MoveIds.Length != 4 ||
                 species.MoveIds.Any(id => string.IsNullOrWhiteSpace(id) || !moves.ContainsKey(id)))
                 throw new InvalidDataException($"{species.Id}: equipe quatro golpes existentes.");

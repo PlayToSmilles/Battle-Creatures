@@ -6,7 +6,7 @@ Referência de pesquisa da PLE-003.6A, consultada em **11/12/2026**. Separa fato
 
 | Conceito | Responde a | Exemplos |
 |---|---|---|
-| Tipo elemental | Como STAB e efetividade se relacionam com os tipos das criaturas? | Normal, Water, Ground |
+| Tipo elemental | Como STAB e efetividade se relacionam com os tipos das criaturas? | 18 tipos convencionais. Ex.: Normal, Water e Ground |
 | Categoria de dano | Quais atributos entram na conta, ou não há dano direto? | Physical, Special, Status |
 | Forma de execução | Como a ação acontece no espaço e no tempo? | Investida, projétil, efeito de atributo |
 
@@ -35,12 +35,12 @@ Mudanças e fontes por golpe:
 
 - **Tackle:** potência 35 nas gerações I–IV, 50 em V–VI, 40 a partir de VII; precisão 95% em I–IV e 100% depois. O protótipo usa potência 40. [Pokémon Database: Tackle](https://pokemondb.net/move/tackle).
 - **Water Gun:** potência 40, PP 25, categoria especial e ausência de efeito secundário são as referências relevantes. [Water Gun](https://pokemondb.net/move/water-gun).
-- **Mud-Slap:** físico em II–III e especial desde IV; mantém potência 20 e redução de precisão. Seu efeito original não é lentidão. O protótipo conserva a adaptação de lentidão: Speed -1 (fator 2/3) por 3 s desde a PLE-003.6B. [Mud-Slap](https://pokemondb.net/move/mud-slap).
-- **Bubble:** potência 20 até V e 40 desde VI nos jogos em que utilizável; redução de Speed tem chance de 10%. A referência também registra indisponibilidade em Sword/Shield e Scarlet/Violet. O protótipo mantém o golpe com potência 40, mas sem efeito secundário de Speed. [Bubble](https://pokemondb.net/move/bubble).
+- **Mud-Slap:** físico em II–III e especial desde IV; mantém potência 20 e redução de precisão. Seu efeito original não é lentidão. Na PLE-003.6C.1, substitui a lentidão por Accuracy -1 por 5 s em todo acerto elegível. [Mud-Slap](https://pokemondb.net/move/mud-slap).
+- **Bubble:** potência 20 até V e 40 desde VI nos jogos em que utilizável; redução de Speed tem chance de 10%. A referência também registra indisponibilidade em Sword/Shield e Scarlet/Violet. O protótipo mantém potência 40 e aplica Speed -1 por 5 s em 30% dos acertos elegíveis. [Bubble](https://pokemondb.net/move/bubble).
 - **Growl:** reduz o ataque físico, não Special Attack; PP 40. Não deve ser convertido em redução de todo dano apenas para tornar seu efeito mais visível. [Growl](https://pokemondb.net/move/growl).
 - **Tail Whip:** reduz a defesa física, não Special Defense; PP 30. [Tail Whip](https://pokemondb.net/move/tail-whip).
 
-**Conclusão:** o catálogo atual é uma adaptação híbrida: potências modernas de Tackle/Bubble, entrega espacial própria e efeito diferente em Mud-Slap. Isso deve ser explícito, sem apresentar seus números como reprodução estrita de Emerald. A PLE-003.6B adotou a classificação moderna por golpe: Tackle Physical; Water Gun, Mud-Slap e Bubble Special; Growl e Tail Whip Status. Uma futura opção de fidelidade Emerald exigiria declarar Mud-Slap físico, mesmo como projétil.
+**Conclusão:** o catálogo atual é uma adaptação híbrida: potências modernas de Tackle/Bubble, entrega espacial própria e efeitos de Mud-Slap e Bubble adaptados ao tempo real. Isso deve ser explícito, sem apresentar seus números como reprodução estrita de Emerald. A PLE-003.6B adotou a classificação moderna por golpe: Tackle Physical; Water Gun, Mud-Slap e Bubble Special; Growl e Tail Whip Status. Uma futura opção de fidelidade Emerald exigiria declarar Mud-Slap físico, mesmo como projétil.
 
 ## 3. Dano, STAB, tipos e arredondamento
 
@@ -50,9 +50,9 @@ O trecho original de [cálculo base em pokemon.c](https://github.com/pret/pokeem
 
 STAB ordinário é ×1,5 quando o tipo do golpe coincide com o atacante. Efetividade é independente: água contra água é ×0,5; água contra Ground é ×2. Em tipos duplos, as relações se combinam. [Tabela de tipos de II–V, incluindo Emerald](https://pokemondb.net/type/old) e [explicação de STAB/tipos](https://pokemondb.net/type).
 
-O Core atual tem apenas uma resistência especial: Water contra Water, ×0,5; todas as outras relações são ×1. Só há um tipo por criatura. Assim, o caso atual Water×Water está correto, mas escolher Ground no Lab não cria a fraqueza original a Water. STAB e resistência juntos dão ×0,75 no duelo canônico de dois tipos Water.
+Desde a PLE-003.6C.2, `ElementEffectiveness` usa a tabela convencional de 18 tipos da geração VI em diante. Cada relação é ×0, ×0,5, ×1 ou ×2. Os dois tipos defensivos são multiplicados. O STAB aplica ×1,5 uma vez quando qualquer tipo do atacante corresponde ao tipo do golpe. Mudkip e Squirtle continuam Water puro, com ×0,75 de STAB e efetividade combinados para golpes Water. [Tabela de tipos — Pokémon Database](https://pokemondb.net/type) · [Tabela da geração VI em diante — Bulbapedia](https://bulbapedia.bulbagarden.net/wiki/Type/Type_chart#Generation_VI_onward).
 
-**Recomendação pendente:** preservar a distinção STAB/efetividade e documentar a política de arredondamento. Antes de ampliar criaturas, completar ao menos as relações dos tipos suportados e representar imunidade sem aplicar mínimo de 1 a um ataque imune. Não adicionar variância, críticos, habilidades, clima ou itens nesta correção apenas por existirem no original. A fórmula determinística atual pode continuar como adaptação deliberada, desde que nível fixo e escala de HP sejam identificados.
+A fórmula do protótipo usa nível 12 e arredonda para baixo após os multiplicadores. Dano ofensivo não imune mantém mínimo 1. Imunidade retorna zero e registra contato com `Outcome = "immune"`. O choque não aplica perda de HP, knockback, hitstop ou efeito secundário. Golpes Status como Growl e Tail Whip continuam condicionados ao contato válido de sua execução. [Regras e validação](PLE-003.6C.2_REPORT.md).
 
 ## 4. Estágios, precisão e duração
 
@@ -60,7 +60,7 @@ No original, Attack, Defense, Special Attack, Special Defense e Speed acumulam e
 
 Precisão/evasão têm outra curva. Emerald combina estágio de precisão menos evasão, limita a diferença a −6…+6 e usa sua tabela: −2→60%, −1→75%, 0→100%, +1→133%, +2→166%. Desde V, a tabela é expressa pelas frações correspondentes de base 3, como 4/3 e 5/3; não usar a curva de Attack. [Tabela e diferenças entre gerações](https://bulbapedia.bulbagarden.net/wiki/Stat_modifier).
 
-Desde a PLE-003.6B, `StatEffect` armazena estágio e segundos restantes nos cinco atributos ordinários. Accuracy, Evasion e chance secundária configurável continuam ausentes. Chance de contato decorre de mira, movimento, raio, alcance e obstáculos.
+A PLE-003.6B usa `StatEffect` para estágios e duração dos cinco atributos ordinários. A PLE-003.6C.1 reutiliza esse estado para Accuracy. O contato continua dependendo de mira, movimento, raio, alcance e obstáculos. Evasion fica para uma etapa posterior.
 
 **Adaptação implementada:** limite experimental −2…+2, uma entrada e um temporizador por atributo, soma algébrica com saturação e sem dívida oculta. Reaplicação usa max(duração restante, nova duração), inclusive no limite. Efeitos opostos cancelam; estágio zero remove a entrada; expiração volta a zero. Hitstop e pausa do Lab congelam a duração; reinício limpa os efeitos. Isto é uma escolha para tempo real, não uma regra fiel de Emerald. Ver o [contrato implementado e validação](PLE-003.6B_REPORT.md).
 
@@ -70,13 +70,13 @@ Desde a PLE-003.6B, `StatEffect` armazena estágio e segundos restantes nos cinc
 |---|---:|---:|---:|---:|---:|---:|---|
 | Mudkip, bases originais | 50 | 70 | 50 | 50 | 50 | 40 | [Mudkip](https://pokemondb.net/pokedex/mudkip) |
 | Squirtle, bases originais | 44 | 48 | 65 | 50 | 64 | 43 | [Squirtle](https://pokemondb.net/pokedex/squirtle) |
-| Ambos no catálogo atual | 160 | 65 | 58 | 62 | 60 | 44 | assets/species.json |
+| Ambos no catálogo atual | 100 | 65 | 58 | 62 | 60 | 44 | assets/species.json |
 
-Os valores originais são bases de espécie, não HP e atributos finais de qualquer nível. Os jogos também usam nível, IVs, EVs e natureza no cálculo dos estados. O catálogo atual contém valores diretos de combate e Speed em pixels por segundo, sem esse sistema de crescimento. Portanto, copiar a tabela original diretamente para o JSON não produziria por si só fidelidade. A escala de HP e o nível constante da fórmula precisam ser decididos antes de balancear espécies por números originais.
+Os valores originais são bases de espécie, não HP e atributos finais de qualquer nível. Os jogos também usam nível, IVs, EVs e natureza no cálculo dos estados. O catálogo atual contém valores diretos de combate e Speed em pixels por segundo, sem esse sistema de crescimento. Portanto, copiar a tabela original diretamente para o JSON não produziria por si só fidelidade. Os 100 HP foram escolhidos como padrão inicial deste duelo após o [experimento de cinco escalas](PLE-003.6C.3_REPORT.md) e a validação visual do responsável. O valor se aplica a estas duas espécies. A consolidação preserva o nível de referência 12 da fórmula. Uma futura progressão por níveis e o balanceamento de outras espécies continuam pendentes. [Consolidação](PLE-003.6D_REPORT.md).
 
 ## 6. Transposição para tempo real
 
-| Regra | Tratamento recomendado, sujeito à aprovação | Motivo |
+| Regra | Tratamento no protótipo ou proposta futura | Motivo |
 |---|---|---|
 | Tipos e categoria de dano | Preservar conceitos; separar de execução | Permitir projétil físico e status sem dano |
 | Atributo base imutável | Preservar | Catálogo define base, estado define efeitos |
@@ -84,14 +84,14 @@ Os valores originais são bases de espécie, não HP e atributos finais de qualq
 | Speed como ordem de turno | Descartar neste combate; usar velocidade voluntária | Não há escolha de ordem por turnos |
 | Esquiva, knockback, investida | Preservar distâncias/forças próprias | Lentidão não deve alterar silenciosamente movimentos forçados |
 | Precisão por sorteio após colisão | Não acrescentar por padrão | Um impacto visível que deixa de causar dano sem explicação prejudica a leitura espacial |
-| Mud-Slap reduz Accuracy | Avaliar dispersão angular de projéteis | Tornar a perda de precisão visível no trajeto |
-| Bubble reduz Speed | Avaliar estágio de movimento, chance/duração explícitas | Diferenciar função de Bubble e Water Gun |
+| Mud-Slap reduz Accuracy | Accuracy -1 por 5 s, chance de 100% | O cone da mira mostra o desvio possível dos projéteis |
+| Bubble reduz Speed | Speed -1 por 5 s, chance de 30% | A lentidão segue o cálculo de movimento existente |
 | PP e recarga | Preservar mecanismos; calibrar juntos | Recursos por turno não equivalem a recursos por segundo |
 | Variância, crítico, habilidades e outros multiplicadores | Adiar nesta etapa | São decisões adicionais de produto, não correções necessárias destes relatos |
 
-Dispersão de Mud-Slap precisa ser amostrada uma única vez na ação, respeitando direção comprometida e colisão existente, sem homing. Mostrar um cone de imprecisão e registrar direção pretendida/real. O fator 75% de Accuracy original **não determina diretamente** um ângulo ou 75% de acertos: distância, raio e movimento alteram o resultado. Definir distribuição e largura por ensaios controlados, sem números arbitrários. Delimitar quais execuções participam; ondas de status não têm trajetória de projétil no modelo atual. Accuracy/Evasion, se acrescentadas, devem integrar o mesmo estado de atributos, com curva apropriada.
+A precisão de projéteis é sorteada uniformemente quando a ação é comprometida. O ângulo adicional é zero nos estágios 0, +1 e +2, até ±10° no estágio -1 e até ±20° no -2. Estágios positivos compensam reduções conforme a soma existente. A configuração em **Golpes → Precisão global** vale para todos os projéteis, manuais e autônomos. Investidas, esquivas e ondas de status conservam a direção normal. O ângulo fica fixo até o disparo. A taxa de contato observada depende da geometria da arena e dos combatentes. [Política de sorteio e perfis](PLE-003.6C.1_REPORT.md).
 
-Para Bubble, comparar a referência de 10% ao acertar com uma alternativa deliberada mais previsível para tempo real, medindo tempo de controle e acerto real. Não transportar a chance isoladamente sem duração e frequência: muitos impactos por segundo alteram a utilidade. Usar o RNG determinístico do Core sob uma política documentada; sorteios adicionais podem mudar sequências históricas de IA e exigem novos baselines aprovados. Nenhuma dessas propostas foi implementada.
+Bubble usa 30% por impacto elegível nesta adaptação. Alterar chance e duração pode mudar o tempo efetivo de lentidão. O impacto mantém o dano normal e a interface mostra a mudança de Speed somente quando ela é aplicada. Os sorteios usam o RNG da batalha, de modo que novas amostras podem afetar a sequência posterior de decisões da IA.
 
 ## 7. Critérios para ampliar o catálogo
 

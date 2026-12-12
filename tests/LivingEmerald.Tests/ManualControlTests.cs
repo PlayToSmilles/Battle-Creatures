@@ -74,7 +74,7 @@ public sealed class ManualControlTests
         Assert.Equal(-Vector2.UnitY, b.Player.Aim);
         Assert.Equal(b.Player.Moves[slot].Definition.PP - 1, b.Player.Moves[slot].PP);
         b.SetManualMovement(Vector2.Zero); Advance(b, 2);
-        Assert.Equal(200, b.Player.Position.X, 3); Assert.Equal(160, b.Enemy.HP);
+        Assert.Equal(200, b.Player.Position.X, 3); Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP);
         if (slot != 0) Assert.Equal(150, b.Player.Position.Y, 3);
     }
 
@@ -87,7 +87,7 @@ public sealed class ManualControlTests
         var p = Assert.Single(b.Projectiles); Assert.Equal(-Vector2.UnitY, p.Direction);
         Assert.Equal(-Vector2.UnitY, b.Player.Facing); Assert.Equal(expectedX, b.Player.Position.X, 3); Assert.Equal(150, b.Player.Position.Y);
         b.SetManualMovement(Vector2.Zero); Advance(b, 3);
-        Assert.Equal(160, b.Enemy.HP); Assert.True(b.Misses > 0);
+        Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP); Assert.True(b.Misses > 0);
     }
 
     [Fact] public void ManualTackleContinuesCommittedDashAndUsesContact()
@@ -97,7 +97,7 @@ public sealed class ManualControlTests
         Advance(b, .7f);
         Assert.True(b.Player.Position.X > 200); Assert.Equal(150, b.Player.Position.Y, 3);
         Assert.Equal(Vector2.UnitX, b.Player.Aim); Assert.Equal(PlayerControlMode.Manual, b.ControlMode);
-        Assert.True(b.Enemy.HP < 160); Assert.True(Vector2.Distance(b.Player.Position, b.Enemy.Position) >= 16 - .001f);
+        Assert.True(b.Enemy.HP < b.Enemy.MaxHP); Assert.True(Vector2.Distance(b.Player.Position, b.Enemy.Position) >= 16 - .001f);
     }
 
     [Theory]

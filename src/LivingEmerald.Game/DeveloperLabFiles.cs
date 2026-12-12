@@ -21,16 +21,19 @@ internal sealed class DeveloperLabFiles(string? directory = null)
     public string ProfilePath => Path.Combine(Root, "moves-experiment.json");
     public string SpeciesPath => Path.Combine(Root, "species-experiment.json");
 
-    public Dictionary<string, MoveDefinition> Load() => MoveData.Load(ProfilePath);
+    public Dictionary<string, MoveDefinition> Load() => LoadMoveProfile().Moves;
+    public MoveProfile LoadMoveProfile() => MoveData.LoadProfile(ProfilePath);
 
-    public void Save(IEnumerable<MoveDefinition> moves)
+    public void Save(IEnumerable<MoveDefinition> moves, ProjectileAccuracySettings? accuracy = null)
     {
-        if (File.Exists(ProfilePath)) MoveData.Load(ProfilePath);
-        Write(ProfilePath, stream => MoveData.Write(stream, moves), path => MoveData.Load(path), overwrite: true);
+        if (File.Exists(ProfilePath)) LoadMoveProfile();
+        Write(ProfilePath, stream => MoveData.WriteProfile(stream, moves, accuracy ?? ProjectileAccuracySettings.Default),
+            path => MoveData.LoadProfile(path), overwrite: true);
     }
 
-    public string Export(IEnumerable<MoveDefinition> moves) =>
-        Write(ExportPath("moves"), stream => MoveData.Write(stream, moves), path => MoveData.Load(path), overwrite: false);
+    public string Export(IEnumerable<MoveDefinition> moves, ProjectileAccuracySettings? accuracy = null) =>
+        Write(ExportPath("moves"), stream => MoveData.WriteProfile(stream, moves, accuracy ?? ProjectileAccuracySettings.Default),
+            path => MoveData.LoadProfile(path), overwrite: false);
 
     public SpeciesCatalog LoadSpecies(IReadOnlyDictionary<string, MoveDefinition> moves) => SpeciesData.Load(SpeciesPath, moves);
 

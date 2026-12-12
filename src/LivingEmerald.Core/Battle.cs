@@ -16,6 +16,7 @@ public sealed class Battle
     private Vector2? manualAim, manualOrderAim;
     private Random random;
     public WorldGeometry World { get; }
+    public ProjectileAccuracySettings Accuracy { get; }
     public Fighter Player { get; private set; } = null!;
     public Fighter Enemy { get; private set; } = null!;
     public List<Projectile> Projectiles { get; } = [];
@@ -39,12 +40,14 @@ public sealed class Battle
         (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) player,
         (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) enemy,
         Vector2 playerPosition, Vector2 enemyPosition, int randomSeed = 258,
-        PlayerControlMode initialControl = PlayerControlMode.Manual, bool impactPhysicsEnabled = true, bool autoSelectPlayer = false)
+        PlayerControlMode initialControl = PlayerControlMode.Manual, bool impactPhysicsEnabled = true, bool autoSelectPlayer = false,
+        ProjectileAccuracySettings? accuracy = null)
     {
         World = world; definitions = moves; this.player = player; this.enemy = enemy;
         playerStart = playerPosition; enemyStart = enemyPosition; seed = randomSeed;
         this.initialControl = initialControl; ImpactPhysicsEnabled = impactPhysicsEnabled;
         this.autoSelectPlayer = autoSelectPlayer;
+        Accuracy = (accuracy ?? ProjectileAccuracySettings.Default).Validate();
         random = new Random(seed); Reset();
     }
 
@@ -183,7 +186,14 @@ public sealed class Battle
         if (directedAim == null && (!InRange(actor, target, slot.Definition) || !World.ClearLine(actor.Position, target.Position, 3))) return;
         actor.PendingSlot = null; actor.Active = slot; actor.PhaseTime = 0;
         actor.State = BrainState.Preparing;
-        actor.Aim = WorldGeometry.NormalizeMovement(directedAim ?? target.Position - actor.Position);
+        actor.IntendedAim = WorldGeometry.NormalizeMovement(directedAim ?? target.Position - actor.Position);
+        actor.Aim = actor.IntendedAim;
+        if (slot.Definition.Category == MoveCategory.Projectile && actor.Aim != Vector2.Zero)
+        {
+            float halfAngle = Accuracy.HalfAngleRadians(actor.Stage(AttributeKind.Accuracy));
+            if (halfAngle > 0)
+                actor.Aim = Vector2.Transform(actor.IntendedAim, Matrix3x2.CreateRotation((float)(2 * random.NextDouble() - 1) * halfAngle));
+        }
         actor.Facing = actor.Aim; actor.CastOrigin = actor.Position;
         actor.Released = false; actor.Contacted = false;
         actor.Velocity = Vector2.Zero; slot.PP--; slot.Cooldown = slot.Definition.Cooldown;
@@ -221,7 +231,8 @@ public sealed class Battle
             actor.Released = true;
             if (move.Category == MoveCategory.Projectile)
             {
-                var shot = new Projectile(actor, move, actor.Position + actor.Aim * (actor.Radius + move.ProjectileRadius + 1), actor.Aim);
+                var shot = new Projectile(actor, move, actor.Position + actor.Aim * (actor.Radius + move.ProjectileRadius + 1),
+                    actor.Aim, actor.IntendedAim);
                 Projectiles.Add(shot);
                 Events.Add(new("launch", actor.Position, move.Element, MoveId: move.Id,
                     SourceId: actor.SpeciesId, Direction: actor.Aim, Shot: shot, SourceCombatantId: actor.CombatantId));
@@ -302,7 +313,8 @@ public sealed class Battle
 
     private void ApplyHit(Fighter actor, Fighter target, MoveDefinition move, Projectile? shot = null)
     {
-        int damage = Damage.Calculate(actor, target, move);
+        int damage = Damage.Calculate(actor, target, move, out float? effectiveness);
+        bool immune = effectiveness == 0;
         int previousHP = target.HP;
         if (damage > 0) target.TakeDamage(damage);
         int lostHP = previousHP - target.HP;
@@ -312,12 +324,13 @@ public sealed class Battle
             target.Push(direction, impact.Knockback);
             HitstopRemaining = Math.Max(HitstopRemaining, impact.HitstopSeconds);
         }
-        StatChange? change = !target.Defeated && move.Debuff is { } stat
+        StatChange? change = !immune && !target.Defeated && move.Debuff is { } stat &&
+            (move.DebuffChance >= 100 || move.DebuffChance > 0 && random.NextDouble() * 100 < move.DebuffChance)
             ? target.ApplyEffect(stat, move.StageDelta, move.DebuffDuration) : null;
         Hits++;
         Events.Add(new("hit", target.Position, move.Element, damage > 0 ? "-" + damage : change?.Caption ?? "",
-            move.Id, actor.SpeciesId, direction, move.Category == MoveCategory.Attribute ? "attribute" : "pokemon", shot,
-            lostHP, target.SpeciesId, move.Impact, actor.CombatantId, target.CombatantId, change));
+            move.Id, actor.SpeciesId, direction, immune ? "immune" : move.Category == MoveCategory.Attribute ? "attribute" : "pokemon", shot,
+            lostHP, target.SpeciesId, immune ? null : move.Impact, actor.CombatantId, target.CombatantId, change, effectiveness));
     }
     private void Miss(Vector2 p, MoveDefinition move, Fighter actor, string outcome, Projectile? shot = null)
     {

@@ -1,8 +1,8 @@
 # Build e execução em Windows e Linux
 
-## PLE-003.6B — Teste e perfis
+## PLE-003.6D — Teste e perfis
 
-A publicação atual Windows fica em `artifacts/windows`. Execute `& .\artifacts\windows\LivingEmerald.Game.exe --developer-lab`; F1 abre e pausa o editor. Categoria de dano fica na aba básica; atributo, delta de estágio e duração ficam na aba de efeitos. Aplicar exige reinício explícito. A leitura lateral mostra atributos da batalha em curso, não o rascunho.
+As publicações atuais ficam em `artifacts/windows` e `artifacts/linux`. Mudkip e Squirtle iniciam com 100 HP. Abra o jogo com `--developer-lab` e pressione **F1**. Em **Espécies**, restaure os valores e clique em **Aplicar e reiniciar** para voltar ao catálogo canônico. Os cinco perfis do experimento continuam disponíveis em raízes separadas. [Como abrir os perfis](PLE-003.6C.3_REPORT.md#perfis-para-avaliação-manual).
 
 Perfis antigos com `debuffMultiplier` ou sem categoria explícita são incompatíveis e permanecem preservados. Exporte os dados atuais para um novo arquivo; arquive/renomeie explicitamente o perfil antigo antes de substituir seu caminho. Não há conversão automática. O salvamento verifica o arquivo existente para impedir sobrescrita incompatível. [Relatório e controles](PLE-003.6B_REPORT.md).
 
@@ -100,7 +100,7 @@ O restore em modo bloqueado e o build Release passaram. Os 138 testes passaram c
 
 Para repetir o diagnóstico offscreen no Arch, prefixe o comando de diagnóstico com `SDL_VIDEODRIVER=offscreen LIBGL_ALWAYS_SOFTWARE=1`. O diagnóstico executado a partir de fora do repositório registrou 901 atualizações, 16 impactos, quatro PNGs e encerramento normal.
 
-Os resultados da publicação mais recente estão no [relatório da PLE-003.3B.6](PLE-003.3B.6_REPORT.md).
+Os resultados da publicação mais recente estão no [relatório da PLE-003.6D](PLE-003.6D_REPORT.md).
 
 ## Diagnósticos históricos
 

@@ -14,14 +14,14 @@ internal sealed partial class DeveloperLabPanel
         foreach (var actor in new[] { battle.Player, battle.Enemy })
         {
             canvas.Text((actor == battle.Player ? "JOGADOR " : "RIVAL ") + actor.Name, x + 5, row, BattlefieldView.Teal);
-            row += 9;
+            row += 8;
             canvas.Text("ATR BASE  EFET EST TEMPO", x + 5, row, BattlefieldView.Cream);
-            row += 9;
+            row += 8;
             foreach (var kind in Enum.GetValues<AttributeKind>())
             {
-                canvas.Text(BattleDebugView.AttributeReadout(actor, kind), x + 5, row,
+                canvas.Text(BattleDebugView.AttributeReadout(actor, kind, battle.Accuracy), x + 5, row,
                     actor.Stage(kind) > 0 ? BattlefieldView.Teal : actor.Stage(kind) < 0 ? new(242, 166, 144) : BattlefieldView.Cream);
-                row += 9;
+                row += 8;
             }
             row += 3;
         }

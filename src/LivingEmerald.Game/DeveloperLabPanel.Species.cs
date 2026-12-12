@@ -6,7 +6,10 @@ namespace LivingEmerald.Game;
 
 internal sealed partial class DeveloperLabPanel
 {
-    private enum Choice { None, Element, Move, Species }
+    private enum Choice { None, Element, SecondaryElement, Move, Species }
+    private const string NoSecondaryElement = "Nenhum";
+    private static readonly string[] elements = Enum.GetNames<Element>();
+    private static readonly string[] optionalElements = [NoSecondaryElement, .. elements];
     private sealed record SpeciesField(string Label, Func<SpeciesDefinition, string> Read,
         Func<SpeciesDefinition, string, SpeciesDefinition> Edit, Choice Choices = Choice.None);
 
@@ -20,7 +23,9 @@ internal sealed partial class DeveloperLabPanel
         Stat("DEFESA ESPECIAL", s => s.SpecialDefense, (s, value) => s with { SpecialDefense = value }),
         Stat("VELOCIDADE  PX/S", s => s.Speed, (s, value) => s with { Speed = value }),
         Stat("RAIO DE COLISAO  PX", s => s.Radius, (s, value) => s with { Radius = value }),
-        new("TIPO PRIMARIO", s => s.Element.ToString(), (s, value) => s with { Element = Enum.Parse<Element>(value) }, Choice.Element)
+        new("TIPO PRIMARIO", s => s.Element.ToString(), (s, value) => s with { Element = Enum.Parse<Element>(value) }, Choice.Element),
+        new("TIPO SECUNDARIO", s => s.SecondaryElement?.ToString() ?? NoSecondaryElement,
+            (s, value) => s with { SecondaryElement = value == NoSecondaryElement ? null : Enum.Parse<Element>(value) }, Choice.SecondaryElement)
     ];
 
     private static readonly SpeciesField[] loadout = Enumerable.Range(0, 4).Select(slot =>
@@ -90,7 +95,8 @@ internal sealed partial class DeveloperLabPanel
                 {
                     Choice.Move => original.Select(move => move.Id).ToArray(),
                     Choice.Species => originalSpecies!.Species.Select(species => species.Id).ToArray(),
-                    _ => Enum.GetNames<Element>()
+                    Choice.SecondaryElement => optionalElements,
+                    _ => elements
                 };
                 SpeciesValue = choices[Wrap(Array.IndexOf(choices, SpeciesValue) + step, choices.Length)];
                 SetStatus("");

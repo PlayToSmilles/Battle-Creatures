@@ -75,25 +75,26 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
         float sceneHeight = options.Height - 152;
         var world = new WorldGeometry(new(24, 82, options.Width - 48, sceneHeight),
             new[] { new Box(78, 100, 18, 13), new Box(options.Width - 98, options.Height - 111, 20, 13) });
-        var moves = MoveData.Load(Path.Combine(assets, "moves.json"));
+        var (moves, accuracy) = MoveData.LoadProfile(Path.Combine(assets, "moves.json"));
         originalSpecies = SpeciesData.Load(Path.Combine(assets, "species.json"), moves);
         foreach (var species in originalSpecies.Species)
             sprites.Add(species.Id, new(GraphicsDevice, SpeciesData.ResolveAsset(assets, species.SpriteDirectory),
                 SpeciesData.ResolveAsset(assets, species.AnimationPath)));
-        battle = NewBattle(world, moves, originalSpecies);
+        battle = NewBattle(world, moves, originalSpecies, accuracy);
         field = new(canvas, batch, options.Width, options.Height); hud = new(canvas, options.Width, options.Height); effects = new(canvas, sprites);
         if (options.DeveloperLab)
         {
-            developerLab = new(moves, species: originalSpecies);
+            developerLab = new(moves, species: originalSpecies, accuracy: accuracy);
             debugView = new(canvas, options.Width, options.Height);
         }
         if (options.VfxReview || options.ImpactReview || options.MovementReview)
             visualReview = new(options.Capture ?? throw new ArgumentException("Visual review requires --capture"), world,
-                moves, originalSpecies, sprites, options.ImpactReview, options.MovementReview);
+                moves, originalSpecies, sprites, options.ImpactReview, options.MovementReview, accuracy);
         base.LoadContent();
     }
 
-    private Battle NewBattle(WorldGeometry world, Dictionary<string, MoveDefinition> moves, SpeciesCatalog catalog)
+    private Battle NewBattle(WorldGeometry world, Dictionary<string, MoveDefinition> moves, SpeciesCatalog catalog,
+        ProjectileAccuracySettings accuracy)
     {
         foreach (var species in catalog.Species)
             foreach (var moveId in species.MoveIds)
@@ -108,18 +109,18 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
             throw new InvalidDataException("Os raios escolhidos nao cabem nas posicoes iniciais.");
 
         return new(world, moves, (player, sprites[player.Id].Clips), (enemy, sprites[enemy.Id].Clips), playerStart, enemyStart,
-            initialControl: options.AutoDemo ? PlayerControlMode.Autonomous : PlayerControlMode.Manual);
+            initialControl: options.AutoDemo ? PlayerControlMode.Autonomous : PlayerControlMode.Manual, accuracy: accuracy);
     }
 
     private (NVector2 Left, NVector2 Right) StartingPositions() =>
         (new(options.Width * .34f, options.Height * .53f), new(options.Width * .66f, options.Height * .46f));
 
     private BattleSimulation NewSimulation(SimulationSettings settings, IReadOnlyDictionary<string, MoveDefinition> moves,
-        SpeciesDefinition first, SpeciesDefinition second)
+        SpeciesDefinition first, SpeciesDefinition second, ProjectileAccuracySettings accuracy)
     {
         var (left, right) = StartingPositions();
         var arena = new SimulationArena(battle.World.Bounds, battle.World.Obstacles, left.X, left.Y, right.X, right.Y);
-        return new(settings, arena, moves, (first, sprites[first.Id].Clips), (second, sprites[second.Id].Clips));
+        return new(settings, arena, moves, (first, sprites[first.Id].Clips), (second, sprites[second.Id].Clips), accuracy);
     }
 
     private void RestartBattle(Battle? replacement = null)
@@ -168,7 +169,7 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
             {
                 audio.SetPaused(true);
                 if (result == DeveloperLabPanel.InputResult.Apply &&
-                    lab.Apply((moves, species) => NewBattle(battle.World, moves, species ?? originalSpecies)) is { } replacement)
+                    lab.Apply((moves, species, accuracy) => NewBattle(battle.World, moves, species ?? originalSpecies, accuracy)) is { } replacement)
                     RestartBattle(replacement);
                 if (result == DeveloperLabPanel.InputResult.RunSimulation) lab.StartSimulation(NewSimulation);
                 textCommands.Clear();

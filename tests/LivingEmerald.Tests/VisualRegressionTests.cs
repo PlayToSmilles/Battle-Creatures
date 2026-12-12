@@ -11,19 +11,33 @@ public sealed class VisualRegressionTests(ITestOutputHelper output)
     [Fact]
     public void ApprovedStageMigrationReplayRemainsDeterministic()
     {
-        string digest = ReplayDigest(configuredMovement: false);
+        string digest = ReplayDigest(configuredMovement: false, previousEffects: true, historicalHp: 160);
         output.WriteLine(digest);
         // PLE-003.6B: approved 0.7 -> 2/3, stacking and real stage notifications. See the report's neutral old/new replay.
         Assert.Equal("66661B4A00D01C694CABC784DEDB77C7C6101A956EB084C07D4E4D93F49D5632", digest);
     }
 
-    internal static string ReplayDigest(Action<Battle>? present = null, bool impactPhysicsEnabled = false, bool configuredMovement = true)
+    [Fact]
+    public void CanonicalAccuracyReplayIsUnchangedByTheElementChart()
+    {
+        // Captured from the approved PLE-003.6C.1 build with current movement and impact physics.
+        Assert.Equal("E65A664AE2673B05327ECAA49092F0A10FA5F86209303D9A49DE6965DE27ADCE",
+            ReplayDigest(impactPhysicsEnabled: true, historicalHp: 160));
+    }
+
+    internal static string ReplayDigest(Action<Battle>? present = null, bool impactPhysicsEnabled = false, bool configuredMovement = true, bool previousEffects = false,
+        int? historicalHp = null)
     {
         string assets = Path.Combine(AppContext.BaseDirectory, "assets");
         var moves = MoveData.Load(Path.Combine(assets, "moves.json"));
+        if (previousEffects)
+        {
+            moves["mud-slap"] = moves["mud-slap"] with { Debuff = AttributeKind.Speed, DebuffDuration = 3 };
+            moves["bubble"] = moves["bubble"] with { Debuff = null, DebuffDuration = 0, StageDelta = 0, DebuffChance = 100 };
+        }
         if (!configuredMovement) moves = moves.ToDictionary(p => p.Key, p => p.Value with { Movement = new() });
         var b = new Battle(new(new(24, 82, 432, 118), [new(78, 100, 18, 13), new(382, 159, 20, 13)]), moves,
-            BattleSpecies.Player(), BattleSpecies.Enemy(), new(163.2f, 143.1f), new(316.8f, 124.2f),
+            BattleSpecies.Player(historicalHp), BattleSpecies.Enemy(historicalHp), new(163.2f, 143.1f), new(316.8f, 124.2f),
             impactPhysicsEnabled: impactPhysicsEnabled); // Keep the original golden replay; test new impact physics separately.
         using var stream = new MemoryStream();
         using var writer = new BinaryWriter(stream);

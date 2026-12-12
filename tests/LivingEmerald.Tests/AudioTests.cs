@@ -103,7 +103,7 @@ public sealed class AudioTests
         }
         Assert.Equal(1, attempts); Assert.False(audio.DeviceAvailable);
         Assert.Equal(0, audio.Played); Assert.Equal(0, audio.ActiveVoices);
-        Assert.True(b.Enemy.HP < 160);
+        Assert.True(b.Enemy.HP < b.Enemy.MaxHP);
         audio.Clear(); audio.SetPaused(true); audio.Volume = .2f; audio.Enabled = false;
     }
 

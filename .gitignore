@@ -42,6 +42,9 @@ Desktop.ini
 /local-data/
 /saves/
 /packages/
+/exports/
+moves-experiment.json
+species-experiment.json
 
 # Credentials. Keep only sanitized example/template environment files.
 .env

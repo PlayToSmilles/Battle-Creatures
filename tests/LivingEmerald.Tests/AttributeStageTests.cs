@@ -21,7 +21,8 @@ public sealed class AttributeStageTests
     public void AllFiveAttributesUseOneStageCurveWithoutChangingBase(int stage, float factor)
     {
         var actor = ImpactTests.Create().Player;
-        foreach (var kind in Enum.GetValues<AttributeKind>())
+        int initialHp = actor.MaxHP;
+        foreach (var kind in Enum.GetValues<AttributeKind>().Where(kind => kind != AttributeKind.Accuracy))
         {
             float before = actor.BaseAttribute(kind);
             if (stage != 0) actor.ApplyEffect(kind, stage, 7);
@@ -30,7 +31,7 @@ public sealed class AttributeStageTests
             Assert.Equal(before * factor, actor.Effective(kind));
             Assert.Equal(before, actor.BaseAttribute(kind));
         }
-        Assert.Equal(160, actor.MaxHP); Assert.Equal(160, actor.HP);
+        Assert.Equal(initialHp, actor.MaxHP); Assert.Equal(initialHp, actor.HP);
         Assert.Equal(stage == 0 ? 0 : 5, actor.Effects.Count);
     }
 
@@ -82,7 +83,7 @@ public sealed class AttributeStageTests
         Assert.NotEqual(before, expected);
         b.Update(Dt);
         Assert.Equal(expected, Assert.Single(b.Events, e => e.Kind == "hit").HpLost);
-        Assert.Equal(160 - expected, b.Enemy.HP);
+        Assert.Equal(b.Enemy.MaxHP - expected, b.Enemy.HP);
         Assert.Equal(MoveCategory.Projectile, move.Category);
         Assert.Equal(25, b.Player.Moves[1].PP);
     }
@@ -258,7 +259,7 @@ public sealed class AttributeStageTests
         var runner = new BattleSimulation(new(4, 258, 8), new(new(0, 0, 480, 270), [], 160, 130, 210, 130),
             moves, BattleSpecies.Player(), BattleSpecies.Enemy());
         var first = runner.Run(); var second = runner.Run();
-        Assert.Equal(2, first.FormatVersion); Assert.Equal(first.Battles, second.Battles);
+        Assert.Equal(4, first.FormatVersion); Assert.Equal(first.Battles, second.Battles);
         Assert.Equal(2, visible.Player.Stage(AttributeKind.SpecialDefense));
         Assert.Equal(5, visible.Player.EffectRemaining(AttributeKind.SpecialDefense));
         Assert.Equal(-1, moves["growl"].StageDelta);

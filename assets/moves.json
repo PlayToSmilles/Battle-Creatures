@@ -69,9 +69,10 @@
     "animation": "Shoot",
     "projectileSpeed": 115,
     "projectileRadius": 4,
-    "debuff": "Speed",
-    "debuffDuration": 3,
+    "debuff": "Accuracy",
+    "debuffDuration": 5,
     "stageDelta": -1,
+    "debuffChance": 100,
     "impact": {
       "knockback": 7,
       "hitstopMs": 33,
@@ -101,6 +102,7 @@
     "debuff": "Attack",
     "debuffDuration": 7,
     "stageDelta": -1,
+    "debuffChance": 100,
     "impact": {
       "knockback": 0,
       "hitstopMs": 0,
@@ -129,6 +131,10 @@
     "animation": "Shoot",
     "projectileSpeed": 88,
     "projectileRadius": 6,
+    "debuff": "Speed",
+    "debuffDuration": 5,
+    "stageDelta": -1,
+    "debuffChance": 30,
     "impact": {
       "knockback": 3,
       "hitstopMs": 17,
@@ -158,6 +164,7 @@
     "debuff": "Defense",
     "debuffDuration": 7,
     "stageDelta": -1,
+    "debuffChance": 100,
     "impact": {
       "knockback": 0,
       "hitstopMs": 0,

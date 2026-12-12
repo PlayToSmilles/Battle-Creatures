@@ -57,7 +57,7 @@ internal sealed partial class DeveloperLabPanel
     }
 
     internal void StartSimulation(Func<SimulationSettings, IReadOnlyDictionary<string, MoveDefinition>,
-        SpeciesDefinition, SpeciesDefinition, BattleSimulation> build)
+        SpeciesDefinition, SpeciesDefinition, ProjectileAccuracySettings, BattleSimulation> build)
     {
         if (SimulationRunning) return;
         try
@@ -67,7 +67,7 @@ internal sealed partial class DeveloperLabPanel
                 !int.TryParse(simulationNumbers[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out int limit))
                 throw new InvalidDataException("Use numeros inteiros de ate 32 bits.");
             var setup = new SimulationSettings(count, seed, limit);
-            var runner = build(setup, active, SimulationSpecies(simulationFirst), SimulationSpecies(simulationSecond));
+            var runner = build(setup, active, SimulationSpecies(simulationFirst), SimulationSpecies(simulationSecond), activeAccuracy);
             var cancellation = new CancellationTokenSource();
             simulationResult = null;
             simulationCancellation = cancellation;

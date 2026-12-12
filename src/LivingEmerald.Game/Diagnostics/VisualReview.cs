@@ -10,7 +10,7 @@ namespace LivingEmerald.Game.Diagnostics;
 // Only initial positions, seed and normal player input differ between cases.
 internal sealed class VisualReview(string capturePath, WorldGeometry world,
     Dictionary<string, MoveDefinition> moves, SpeciesCatalog species,
-    IReadOnlyDictionary<string, SpriteSet> sprites, bool impactReview = false, bool movementReview = false)
+    IReadOnlyDictionary<string, SpriteSet> sprites, bool impactReview = false, bool movementReview = false, ProjectileAccuracySettings? accuracy = null)
 {
     private readonly string root = Path.Combine(Path.GetDirectoryName(capturePath)!, "sequences");
     private readonly List<object> results = [], events = [];
@@ -41,7 +41,7 @@ internal sealed class VisualReview(string capturePath, WorldGeometry world,
                 (species.Species.First(s => s.Id == species.PlayerId), sprites[species.PlayerId].Clips),
                 (species.Species.First(s => s.Id == species.EnemyId), sprites[species.EnemyId].Clips),
                 Current.Player, Current.Enemy, Current.Seed,
-                Current.Autonomous ? PlayerControlMode.Autonomous : PlayerControlMode.Manual);
+                Current.Autonomous ? PlayerControlMode.Autonomous : PlayerControlMode.Manual, accuracy: accuracy);
             if ((impactReview || movementReview) && (world.Blocked(Current.Player, previous.Player.Radius) || world.Blocked(Current.Enemy, previous.Enemy.Radius) ||
                 V.Distance(Current.Player, Current.Enemy) < previous.Player.Radius + previous.Enemy.Radius))
                 throw new InvalidOperationException("Invalid impact review spawn: " + Current.Name);
@@ -77,7 +77,7 @@ internal sealed class VisualReview(string capturePath, WorldGeometry world,
         var move = actor.Moves.First(m => m.Definition.Id == e.MoveId).Definition;
         var clip = actor.Animations[move.Animation];
         events.Add(new { scenario = Current.Name, frame, e.Kind, e.MoveId, e.SourceId, e.Outcome, e.Text,
-            e.HpLost, e.TargetId, e.SourceCombatantId, e.TargetCombatantId,
+            e.HpLost, e.Effectiveness, e.TargetId, e.SourceCombatantId, e.TargetCombatantId,
             x = e.Position.X, y = e.Position.Y, dx = e.Direction.X, dy = e.Direction.Y,
             phaseTime = actor.PhaseTime, hitTime = clip.HitTime, hitFrame = clip.HitFrame,
             bodyFrame = clip.FrameAt(actor.PhaseTime, false), playerHP = battle.Player.HP, enemyHP = battle.Enemy.HP });
@@ -94,16 +94,18 @@ internal sealed class VisualReview(string capturePath, WorldGeometry world,
             player = new { x = battle.Player.Position.X, y = battle.Player.Position.Y, battle.Player.HP, battle.Player.PhaseTime,
                 state = battle.Player.State.ToString(), move = battle.Player.Active?.Definition.Id, battle.Player.MovementMultiplier,
                 speed = battle.Player.MoveSpeed, vx = battle.Player.Velocity.X, vy = battle.Player.Velocity.Y,
+                intendedAimX = battle.Player.IntendedAim.X, intendedAimY = battle.Player.IntendedAim.Y,
                 aimX = battle.Player.Aim.X, aimY = battle.Player.Aim.Y, facingX = battle.Player.Facing.X, facingY = battle.Player.Facing.Y,
                 battle.Player.KnockbackRemaining, animation = p.Animation, bodyFrame = p.Frame, flash = feedback.Flash(battle.Player.CombatantId) },
             enemy = new { x = battle.Enemy.Position.X, y = battle.Enemy.Position.Y, battle.Enemy.HP, battle.Enemy.PhaseTime,
                 state = battle.Enemy.State.ToString(), move = battle.Enemy.Active?.Definition.Id, battle.Enemy.MovementMultiplier,
                 speed = battle.Enemy.MoveSpeed, vx = battle.Enemy.Velocity.X, vy = battle.Enemy.Velocity.Y,
+                intendedAimX = battle.Enemy.IntendedAim.X, intendedAimY = battle.Enemy.IntendedAim.Y,
                 aimX = battle.Enemy.Aim.X, aimY = battle.Enemy.Aim.Y, facingX = battle.Enemy.Facing.X, facingY = battle.Enemy.Facing.Y,
                 battle.Enemy.KnockbackRemaining, animation = e.Animation, bodyFrame = e.Frame, flash = feedback.Flash(battle.Enemy.CombatantId) },
             shakeX = feedback.Offset.X, shakeY = feedback.Offset.Y, pointerX = pointer?.X, pointerY = pointer?.Y,
             projectiles = battle.Projectiles.Select(s => new { x = s.Position.X, y = s.Position.Y, s.Distance,
-                move = s.Move.Id, owner = s.Owner.SpeciesId, combatant = s.Owner.CombatantId, dx = s.Direction.X, dy = s.Direction.Y }).ToArray() });
+                move = s.Move.Id, owner = s.Owner.SpeciesId, combatant = s.Owner.CombatantId, dx = s.Direction.X, dy = s.Direction.Y, intendedDx = s.IntendedDirection.X, intendedDy = s.IntendedDirection.Y }).ToArray() });
     }
     public void Capture(RenderTarget2D target)
     {

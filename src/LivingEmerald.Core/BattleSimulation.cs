@@ -34,7 +34,7 @@ public sealed record SimulatedBattle(int Seed, bool FirstOnLeft, int Ticks, Simu
     public bool ReachedTimeLimit => Winner == SimulationWinner.Draw;
 }
 
-public sealed record SimulatedMove(string MoveId, bool Offensive, int Uses, int Hits, int Misses, long Damage)
+public sealed record SimulatedMove(string MoveId, bool Offensive, int Uses, int Hits, int Misses, long Damage, int ImmuneContacts = 0)
 {
     public double? HitRate => Offensive && Hits + Misses > 0 ? Hits / (double)(Hits + Misses) : null;
 }
@@ -47,19 +47,20 @@ public sealed record SimulationStats(string Id, string Name, int Battles, int Wi
 
 public sealed record BattleSimulationResult(SimulationSettings Settings, SimulationArena Arena, SimulationParticipant First,
     SimulationParticipant Second, MoveDefinition[] Moves, SimulatedBattle[] Battles, bool Cancelled,
-    SimulationStats[] Combatants, SimulationStats[] Species)
+    SimulationStats[] Combatants, SimulationStats[] Species, ProjectileAccuracySettings Accuracy)
 {
     public int Draws => Battles.Count(b => b.Winner == SimulationWinner.Draw);
     public int TimeLimits => Battles.Count(b => b.ReachedTimeLimit);
     public double? AverageSeconds => Battles.Length > 0 ? Battles.Average(b => b.Seconds) : null;
     public int UpdatesPerSecond => Battle.UpdatesPerSecond;
-    public int FormatVersion => 2;
+    public int FormatVersion => 4;
 }
 
 // Orchestrates independent instances of the production Battle, with no graphics or real-time waits.
 public sealed class BattleSimulation
 {
     private readonly SimulationSettings settings;
+    private readonly ProjectileAccuracySettings accuracy;
     private readonly SimulationArena arena;
     private readonly WorldGeometry world;
     private readonly Dictionary<string, MoveDefinition> moves;
@@ -67,10 +68,11 @@ public sealed class BattleSimulation
 
     public BattleSimulation(SimulationSettings settings, SimulationArena arena, IReadOnlyDictionary<string, MoveDefinition> moves,
         (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) first,
-        (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) second)
+        (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) second, ProjectileAccuracySettings? accuracy = null)
     {
         settings.Validate();
         this.settings = settings;
+        this.accuracy = (accuracy ?? ProjectileAccuracySettings.Default).Validate();
         this.arena = arena with { Obstacles = [.. arena.Obstacles] };
         world = new(arena.Bounds, this.arena.Obstacles);
         this.moves = new(moves);
@@ -94,7 +96,7 @@ public sealed class BattleSimulation
             bool firstOnLeft = i % 2 == 0;
             int seed = unchecked(settings.InitialSeed + i / 2);
             var battle = new Battle(world, moves, firstOnLeft ? first : second, firstOnLeft ? second : first,
-                arena.Left, arena.Right, seed, PlayerControlMode.Autonomous, autoSelectPlayer: true);
+                arena.Left, arena.Right, seed, PlayerControlMode.Autonomous, autoSelectPlayer: true, accuracy: accuracy);
             var leftEvents = new Statistics("", "");
             var rightEvents = new Statistics("", "");
             int ticks = 0;
@@ -131,7 +133,7 @@ public sealed class BattleSimulation
         CountSpecies(second.Species, secondStats);
         return new(settings, arena with { Obstacles = [.. arena.Obstacles] }, Export(first), Export(second),
             moves.Values.OrderBy(m => m.Id, StringComparer.Ordinal).ToArray(), rows.ToArray(), rows.Count != settings.Battles,
-            [firstStats.Export(), secondStats.Export()], species.Values.Select(s => s.Export()).ToArray());
+            [firstStats.Export(), secondStats.Export()], species.Values.Select(s => s.Export()).ToArray(), accuracy);
 
         void CountSpecies(SpeciesDefinition definition, Statistics stats)
         {
@@ -167,6 +169,7 @@ public sealed class BattleSimulation
                 Uses = tally.Uses + (e.Kind == "prepare" ? 1 : 0),
                 Hits = tally.Hits + (e.Kind == "hit" ? 1 : 0),
                 Misses = tally.Misses + (e.Kind == "miss" ? 1 : 0),
+                ImmuneContacts = tally.ImmuneContacts + (e.Kind == "hit" && e.Effectiveness == 0 ? 1 : 0),
                 Damage = tally.Damage + damage
             };
         }
@@ -199,6 +202,7 @@ public sealed class BattleSimulation
                 moves[entry.MoveId] = tally with
                 {
                     Uses = tally.Uses + entry.Uses, Hits = tally.Hits + entry.Hits, Misses = tally.Misses + entry.Misses,
+                    ImmuneContacts = tally.ImmuneContacts + entry.ImmuneContacts,
                     Damage = tally.Damage + entry.Damage
                 };
             }

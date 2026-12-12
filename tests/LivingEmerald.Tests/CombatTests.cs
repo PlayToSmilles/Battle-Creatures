@@ -8,11 +8,11 @@ namespace LivingEmerald.Tests;
 public sealed class CombatTests(ITestOutputHelper output)
 {
     private static readonly string Assets = Path.Combine(AppContext.BaseDirectory, "assets");
-    private static Battle Create(float distance = 80)
+    private static Battle Create(float distance = 80, int? historicalHp = null)
     {
         var moves = MoveData.Load(Path.Combine(Assets, "moves.json"));
         return new(new WorldGeometry(new(0, 0, 600, 300)), moves,
-            BattleSpecies.Player(), BattleSpecies.Enemy(), new(200, 150), new(200 + distance, 150),
+            BattleSpecies.Player(historicalHp), BattleSpecies.Enemy(historicalHp), new(200, 150), new(200 + distance, 150),
             initialControl: PlayerControlMode.Autonomous);
     }
     internal static void FreezeEnemy(Battle b, float phaseTime = -1000)
@@ -46,11 +46,11 @@ public sealed class CombatTests(ITestOutputHelper output)
     {
         var b = Create(); FreezeEnemy(b);
         Assert.True(b.Order(1));
-        Assert.Equal(160, b.Enemy.HP); Assert.Equal(25, b.Player.Moves[1].PP);
+        Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP); Assert.Equal(25, b.Player.Moves[1].PP);
         Advance(b, .9f);
-        Assert.Equal(160, b.Enemy.HP); Assert.Equal(24, b.Player.Moves[1].PP);
+        Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP); Assert.Equal(24, b.Player.Moves[1].PP);
         Advance(b, 1.4f);
-        Assert.True(b.Enemy.HP < 160);
+        Assert.True(b.Enemy.HP < b.Enemy.MaxHP);
     }
     [Fact] public void RepeatedOrderWhileBusyCannotSpendPpTwice()
     {
@@ -71,9 +71,9 @@ public sealed class CombatTests(ITestOutputHelper output)
     [Fact] public void OutOfRangeOrderApproachesBeforeConsumingPp()
     {
         var b = Create(220); FreezeEnemy(b); b.Order(0); Advance(b, 1.2f);
-        Assert.Equal(35, b.Player.Moves[0].PP); Assert.Equal(160, b.Enemy.HP);
+        Assert.Equal(35, b.Player.Moves[0].PP); Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP);
         Assert.True(b.Player.Position.X > 200); Assert.Equal(BrainState.Approaching, b.Player.State);
-        Advance(b, 5); Assert.Equal(34, b.Player.Moves[0].PP); Assert.True(b.Enemy.HP < 160);
+        Advance(b, 5); Assert.Equal(34, b.Player.Moves[0].PP); Assert.True(b.Enemy.HP < b.Enemy.MaxHP);
     }
     [Fact] public void PendingOrderIsReplacedInsteadOfQueued()
     {
@@ -91,15 +91,15 @@ public sealed class CombatTests(ITestOutputHelper output)
     [Fact] public void PhysicalDashRequiresContact()
     {
         var b = Create(50); FreezeEnemy(b); b.Order(0); Advance(b, .9f);
-        Assert.Equal(160, b.Enemy.HP);
+        Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP);
         b.Enemy.Position = new(400, 70); Advance(b, 2);
-        Assert.Equal(160, b.Enemy.HP); Assert.True(b.Misses > 0);
+        Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP); Assert.True(b.Misses > 0);
     }
     [Fact] public void ProjectileCanMissAfterAimIsLocked()
     {
         var b = Create(); FreezeEnemy(b); b.Order(1); Advance(b, 1.25f);
         b.Enemy.Position = new(280, 230); Advance(b, 3);
-        Assert.Equal(160, b.Enemy.HP); Assert.True(b.Misses > 0); Assert.Empty(b.Projectiles);
+        Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP); Assert.True(b.Misses > 0); Assert.Empty(b.Projectiles);
     }
     [Fact] public void SweptHitTestDetectsFastShotsAndRejectsNearMisses()
     {
@@ -119,7 +119,7 @@ public sealed class CombatTests(ITestOutputHelper output)
         FreezeEnemy(blocked);
         blocked.Projectiles.Add(new(blocked.Player, moves["water-gun"], new(220, 150), Vector2.UnitX));
         Advance(blocked, .5f);
-        Assert.Equal(160, blocked.Enemy.HP); Assert.Empty(blocked.Projectiles); Assert.Equal(1, blocked.Misses);
+        Assert.Equal(blocked.Enemy.MaxHP, blocked.Enemy.HP); Assert.Empty(blocked.Projectiles); Assert.Equal(1, blocked.Misses);
     }
     [Fact] public void TemporaryAttributeStagesAccumulateAndExpire()
     {
@@ -133,7 +133,7 @@ public sealed class CombatTests(ITestOutputHelper output)
     {
         var b = Create(70); FreezeEnemy(b); b.Order(3); Advance(b, 2);
         Assert.Equal(2f / 3, b.Enemy.Multiplier(AttributeKind.Attack));
-        Assert.Equal(1, b.Enemy.Multiplier(AttributeKind.Defense)); Assert.Equal(160, b.Enemy.HP);
+        Assert.Equal(1, b.Enemy.Multiplier(AttributeKind.Defense)); Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP);
         var whip = b.Enemy.Moves[3].Definition;
         Assert.Equal(AttributeKind.Defense, whip.Debuff);
     }
@@ -148,7 +148,7 @@ public sealed class CombatTests(ITestOutputHelper output)
         var b = Create(); b.Player.TakeDamage(40); b.Player.ApplyEffect(AttributeKind.Speed, -2, 4);
         b.Player.Moves[0].PP = 1; b.Player.Moves[0].Cooldown = 5;
         b.Player.Position = new(40, 40); b.Enemy.TakeDamage(10000); b.Reset();
-        Assert.False(b.Finished); Assert.Equal(160, b.Player.HP); Assert.Equal(160, b.Enemy.HP);
+        Assert.False(b.Finished); Assert.Equal(b.Player.MaxHP, b.Player.HP); Assert.Equal(b.Enemy.MaxHP, b.Enemy.HP);
         Assert.Equal(new Vector2(200, 150), b.Player.Position); Assert.Empty(b.Player.Effects);
         Assert.Equal(35, b.Player.Moves[0].PP); Assert.Equal(0, b.Player.Moves[0].Cooldown);
         Assert.Equal(0, b.Time); Assert.Equal(0, b.Hits); Assert.Empty(b.Events); Assert.Null(b.Player.PendingSlot);
@@ -175,12 +175,12 @@ public sealed class CombatTests(ITestOutputHelper output)
         Assert.NotEqual(first, b.Player.Position); Assert.NotEqual(enemyFirst, b.Enemy.Position);
         Assert.All(b.Player.Moves, slot => Assert.Equal(slot.Definition.PP, slot.PP));
         Assert.Contains(b.Enemy.Moves, m => m.PP < m.Definition.PP);
-        Assert.True(b.Player.HP < 160);
+        Assert.True(b.Player.HP < b.Player.MaxHP);
     }
 
     [Fact] public void PlayerCanWinThroughOrdinaryOrdersWithoutChangingStats()
     {
-        var b = Create(100);
+        var b = Create(100, historicalHp: 160);
         for (int i = 0; i < 60 * 150 && !b.Finished; i++)
         {
             if (b.Player.Active == null && b.Player.PendingSlot == null)
