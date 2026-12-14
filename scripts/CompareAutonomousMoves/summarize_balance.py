@@ -64,6 +64,24 @@ def batch_summary(result):
                 duration=distribution(row["seconds"] for row in battles))
 
 
+def dash_summary(group, side, updates_per_second):
+    opponent = "second" if side == "first" else "first"
+    records = [duel["dash"] for duel in group["duels"]]
+    summary = {}
+    for move_id in ("scratch", "peck"):
+        by_duel = [[start for start in trace[side]["starts"] if start["moveId"] == move_id] for trace in records]
+        starts = [start for duel in by_duel for start in duel]
+        summary[move_id] = dict(
+            starts=len(starts), duelsWithStart=sum(bool(duel) for duel in by_duel),
+            firstStartSeconds=distribution(duel[0]["tick"] / updates_per_second for duel in by_duel if duel),
+            secondsSinceSelection=distribution(start["ticksAfterSelection"] / updates_per_second for start in starts
+                                              if start["ticksAfterSelection"] is not None),
+            startsWithinOneSecondOfDodge=sum(start["ticksAfterDodge"] is not None and
+                                              start["ticksAfterDodge"] <= updates_per_second for start in starts))
+    summary["opposingLaunches"] = sum(trace[opponent]["launches"] for trace in records)
+    return summary
+
+
 def summarize(study):
     if study["studyVersion"] != 1:
         raise ValueError("Unsupported study version")
@@ -77,6 +95,7 @@ def summarize(study):
     gaps = defaultdict(list)
     duel_gaps = defaultdict(list)
     pairings = {}
+    dash_trials = {}
     long_bouts = []
     for group in study["groups"]:
         campaign, result = group["campaign"], group["result"]
@@ -89,6 +108,8 @@ def summarize(study):
         if key in pairings:
             raise ValueError(f"Duplicate batch {key}")
         pairings[key] = batch_summary(result)
+        if group["duels"] and "dash" in group["duels"][0]:
+            dash_trials[key] = {side: dash_summary(group, side, result["updatesPerSecond"]) for side in ("first", "second")}
         kind = "mirror" if first == second else "cross"
         subgroup = f"{campaign}/{kind}"
         for index, (row, trace) in enumerate(zip(rows, group["duels"])):
@@ -153,7 +174,7 @@ def summarize(study):
         pairings=pairings, entrants={k: entrant_summary(v) for k, v in entrants.items()},
         comparisons={k: entrant_summary(v) for k, v in comparison.items()},
         moves={k: move_summary(v) for k, v in moves.items()}, conditions={k: move_summary(v) for k, v in conditions.items()},
-        potential=study["potential"], longBouts=long_bouts)
+        potential=study["potential"], longBouts=long_bouts, **({"dashTrials": dash_trials} if dash_trials else {}))
 
 
 def main():

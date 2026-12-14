@@ -154,8 +154,9 @@ Após concluir os novos golpes e cadastrar Treecko/Torchic:
 **PLE-004.7 — Balanceamento**
 
 - [x] **PLE-004.7A — Investigação de balanceamento**. Referência canônica, 1.000 duelos entre espécies e 960 espelhos entre perfis, diagnóstico e propostas isoláveis. [Relatório para revisão](PLE-004.7A_REPORT.md).
-- [ ] Revisão do diagnóstico e aprovação dos ajustes a testar pelo responsável.
-- [ ] **PLE-004.7B — Ajustes controlados de balanceamento**, conforme propostas aprovadas e avaliação jogável.
+- [x] Aprovação da investigação PLE-004.7A e autorização dos ensaios A, B e C.
+- [x] **PLE-004.7B — Ajustes controlados de balanceamento**. Assimetria investigada, ensaios reproduzidos e versão Linux para avaliar os candidatos no Lab. [Relatório para revisão](PLE-004.7B_REPORT.md).
+- [ ] Avaliação presencial e decisão sobre o peso de efeitos do Agressivo. Renovação saturada e Scratch a 58 px disponíveis como comparações experimentais.
 
 Separar navegação da aplicação, estado de combate e ferramentas de desenvolvimento; preservar o Core independente das interfaces. Reutilizar PixelCanvas, CombatAudio, catálogos, carregador gráfico e construção de Battle. Não antecipar gerenciamento complexo de telas, criação de personagem, níveis, progressão ou mundo aberto. A regressão, avaliação e publicação da v0.2.0 serão planejadas no marco pertinente.
 

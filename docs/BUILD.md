@@ -1,5 +1,16 @@
 # Build e execução em Windows e Linux
 
+## Candidatos de balanceamento no Developer Lab — PLE-004.7B
+
+```bash
+./artifacts/linux-ple004-7b/LivingEmerald.Game --developer-lab
+./artifacts/linux-ple004-7b/LivingEmerald.Game --developer-lab --balance-trial aggressive
+```
+
+O primeiro comando abre a política de referência. O segundo ativa o peso de efeitos 0,80 para o Agressivo. Para comparar a renovação saturada do Estratégico, use `--balance-trial renewal` isoladamente ou `--balance-trial combined` para os dois ajustes. A opção vale para a sessão e para a aba **SIM**. O JSON registra a opção em `settings.balanceTrial` quando ativa.
+
+Para experimentar Scratch a 58 px, ajuste **F1 → Golpes → Scratch → Básicos → Alcance** e use **Aplicar e reiniciar**. A publicação Linux traz o perfil de 58 px em uma raiz isolada. [Comandos, cenários e resultados](PLE-004.7B_REPORT.md#10-instruções-de-avaliação-jogável)
+
 ## Combinações e perfis no Developer Lab — PLE-004.6C
 
 ```bash

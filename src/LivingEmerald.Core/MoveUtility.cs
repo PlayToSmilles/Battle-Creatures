@@ -91,8 +91,9 @@ internal static class MoveUtility
         float oldEffectShare = Math.Min(1, (remaining - extensionStarts) / window);
 
         float windowStarts = contact + extensionStarts;
-        return Math.Max(BestChange(actor, target, Math.Max(0, approach + commitment - windowStarts), defending: false),
+        float benefit = Math.Max(BestChange(actor, target, Math.Max(0, approach + commitment - windowStarts), defending: false),
             BestChange(target, actor, 0, defending: true));
+        return before == after ? benefit * actor.Preferences.SaturatedRenewalValue : benefit;
 
         float BestChange(Fighter attacker, Fighter defender, float busy, bool defending)
         {

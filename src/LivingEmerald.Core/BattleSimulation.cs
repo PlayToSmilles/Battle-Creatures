@@ -4,7 +4,8 @@ using System.Text.Json.Serialization;
 namespace LivingEmerald.Core;
 
 public sealed record SimulationSettings(int Battles, int InitialSeed, int LimitSeconds,
-    BehaviorProfile FirstProfile = BehaviorProfile.Balanced, BehaviorProfile SecondProfile = BehaviorProfile.Balanced)
+    BehaviorProfile FirstProfile = BehaviorProfile.Balanced, BehaviorProfile SecondProfile = BehaviorProfile.Balanced,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] BalanceTrial BalanceTrial = BalanceTrial.None)
 {
     public const int MaxBattles = 10_000;
     public const int MaxLimitSeconds = 600;
@@ -15,8 +16,8 @@ public sealed record SimulationSettings(int Battles, int InitialSeed, int LimitS
             throw new InvalidDataException($"Batalhas de 1 a {MaxBattles}.");
         if (LimitSeconds is < 1 or > MaxLimitSeconds)
             throw new InvalidDataException($"Limite de 1 a {MaxLimitSeconds} segundos.");
-        _ = BehaviorPreferences.For(FirstProfile);
-        _ = BehaviorPreferences.For(SecondProfile);
+        _ = BehaviorPreferences.For(FirstProfile, BalanceTrial);
+        _ = BehaviorPreferences.For(SecondProfile, BalanceTrial);
     }
 }
 
@@ -110,7 +111,7 @@ public sealed class BattleSimulation
             var battle = new Battle(world, moves, firstOnLeft ? first : second, firstOnLeft ? second : first,
                 arena.Left, arena.Right, seed, PlayerControlMode.Autonomous, autoSelectPlayer: true, accuracy: accuracy,
                 playerProfile: firstOnLeft ? settings.FirstProfile : settings.SecondProfile,
-                enemyProfile: firstOnLeft ? settings.SecondProfile : settings.FirstProfile);
+                enemyProfile: firstOnLeft ? settings.SecondProfile : settings.FirstProfile, balanceTrial: settings.BalanceTrial);
             var leftEvents = new Statistics("", "");
             var rightEvents = new Statistics("", "");
             var eventView = observe != null ? battle.Events.AsReadOnly() : null;

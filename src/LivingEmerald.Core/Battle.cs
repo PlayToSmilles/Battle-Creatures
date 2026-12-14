@@ -15,6 +15,7 @@ public sealed class Battle
     private readonly PlayerControlMode initialControl;
     private readonly bool autoSelectPlayer;
     private readonly BehaviorProfile playerProfile, enemyProfile;
+    private readonly BalanceTrial balanceTrial;
     private Vector2 manualMovement;
     private Vector2? manualAim, manualOrderAim;
     private Random random;
@@ -60,21 +61,21 @@ public sealed class Battle
         Vector2 playerPosition, Vector2 enemyPosition, int randomSeed = 258,
         PlayerControlMode initialControl = PlayerControlMode.Manual, bool impactPhysicsEnabled = true, bool autoSelectPlayer = false,
         ProjectileAccuracySettings? accuracy = null, BehaviorProfile playerProfile = BehaviorProfile.Balanced,
-        BehaviorProfile enemyProfile = BehaviorProfile.Balanced)
+        BehaviorProfile enemyProfile = BehaviorProfile.Balanced, BalanceTrial balanceTrial = BalanceTrial.None)
     {
         World = world; definitions = moves; this.player = player; this.enemy = enemy;
         playerStart = playerPosition; enemyStart = enemyPosition; seed = randomSeed;
         this.initialControl = initialControl; ImpactPhysicsEnabled = impactPhysicsEnabled;
         this.autoSelectPlayer = autoSelectPlayer;
-        this.playerProfile = playerProfile; this.enemyProfile = enemyProfile;
+        this.playerProfile = playerProfile; this.enemyProfile = enemyProfile; this.balanceTrial = balanceTrial;
         Accuracy = (accuracy ?? ProjectileAccuracySettings.Default).Validate();
         random = new Random(seed); Reset();
     }
 
     public void Reset()
     {
-        Player = new("player", player.Species, playerStart, Vector2.UnitX, definitions, player.Animations, playerProfile);
-        Enemy = new("enemy", enemy.Species, enemyStart, -Vector2.UnitX, definitions, enemy.Animations, enemyProfile);
+        Player = new("player", player.Species, playerStart, Vector2.UnitX, definitions, player.Animations, playerProfile, balanceTrial);
+        Enemy = new("enemy", enemy.Species, enemyStart, -Vector2.UnitX, definitions, enemy.Animations, enemyProfile, balanceTrial);
         Time = 0; Hits = 0; Misses = 0; Projectiles.Clear(); Events.Clear(); random = new(seed);
         ControlMode = initialControl; PendingControlMode = null; manualMovement = Vector2.Zero;
         manualAim = null; manualOrderAim = null;

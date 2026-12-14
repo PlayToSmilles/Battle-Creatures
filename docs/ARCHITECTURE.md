@@ -1,5 +1,9 @@
 # Arquitetura
 
+## Ensaios de balanceamento — PLE-004.7B
+
+O Lab e o simulador propagam opções explícitas de `BalanceTrial` para cada batalha. A mudança de peso do Agressivo e o desconto de extensão saturada do Estratégico atuam em `BehaviorPreferences` e na utilidade marginal de `MoveUtility`. O modo padrão usa as preferências aprovadas. Scratch experimental usa o catálogo de golpes que o Lab já carrega. A ordem de execução e a atribuição de RNG foram investigadas em cópias temporárias do código de referência. [Integração e evidências](PLE-004.7B_REPORT.md)
+
 ## Combinações e perfis comportamentais — PLE-004.6C
 
 `MoveUtility` usa a mesma estimativa marginal de benefício para status e efeitos secundários. O valor de um efeito secundário é ponderado pela chance configurada e pela estimativa de contato. A avaliação considera estágios, expiração, PP, recarga e a janela de aproveitamento. Ao voltar a escolher um golpe, `AutonomousController` lê o estado resultante do combate. Uma ordem automática que entrou em alcance é reavaliada antes de comprometer o golpe, com a margem de troca da PLE-004.6B. O executor continua responsável por sorteios, contato e aplicação do efeito.
