@@ -1,5 +1,3 @@
-using LivingEmerald.Core;
-
 namespace LivingEmerald.Game;
 
 internal static class Program
@@ -15,7 +13,7 @@ internal static class Program
 internal sealed record GameOptions(int Width = 480, int Height = 270, int Scale = 3,
     double SmokeSeconds = 0, bool AutoDemo = false, string? Capture = null, string? Report = null, bool VfxReview = false,
     bool ImpactReview = false, bool MovementReview = false, bool DeveloperLab = false, bool SpriteReview = false, bool NewMovesReview = false,
-    bool MenuReview = false, bool ExplicitScale = false, BalanceTrial BalanceTrial = BalanceTrial.None)
+    bool MenuReview = false, bool ExplicitScale = false)
 {
     public bool IsDiagnostic => DirectArena || MenuReview;
     // Explicit development/QA execution keeps the pre-menu entry and Escape semantics.
@@ -39,13 +37,6 @@ internal sealed record GameOptions(int Width = 480, int Height = 270, int Scale 
                 "--impact-review" => o with { ImpactReview = true },
                 "--movement-review" => o with { MovementReview = true },
                 "--developer-lab" => o with { DeveloperLab = true },
-                "--balance-trial" => o with { BalanceTrial = Next() switch
-                {
-                    "aggressive" => BalanceTrial.AggressiveEffects,
-                    "renewal" => BalanceTrial.SaturatedRenewal,
-                    "combined" => BalanceTrial.AggressiveEffects | BalanceTrial.SaturatedRenewal,
-                    _ => throw new ArgumentException("--balance-trial: aggressive, renewal ou combined.")
-                } },
                 "--sprite-review" => o with { SpriteReview = true },
                 "--new-moves-review" => o with { NewMovesReview = true },
                 "--menu-review" => o with { MenuReview = true },
@@ -54,8 +45,6 @@ internal sealed record GameOptions(int Width = 480, int Height = 270, int Scale 
                 _ => throw new ArgumentException("Unknown option: " + args[i])
             };
         }
-        if (o.BalanceTrial != BalanceTrial.None && !o.DeveloperLab)
-            throw new ArgumentException("--balance-trial requer --developer-lab.");
         if (o.DeveloperLab && (o.VfxReview || o.ImpactReview || o.MovementReview || o.NewMovesReview))
             throw new ArgumentException("--developer-lab cannot be combined with visual review modes.");
         if (o.SpriteReview && (o.DeveloperLab || o.VfxReview || o.ImpactReview || o.MovementReview || o.NewMovesReview || o.Capture == null))

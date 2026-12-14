@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.2.0 — Creature Expansion
+
+Marco interno concluído após a aprovação dos testes jogáveis em Windows e Linux pelo responsável.
+
+- Quatro espécies jogáveis, Mudkip, Squirtle, Treecko e Torchic, com treze golpes e a tabela de dezoito tipos. Mudkip × Squirtle é o duelo inicial.
+- Menu principal, seleção de personagem pelo catálogo e configurações de áudio e vídeo com salvamento explícito. A pilha de navegação pertence à aplicação.
+- IA com seleção por utilidade, posicionamento, defesa e combinações emergentes de efeitos. Quatro perfis comportamentais no Lab e no simulador determinístico.
+- Política canônica do Agressivo com peso de efeitos 0,80, custo de aproximação 0,65 e custo de exposição 0,30. Renovação saturada com valor integral e Scratch a 54 px. Os ensaios da PLE-004.7B ficam no histórico.
+- 557 testes aprovados e publicações autocontidas para Linux e Windows x64. A verificação automatizada de execução ocorreu no Arch Linux. [Relatório do marco](docs/MILESTONE-002_REPORT.md)
+
 ## v0.1.0 — Combat Foundation
 
 Marco interno consolidado após a aprovação visual da PLE-003.6D e a autorização de versionamento do responsável.

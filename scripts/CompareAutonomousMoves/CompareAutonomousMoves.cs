@@ -41,8 +41,7 @@ if (mode == "--fixtures")
     }, json);
     return;
 }
-if (mode is "--balance" or "--aggressive" or "--aggressive-other" or "--renewal" or "--scratch" or "--scratch-reference" or
-    "--candidate" or "--combined" or "--holdout" or "--holdout-candidate" or "--holdout-combined" or
+if (mode is "--canonical" or "--holdout" or "--scratch" or "--scratch-reference" or
     "--mirror-canonical" or "--mirror-obstacles" or "--mirror-starts" or
     "--mirror-symmetric" or "--mirror-open")
 {
@@ -79,18 +78,10 @@ JsonSerializer.Serialize(output, results, json);
 object RunBalanceStudy()
 {
     const int limitSeconds = 120;
-    bool holdout = mode is "--holdout" or "--holdout-candidate" or "--holdout-combined";
+    bool holdout = mode == "--holdout";
     int initialSeed = holdout ? 701 : 258;
     bool mirror = mode.StartsWith("--mirror-", StringComparison.Ordinal);
     bool scratch = mode is "--scratch" or "--scratch-reference";
-    bool profileSubset = mode is "--aggressive" or "--aggressive-other" or "--renewal";
-    var trial = mode switch
-    {
-        "--aggressive" or "--aggressive-other" or "--candidate" or "--holdout-candidate" => BalanceTrial.AggressiveEffects,
-        "--renewal" => BalanceTrial.SaturatedRenewal,
-        "--combined" or "--holdout-combined" => BalanceTrial.AggressiveEffects | BalanceTrial.SaturatedRenewal,
-        _ => BalanceTrial.None
-    };
     if (mode == "--scratch") moves["scratch"] = moves["scratch"] with { Range = 58 };
     if (mode is "--mirror-starts" or "--mirror-symmetric" or "--mirror-open")
         arena = arena with { LeftY = (arena.LeftY + arena.RightY) / 2, RightY = (arena.LeftY + arena.RightY) / 2 };
@@ -102,30 +93,22 @@ object RunBalanceStudy()
         arena = arena with { Obstacles = [] };
 
     var groups = new List<BalanceBatch>();
-    if (!profileSubset)
-        for (int first = 0; first < participants.Length; first++)
-            for (int second = first; second < participants.Length; second++)
-            {
-                if (mirror && first != second || scratch &&
-                    participants[first].species.Name != "Torchic" && participants[second].species.Name != "Torchic") continue;
-                Run("species", first, second, new(holdout ? 10 : 100, initialSeed, limitSeconds));
-            }
+    for (int first = 0; first < participants.Length; first++)
+        for (int second = first; second < participants.Length; second++)
+        {
+            if (mirror && first != second || scratch &&
+                participants[first].species.Name != "Torchic" && participants[second].species.Name != "Torchic") continue;
+            Run("species", first, second, new(holdout ? 10 : 100, initialSeed, limitSeconds));
+        }
 
     if (!mirror && !scratch)
     {
         var profiles = Enum.GetValues<BehaviorProfile>();
         for (int species = 0; species < participants.Length; species++)
-        {
-            bool firstSample = participants[species].species.Name is "Squirtle" or "Treecko";
-            if (mode == "--aggressive" && !firstSample || (mode is "--aggressive-other" or "--renewal") && firstSample) continue;
             for (int first = 0; first < profiles.Length; first++)
                 for (int second = first + 1; second < profiles.Length; second++)
-                {
-                    if (mode == "--renewal" && profiles[second] != BehaviorProfile.Strategic) continue;
                     Run("profiles", species, species, new(holdout ? 10 : 40, initialSeed, limitSeconds,
-                        profiles[first], profiles[second], trial));
-                }
-        }
+                        profiles[first], profiles[second]));
     }
 
     var fighters = participants.Select(entry => new Fighter(entry.species.Id, entry.species,

@@ -80,8 +80,6 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
         int initialScale = options.IsDiagnostic && !options.MenuReview ? options.Scale : activeSettings.WindowScale;
         graphics = new(this) { PreferredBackBufferWidth = options.Width * initialScale, PreferredBackBufferHeight = options.Height * initialScale, SynchronizeWithVerticalRetrace = true };
         Window.Title = options.DeveloperLab ? "Battle-Creatures - Developer Lab" : "Battle-Creatures";
-        if (options.BalanceTrial != BalanceTrial.None)
-            Window.Title += $" - Experimento {options.BalanceTrial}";
         Window.AllowUserResizing = true; IsMouseVisible = true;
         Window.TextInput += (_, e) =>
         {
@@ -159,7 +157,7 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
 
         return new(world, moves, (player, sprites[player.Id].Clips), (enemy, sprites[enemy.Id].Clips), playerStart, enemyStart,
             initialControl: options.AutoDemo ? PlayerControlMode.Autonomous : PlayerControlMode.Manual, accuracy: accuracy,
-            playerProfile: behaviors.Player, enemyProfile: behaviors.Enemy, balanceTrial: options.BalanceTrial);
+            playerProfile: behaviors.Player, enemyProfile: behaviors.Enemy);
     }
 
     private (NVector2 Left, NVector2 Right) StartingPositions() =>
@@ -170,7 +168,7 @@ internal sealed class PrototypeGame : Microsoft.Xna.Framework.Game
     {
         var (left, right) = StartingPositions();
         var arena = new SimulationArena(battle.World.Bounds, battle.World.Obstacles, left.X, left.Y, right.X, right.Y);
-        return new(settings with { BalanceTrial = options.BalanceTrial }, arena, moves,
+        return new(settings, arena, moves,
             (first, sprites[first.Id].Clips), (second, sprites[second.Id].Clips), accuracy);
     }
 

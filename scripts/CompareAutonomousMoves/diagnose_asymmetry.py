@@ -70,12 +70,7 @@ def main():
             archive.extractall(root, filter="data")
         battle_path = root / "src/LivingEmerald.Core/Battle.cs"
         original = battle_path.read_text()
-        runner = script.read_text()
-        # The archive predates the opt-in settings. The mirror modes use only the original constructor.
-        trial_start = runner.index("    var trial = mode switch")
-        trial_end = runner.index("    if (scratch)", trial_start)
-        runner = replace(runner[:trial_start] + runner[trial_end:], "profiles[second], trial", "profiles[second]")
-        (root / "scripts/CompareAutonomousMoves/CompareAutonomousMoves.cs").write_text(runner)
+        shutil.copyfile(script, root / script.relative_to(script.parents[2]))
         for name, controls in variants.items():
             battle_path.write_text(change(original, controls))
             subprocess.run([dotnet, "run", "-c", "Release", "--file", str(script.relative_to(script.parents[2])),

@@ -1,6 +1,6 @@
 # Combate do protótipo
 
-Mudkip: Tackle, Water Gun, Mud-Slap, Growl. Squirtle: Tackle, Water Gun, Bubble, Tail Whip. Ambos têm quatro espaços; não há aprendizado ou troca de golpes.
+Cada criatura tem quatro espaços de golpe. Mudkip equipa Tackle, Water Gun, Mud-Slap e Growl. Squirtle equipa Tackle, Water Gun, Bubble e Tail Whip. Treecko equipa Pound, Leafage, Quick Attack e Leer. Torchic equipa Scratch, Ember, Peck e Growl. A tabela abaixo registra os seis golpes da dupla inicial. [Catálogo canônico dos treze golpes](../assets/moves.json) · [Atributos das quatro espécies](../assets/species.json)
 
 | Golpe | Execução | Tipo / potência | Alcance | Preparação / execução mínima / recuperação | Recarga | PP |
 |---|---|---|---:|---|---:|---:|
@@ -19,7 +19,7 @@ O padrão é manual: WASD/setas movem continuamente, com velocidade diagonal nor
 
 1–4 guardam a direção apontada **ao receber a ordem**, antes do próximo tick de simulação. Não há aproximação automática no manual, nem validação de distância do inimigo para começar: é possível gastar PP atirando no vazio ou numa parede. Preparação consome 1 PP e inicia a mesma recarga da PLE-001. Tackle investe nessa direção; tiros não seguem o adversário nem mudanças posteriores do cursor. Growl mantém seu pulso de atributo com alcance e linha livre no HitFrame, podendo errar se o rival estiver longe.
 
-No autônomo, permanece a ordem pendente da PLE-001: Mudkip alcança distância/linha livre e mira no rival ao começar a preparação. O mouse não controla sua mira. Em ambos os modos, novas ordens durante preparação/execução/recuperação são recusadas. Até a PLE-003.2, o movimento livre ficava bloqueado durante a ação completa; a PLE-003.3 aplica os perfis de movimento descritos ao final deste documento. Movimentos impostos pelo golpe, como a investida, continuam normalmente. Nenhum tempo, PP, recarga ou fórmula de dano foi alterado.
+No autônomo, o personagem se aproxima até alcançar distância e linha livre para executar a ordem pendente e mira no rival ao começar a preparação. Em ambos os modos, novas ordens durante preparação, execução e recuperação são recusadas. A movimentação voluntária segue os multiplicadores por fase descritos ao final deste documento. Movimentos impostos pelo golpe, como a investida, continuam normalmente.
 
 Tab troca o modo imediatamente quando livre e agenda a troca quando existe uma ação ativa, aguardando inclusive a recuperação. Outro Tab cancela apenas a troca agendada. A mudança não altera HP, PP, cooldown, fase ou direção de um golpe comprometido. Ao trocar enquanto ainda se aproximava por uma ordem autônoma não iniciada, essa ordem é descartada (sem PP gasto); evita um disparo surpresa ao entrar no manual. R restaura a batalha e o modo manual. Só existe uma ordem pendente, sem fila ilimitada.
 
@@ -38,7 +38,7 @@ Os estados explícitos da IA incluem espera, movimento, aproximação, reposicio
 
 O problema das bordas vinha da ausência de memória de bloqueio. A direção seguinte voltava ao mesmo objetivo mesmo após deslizar lateralmente. A navegação sonda 18 unidades, acumula bloqueio por 0,18 s e avalia oito saídas com deslocamento e espaço livre a 32 unidades, considerando paredes, obstáculos e o outro corpo. A direção de saída persiste por 0,65 s de movimentação antes de voltar à intenção normal. A navegação local usa os mesmos círculos, limites e colisões do combate.
 
-Limitações: evitação local sem garantia de rota em labirintos ou obstáculos côncavos; o rival ainda pode ser pressionado por posicionamento tático. A arena não tem obstáculos complexos. O equilíbrio é experimental. Os eventos de dano e as partículas continuam independentes.
+A evitação local tem alcance limitado diante de obstáculos côncavos. O rival ainda pode ser pressionado por posicionamento tático. Os eventos de dano e as partículas são independentes. [Dívidas técnicas da v0.2.0](ARCHITECTURE.md#dívidas-técnicas-para-investigação-na-v030)
 
 
 ## VFX — PLE-003.1

@@ -179,7 +179,7 @@ def summarize(study):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path, help="JSON produced by CompareAutonomousMoves --balance")
+    parser.add_argument("input", type=Path, help="Study JSON produced by CompareAutonomousMoves")
     parser.add_argument("output", type=Path, help="New file for consolidated measurements")
     args = parser.parse_args()
     result = summarize(json.loads(args.input.read_text(encoding="utf-8")))

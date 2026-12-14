@@ -1,8 +1,17 @@
 # Arquitetura
 
-## Ensaios de balanceamento — PLE-004.7B
+## Política canônica da v0.2.0 — Creature Expansion
 
-O Lab e o simulador propagam opções explícitas de `BalanceTrial` para cada batalha. A mudança de peso do Agressivo e o desconto de extensão saturada do Estratégico atuam em `BehaviorPreferences` e na utilidade marginal de `MoveUtility`. O modo padrão usa as preferências aprovadas. Scratch experimental usa o catálogo de golpes que o Lab já carrega. A ordem de execução e a atribuição de RNG foram investigadas em cópias temporárias do código de referência. [Integração e evidências](PLE-004.7B_REPORT.md)
+`BehaviorPreferences.For` é a fonte dos pesos dos quatro perfis. O Agressivo usa peso de efeitos 0,80, custo de aproximação 0,65 e custo de exposição 0,30. `MoveUtility` considera integralmente o benefício marginal da renovação saturada (×1,00). Scratch tem alcance de 54 px em `assets/moves.json`. Game, Developer Lab e simulador chegam à mesma política ao instanciar `Battle`. A exportação de simulação mantém o formato 7, com os perfis em `settings`. Os ensaios da PLE-004.7B são reproduzidos com a árvore histórica. [Relatório do marco](MILESTONE-002_REPORT.md) · [Resultados dos ensaios](PLE-004.7B_REPORT.md)
+
+## Dívidas técnicas para investigação na v0.3.0
+
+- **Contato das investidas.** A subdivisão do deslocamento e o limiar de contato podem deixar o atacante fora da tolerância no tick de validação. O caso foi observado com alvo parado nos eixos, inclusive a 54 px, alcance canônico de Scratch.
+- **Resolução simultânea.** Em um tick com dois contatos letais, a ordem de processamento pode determinar o vencedor. O teste controlado de projéteis confirmou a troca do vencedor ao inverter a lista.
+- **Assimetria espacial.** Em confrontos espelhados, posições iniciais, ordem de atualização e atribuição dos sorteios do RNG compartilhado podem mudar os resultados. Os controles históricos mediram a sensibilidade a cada condição.
+- **Limitação da arena.** `Battle` e o ciclo de comandos, contatos e encerramento operam sobre dois combatentes. A integração com o mundo deverá investigar como adaptar o executor para múltiplas entidades.
+
+A consolidação mantém o comportamento observado nesses quatro pontos. [Diagnóstico da PLE-004.7B](PLE-004.7B_REPORT.md) · [Planejamento](ROADMAP.md)
 
 ## Combinações e perfis comportamentais — PLE-004.6C
 

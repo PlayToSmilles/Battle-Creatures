@@ -120,10 +120,10 @@ public sealed class Fighter
 
     public Fighter(string combatantId, SpeciesDefinition species, Vector2 position, Vector2 facing,
         IReadOnlyDictionary<string, MoveDefinition> moves, Dictionary<string, AnimationClip> animations,
-        BehaviorProfile profile = BehaviorProfile.Balanced, BalanceTrial balanceTrial = BalanceTrial.None)
+        BehaviorProfile profile = BehaviorProfile.Balanced)
     {
         CombatantId = combatantId; Species = species; Position = position; Facing = facing; HP = MaxHP;
-        Profile = profile; Preferences = BehaviorPreferences.For(profile, balanceTrial);
+        Profile = profile; Preferences = BehaviorPreferences.For(profile);
         Effects = effects.AsReadOnly();
         Moves = species.MoveIds.Select(id => new MoveSlot(moves[id])).ToArray();
         if (Moves.Length != 4) throw new ArgumentException("Exactly four slots required");

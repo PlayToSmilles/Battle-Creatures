@@ -215,9 +215,7 @@ public sealed class DeveloperLabTests
         Assert.True(GameOptions.Parse(["--developer-lab"]).DeveloperLab);
         Assert.True(GameOptions.Parse(["--movement-review"]).MovementReview);
         Assert.Throws<ArgumentException>(() => GameOptions.Parse(["--developer-lab", "--movement-review"]));
-        Assert.Equal(BalanceTrial.None, GameOptions.Parse(["--developer-lab"]).BalanceTrial);
-        Assert.Equal(BalanceTrial.AggressiveEffects | BalanceTrial.SaturatedRenewal,
-            GameOptions.Parse(["--developer-lab", "--balance-trial", "combined"]).BalanceTrial);
+        Assert.Throws<ArgumentException>(() => GameOptions.Parse(["--developer-lab", "--balance-trial", "aggressive"]));
         Assert.Throws<ArgumentException>(() => GameOptions.Parse(["--balance-trial", "combined"]));
     }
 

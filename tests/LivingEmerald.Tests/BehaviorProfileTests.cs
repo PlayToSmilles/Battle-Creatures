@@ -229,21 +229,21 @@ public sealed class BehaviorProfileTests
     }
 
     [Fact]
-    public void TrialsKeepWeightsScopedToTheConfiguredProfileAndBattle()
+    public void ApprovedWeightsAreCanonicalAndRemainScopedToEachFighterAfterReset()
     {
-        var reference = Duel("0007", "0007", 40, BehaviorProfile.Aggressive, BehaviorProfile.Strategic);
-        var experimental = Duel("0007", "0007", 40, BehaviorProfile.Aggressive, BehaviorProfile.Strategic,
-            trial: BalanceTrial.AggressiveEffects | BalanceTrial.SaturatedRenewal);
-        Assert.Equal(new BehaviorPreferences(.65f, .30f, .65f), reference.Player.Preferences);
-        Assert.Equal(new BehaviorPreferences(.65f, .30f, .80f), experimental.Player.Preferences);
-        Assert.Equal(new BehaviorPreferences(1, .65f, 1.65f), reference.Enemy.Preferences);
-        Assert.Equal(new BehaviorPreferences(1, .65f, 1.65f, .75f), experimental.Enemy.Preferences);
-        experimental.Reset();
-        Assert.Equal(.80f, experimental.Player.Preferences.EffectValue);
-        Assert.Equal(.75f, experimental.Enemy.Preferences.SaturatedRenewalValue);
-        Assert.Equal(reference.Player.Species, experimental.Player.Species);
-        Assert.Equal(reference.Player.Moves.Select(x => x.Definition), experimental.Player.Moves.Select(x => x.Definition));
-        Assert.Throws<InvalidDataException>(() => new SimulationSettings(2, 258, 40, BalanceTrial: (BalanceTrial)4).Validate());
+        var battle = Duel("0007", "0007", 40, BehaviorProfile.Aggressive, BehaviorProfile.Strategic);
+        var aggressive = new BehaviorPreferences(.65f, .30f, .80f);
+        var strategic = new BehaviorPreferences(1, .65f, 1.65f);
+        Assert.Equal(aggressive, battle.Player.Preferences);
+        Assert.Equal(strategic, battle.Enemy.Preferences);
+        battle.Reset();
+        Assert.Equal(aggressive, battle.Player.Preferences);
+        Assert.Equal(strategic, battle.Enemy.Preferences);
+        var other = Duel("0007", "0007", 40, BehaviorProfile.Balanced, BehaviorProfile.Cautious);
+        Assert.Equal(new BehaviorPreferences(1, .65f, 1), other.Player.Preferences);
+        Assert.Equal(new BehaviorPreferences(1.30f, 1.05f, 1), other.Enemy.Preferences);
+        Assert.Equal(battle.Player.Species, other.Player.Species);
+        Assert.Equal(battle.Player.Moves.Select(x => x.Definition), other.Player.Moves.Select(x => x.Definition));
     }
 
     [Theory]
@@ -251,21 +251,22 @@ public sealed class BehaviorProfileTests
     [InlineData(-1, 2)]
     [InlineData(-2, .1f)]
     [InlineData(-2, 2)]
-    public void StrategicTrialDiscountsOnlyUsefulSaturatedExtensions(int stage, float remaining)
+    public void StrategicValuesTheFullMarginalBenefitIncludingSaturatedRenewals(int stage, float remaining)
     {
-        var reference = Duel("0258", "0007", 40, BehaviorProfile.Strategic);
-        var experimental = Duel("0258", "0007", 40, BehaviorProfile.Strategic, trial: BalanceTrial.SaturatedRenewal);
-        foreach (var battle in new[] { reference, experimental })
+        var balanced = Duel("0258", "0007", 40, BehaviorProfile.Balanced);
+        var strategic = Duel("0258", "0007", 40, BehaviorProfile.Strategic);
+        foreach (var battle in new[] { balanced, strategic })
         {
             Only(battle.Enemy, 0);
             if (stage != 0) battle.Enemy.ApplyEffect(AttributeKind.Attack, stage, remaining);
         }
-        float expected = Evaluate(reference, 3).ExpectedEffect;
-        Assert.True(expected > 0);
-        float factor = stage == -2 && remaining > 1 ? .75f : 1;
-        Assert.Equal(expected * factor, Evaluate(experimental, 3).ExpectedEffect, 4);
-        Assert.Equal(reference.Enemy.Effects, experimental.Enemy.Effects);
-        Assert.Equal(reference.Player.Moves[3].Definition, experimental.Player.Moves[3].Definition);
+        var unweighted = Evaluate(balanced, 3);
+        var weighted = Evaluate(strategic, 3);
+        Assert.True(unweighted.ExpectedEffect > 0);
+        Assert.Equal(unweighted.ExpectedEffect, weighted.ExpectedEffect);
+        Assert.Equal(unweighted.Score * 1.65f, weighted.Score, 4);
+        Assert.Equal(balanced.Enemy.Effects, strategic.Enemy.Effects);
+        Assert.Equal(balanced.Player.Moves[3].Definition, strategic.Player.Moves[3].Definition);
     }
 
     [Theory]
@@ -275,7 +276,7 @@ public sealed class BehaviorProfileTests
     [InlineData(58, 58, false, true, false)]
     [InlineData(58, 58, true, true, true)]
     [InlineData(58, 59, false, false, false)]
-    public void ScratchTrialUsesItsNormalDashAndContactRules(float range, float distance, bool diagonal, bool starts, bool hits)
+    public void ScratchCatalogRangeUsesTheNormalDashAndContactRules(float range, float distance, bool diagonal, bool starts, bool hits)
     {
         var moves = Moves();
         Assert.Equal(54, moves["scratch"].Range);
@@ -296,13 +297,13 @@ public sealed class BehaviorProfileTests
     }
 
     [Theory]
-    [InlineData(BalanceTrial.None)]
-    [InlineData(BalanceTrial.AggressiveEffects | BalanceTrial.SaturatedRenewal)]
-    public void MirrorSimulationSwapsProfilesWithParticipantsAndAggregatesRealEffects(BalanceTrial trial)
+    [InlineData(BehaviorProfile.Aggressive, BehaviorProfile.Strategic)]
+    [InlineData(BehaviorProfile.Strategic, BehaviorProfile.Aggressive)]
+    public void MirrorSimulationSwapsProfilesWithParticipantsAndAggregatesRealEffects(BehaviorProfile first, BehaviorProfile second)
     {
         var mirror = BattleSpecies.Enemy();
         var arena = new SimulationArena(new(24, 82, 432, 118), [], 163.2f, 143.1f, 316.8f, 124.2f);
-        var settings = new SimulationSettings(2, 258, 40, BehaviorProfile.Aggressive, BehaviorProfile.Strategic, trial);
+        var settings = new SimulationSettings(2, 258, 40, first, second);
         var sim = new BattleSimulation(settings, arena, Moves(), mirror, mirror);
         var a = sim.Run();
         var b = new BattleSimulation(settings with { FirstProfile = settings.SecondProfile, SecondProfile = settings.FirstProfile },
@@ -319,18 +320,19 @@ public sealed class BehaviorProfileTests
         Assert.Equal(a.Battles[0].SecondHP, b.Battles[1].FirstHP);
         Assert.Equal(a.Combatants[0].Moves, b.Combatants[1].Moves);
         Assert.Equal(a.Combatants[1].Moves, b.Combatants[0].Moves);
-        Assert.Contains(a.Combatants[1].Moves, m => m.MoveId == "tail-whip" && m.EffectsApplied > 0);
+        var strategic = a.Combatants[first == BehaviorProfile.Strategic ? 0 : 1];
+        Assert.Contains(strategic.Moves, m => m.MoveId == "tail-whip" && m.EffectsApplied > 0);
     }
 
     private static Battle Duel(string first, string second, float distance, BehaviorProfile actorProfile = BehaviorProfile.Balanced,
         BehaviorProfile targetProfile = BehaviorProfile.Balanced, Element? targetType = null,
-        PlayerControlMode mode = PlayerControlMode.Autonomous, BalanceTrial trial = BalanceTrial.None)
+        PlayerControlMode mode = PlayerControlMode.Autonomous)
     {
         var a = BattleSpecies.Participant(first);
         var b = BattleSpecies.Participant(second);
         if (targetType is { } element) b.Species = b.Species with { SecondaryElement = element };
         return new Battle(new(new(0, 0, 600, 300)), Moves(), a, b, new(100, 130), new(100 + distance, 130),
-            initialControl: mode, autoSelectPlayer: true, playerProfile: actorProfile, enemyProfile: targetProfile, balanceTrial: trial)
+            initialControl: mode, autoSelectPlayer: true, playerProfile: actorProfile, enemyProfile: targetProfile)
         { CaptureAiDecisions = true };
     }
 
