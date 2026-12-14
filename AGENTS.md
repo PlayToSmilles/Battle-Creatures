@@ -1,11 +1,14 @@
-# Pokémon Living Emerald — regras de desenvolvimento
+# Battle-Creatures — regras de desenvolvimento
+
+Fase vigente: v0.2.0 — Creature Expansion e navegação inicial. O produto é um RPG de mundo aberto com combate em tempo real; a arena é provisória. Nomes LivingEmerald nos projetos/assemblies são legados e não justificam renomeação ampla nesta etapa. Regras permanentes ficam neste arquivo, arquitetura vigente em docs/ARCHITECTURE.md e histórico nos relatórios das etapas.
 
 - O planejamento anterior de port Emerald está cancelado. Usar C#, MonoGame DesktopGL e .NET estável em Windows x64 e Linux x64, com atenção ao Arch Linux. Não usar ROMs, emuladores ou código da engine Emerald.
-- Escopo atual: protótipo Mudkip versus Squirtle. Não implementar exploração, cidades, história, inventário, captura, Pokédex ou evolução antes da revisão.
+- Escopo atual: arena provisória com Mudkip, Squirtle, Treecko e Torchic cadastrados; manter Mudkip versus Squirtle como duelo inicial. As próximas interfaces dependem de autorização conforme o roadmap. Não implementar exploração, cidades, história, inventário, captura, Pokédex ou evolução antes da revisão.
 - PLE-001 foi aprovada. PLE-002 acrescenta controle manual padrão, mira pelo mouse e Tab para alternar ao modo autônomo. Preservar ambos; travar a mira na ordem e adiar a troca de modo até acabar a ação/recuperação, sem restaurar PP/recarga.
 - PLE-001, PLE-002, PLE-003.1 e PLE-003.2 foram aprovadas pelo responsável. A PLE-003.3 recebeu aprovação visual do responsável e abrangeu os multiplicadores de movimento voluntário por fase dos seis golpes. Preservar knockback, hitstop, VFX, sprites/XML, controles, HUD e demais parâmetros de combate.
 - Não realizar commits automaticamente. Não instalar/desinstalar ferramentas globais nem alterar componentes Windows sem nova autorização.
 - Manter combate e IA em `LivingEmerald.Core`, sem dependência de renderização, UI ou mapa experimental. MonoGame fica em `LivingEmerald.Game`.
+- A navegação da aplicação usa uma pilha pequena exclusivamente no Game, independente dos estados de Fighter/Battle. Menu, seleção de personagem pelo catálogo, configurações de áudio/vídeo/consulta de controles e arena são o escopo atual. Preferências pertencem à aplicação; edição usa rascunho e salvamento explícito por Aplicar, fora dos assets e perfis do Lab. Seleção comum altera apenas o jogador da sessão; escolha livre do rival permanece no Lab. Preservar acesso direto e isolamento de preferências dos diagnósticos; não antecipar pausa ou inventário sem autorização.
 - Preferir implementações pequenas e legíveis; compartilhar categorias de golpes e dados. Não criar ECS genérico, plugins, event bus global, DI ou classes por golpe sem necessidade.
 - Preservar oito direções e metadados originais: dimensões, durações, âncoras, offsets e eventos. Espelhar somente direções inexistentes e sem violar assimetrias. Os sprites atuais têm oito direções reais: não espelhar.
 - Manter corpo, VFX e dano separados. Dano somente em contato/impacto, nunca no recebimento da ordem. PP e cooldown devem ser testados.
@@ -34,6 +37,16 @@
 Estas regras são permanentes e se aplicam a todas as etapas futuras do Living Emerald. Preservar as diretrizes anteriores compatíveis. O planejamento deve ser proporcional à complexidade, sem burocratizar alterações simples.
 
 Concentrar a investigação nos componentes relevantes e reaproveitar diagnósticos e validações recentes quando a arquitetura permanecer a mesma. Priorizar testes pertinentes durante a implementação e regressões completas nos marcos de entrega. Registrar o resultado com as evidências mínimas necessárias, mantendo relatórios proporcionais e evitando duplicação entre documentos.
+
+### Responsabilidades e ciclos de vida
+
+- Encapsular estados e evitar mutações indevidas entre sistemas. Estados cobertos pela pilha não são destruídos por perderem o foco.
+- Manter direção clara das dependências e evitar ciclos desnecessários; o Core não depende das telas nem das ferramentas de desenvolvimento.
+- Separar coordenação de execução. A aplicação coordena transições; componentes concretos executam suas responsabilidades, sem concentrar implementações inteiras no coordenador.
+- Definir entrada, saída, atualização, propagação de comandos, desenho e descarte de cada componente. Recursos compartilhados têm proprietário explícito e não são descartados por simples cobertura de tela.
+- Aplicar alterações da pilha em pontos seguros do loop, fora da travessia de entrada/atualização/desenho.
+- Documentar limitações arquiteturais sem antecipar refatorações. Esta atualização não autoriza refatorações fora do escopo.
+- Dimensionar testes ao risco: verificações focadas e regressão dos sistemas afetados durante desenvolvimento; regressão completa nos marcos ou quando o escopo exigir. Não repetir campanhas de balanceamento por alterações de interface/navegação.
 
 ### 1. Investigar antes de implementar
 

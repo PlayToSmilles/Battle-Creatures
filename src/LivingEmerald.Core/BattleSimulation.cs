@@ -3,7 +3,8 @@ using System.Text.Json.Serialization;
 
 namespace LivingEmerald.Core;
 
-public sealed record SimulationSettings(int Battles, int InitialSeed, int LimitSeconds)
+public sealed record SimulationSettings(int Battles, int InitialSeed, int LimitSeconds,
+    BehaviorProfile FirstProfile = BehaviorProfile.Balanced, BehaviorProfile SecondProfile = BehaviorProfile.Balanced)
 {
     public const int MaxBattles = 10_000;
     public const int MaxLimitSeconds = 600;
@@ -14,6 +15,8 @@ public sealed record SimulationSettings(int Battles, int InitialSeed, int LimitS
             throw new InvalidDataException($"Batalhas de 1 a {MaxBattles}.");
         if (LimitSeconds is < 1 or > MaxLimitSeconds)
             throw new InvalidDataException($"Limite de 1 a {MaxLimitSeconds} segundos.");
+        _ = BehaviorPreferences.For(FirstProfile);
+        _ = BehaviorPreferences.For(SecondProfile);
     }
 }
 
@@ -34,13 +37,14 @@ public sealed record SimulatedBattle(int Seed, bool FirstOnLeft, int Ticks, Simu
     public bool ReachedTimeLimit => Winner == SimulationWinner.Draw;
 }
 
-public sealed record SimulatedMove(string MoveId, bool Offensive, int Uses, int Hits, int Misses, long Damage, int ImmuneContacts = 0)
+public sealed record SimulatedMove(string MoveId, bool Offensive, int Uses, int Hits, int Misses, long Damage,
+    int ImmuneContacts = 0, int EffectsApplied = 0)
 {
     public double? HitRate => Offensive && Hits + Misses > 0 ? Hits / (double)(Hits + Misses) : null;
 }
 
 public sealed record SimulationStats(string Id, string Name, int Battles, int Wins, int Losses, int Draws, double? AverageRemainingHP,
-    long DamageDealt, long DamageTaken, SimulatedMove[] Moves)
+    long DamageDealt, long DamageTaken, SimulatedMove[] Moves, int Dodges = 0, int NavigationRecoveries = 0)
 {
     public double? WinRate => Battles > 0 ? Wins / (double)Battles : null;
 }
@@ -53,8 +57,15 @@ public sealed record BattleSimulationResult(SimulationSettings Settings, Simulat
     public int TimeLimits => Battles.Count(b => b.ReachedTimeLimit);
     public double? AverageSeconds => Battles.Length > 0 ? Battles.Average(b => b.Seconds) : null;
     public int UpdatesPerSecond => Battle.UpdatesPerSecond;
-    public int FormatVersion => 4;
+    public int FormatVersion => 7;
 }
+
+public readonly record struct SimulationCombatantSample(string CombatantId, bool Moving, bool Retreating, bool Idle,
+    bool Exposed, int EmptySlots, bool OffensivePpExhausted, AiDecision? Decision);
+
+// Events are a read-only view for the duration of the callback. Samples are ordered by entrant, regardless of side.
+public readonly record struct SimulationSample(int BattleIndex, int Tick, bool Advanced, SimulationCombatantSample First,
+    SimulationCombatantSample Second, IReadOnlyList<CombatEvent> Events);
 
 // Orchestrates independent instances of the production Battle, with no graphics or real-time waits.
 public sealed class BattleSimulation
@@ -85,7 +96,8 @@ public sealed class BattleSimulation
             throw new InvalidDataException("As especies nao cabem nas posicoes iniciais dos dois lados.");
     }
 
-    public BattleSimulationResult Run(CancellationToken cancellation = default, Action<int>? onBattleCompleted = null)
+    public BattleSimulationResult Run(CancellationToken cancellation = default, Action<int>? onBattleCompleted = null,
+        Action<SimulationSample>? observe = null)
     {
         var rows = new List<SimulatedBattle>(settings.Battles);
         var firstStats = new Statistics("first", first.Species.Name);
@@ -96,20 +108,31 @@ public sealed class BattleSimulation
             bool firstOnLeft = i % 2 == 0;
             int seed = unchecked(settings.InitialSeed + i / 2);
             var battle = new Battle(world, moves, firstOnLeft ? first : second, firstOnLeft ? second : first,
-                arena.Left, arena.Right, seed, PlayerControlMode.Autonomous, autoSelectPlayer: true, accuracy: accuracy);
+                arena.Left, arena.Right, seed, PlayerControlMode.Autonomous, autoSelectPlayer: true, accuracy: accuracy,
+                playerProfile: firstOnLeft ? settings.FirstProfile : settings.SecondProfile,
+                enemyProfile: firstOnLeft ? settings.SecondProfile : settings.FirstProfile);
             var leftEvents = new Statistics("", "");
             var rightEvents = new Statistics("", "");
+            var eventView = observe != null ? battle.Events.AsReadOnly() : null;
+            battle.CaptureAiDecisions = observe != null;
             int ticks = 0;
 
             while (!battle.Finished && ticks < settings.LimitSeconds * Battle.UpdatesPerSecond && !cancellation.IsCancellationRequested)
             {
                 battle.Update(Battle.FixedStepSeconds);
                 ticks++;
+                if (observe != null)
+                {
+                    var left = Observe(battle, battle.Player, battle.Enemy);
+                    var right = Observe(battle, battle.Enemy, battle.Player);
+                    observe(new(i, ticks, battle.AdvancedTime > 0, firstOnLeft ? left : right, firstOnLeft ? right : left, eventView!));
+                }
                 foreach (var e in battle.Events)
                 {
-                    if (e.MoveId.Length == 0) continue;
                     bool fromLeft = e.SourceCombatantId == battle.Player.CombatantId;
                     var source = fromLeft ? leftEvents : rightEvents;
+                    if (e.Kind == "dodge") { source.Dodges++; continue; }
+                    if (e.MoveId.Length == 0) continue;
                     var target = fromLeft ? rightEvents : leftEvents;
                     source.Record(e, moves[e.MoveId]);
                     target.DamageTaken += e.HpLost ?? 0;
@@ -120,6 +143,8 @@ public sealed class BattleSimulation
 
             var a = firstOnLeft ? battle.Player : battle.Enemy;
             var b = firstOnLeft ? battle.Enemy : battle.Player;
+            leftEvents.NavigationRecoveries = battle.Player.NavigationRecoveries;
+            rightEvents.NavigationRecoveries = battle.Enemy.NavigationRecoveries;
             var winner = b.Defeated ? SimulationWinner.First : a.Defeated ? SimulationWinner.Second : SimulationWinner.Draw;
             var row = new SimulatedBattle(seed, firstOnLeft, ticks, winner, a.HP, b.HP);
             firstStats.Finish(firstOnLeft ? leftEvents : rightEvents, a.HP, winner is SimulationWinner.First, winner is SimulationWinner.Draw);
@@ -143,6 +168,26 @@ public sealed class BattleSimulation
         }
     }
 
+    private static SimulationCombatantSample Observe(Battle battle, Fighter actor, Fighter opponent)
+    {
+        bool moving = actor.Velocity.LengthSquared() > 1e-6f;
+        bool retreating = moving && actor.Active == null && !actor.IsDodging && actor.PositionPlan.Kind == AiPositionKind.Retreat &&
+            Vector2.Dot(actor.Velocity, actor.Position - opponent.Position) > 0;
+        bool exposed = (opponent.State is BrainState.Preparing or BrainState.Executing) &&
+            opponent.Active is { Definition.Power: > 0 } attack && Battle.InRange(opponent, actor, attack.Definition) &&
+            ElementEffectiveness.Against(attack.Definition.Element, actor.Element, actor.SecondaryElement) > 0 && battle.HasTargetLine(opponent, actor);
+        int empty = 0, offensive = 0, emptyOffensive = 0;
+        foreach (var slot in actor.Moves)
+        {
+            if (slot.PP <= 0) empty++;
+            if (slot.Definition.Power <= 0) continue;
+            offensive++;
+            if (slot.PP <= 0) emptyOffensive++;
+        }
+        return new(actor.CombatantId, moving, !actor.Defeated && retreating, actor.State == BrainState.Idle && !moving, exposed,
+            empty, offensive > 0 && emptyOffensive == offensive, actor.LastAiDecision);
+    }
+
     private static (SpeciesDefinition, Dictionary<string, AnimationClip>) Snapshot(
         (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) entry) =>
         (entry.Species, entry.Animations.ToDictionary(clip => clip.Key, clip => clip.Value with { Ticks = [.. clip.Value.Ticks] }));
@@ -156,6 +201,8 @@ public sealed class BattleSimulation
         private int battles, wins, losses, draws;
         private long remainingHP, damageDealt;
         public long DamageTaken { get; set; }
+        public int Dodges { get; set; }
+        public int NavigationRecoveries { get; set; }
         private readonly Dictionary<string, SimulatedMove> moves = [];
 
         public void Record(CombatEvent e, MoveDefinition definition)
@@ -170,6 +217,7 @@ public sealed class BattleSimulation
                 Hits = tally.Hits + (e.Kind == "hit" ? 1 : 0),
                 Misses = tally.Misses + (e.Kind == "miss" ? 1 : 0),
                 ImmuneContacts = tally.ImmuneContacts + (e.Kind == "hit" && e.Effectiveness == 0 ? 1 : 0),
+                EffectsApplied = tally.EffectsApplied + (e.Kind == "hit" && e.Stat != null ? 1 : 0),
                 Damage = tally.Damage + damage
             };
         }
@@ -196,6 +244,8 @@ public sealed class BattleSimulation
             remainingHP += other.remainingHP;
             damageDealt += other.damageDealt;
             DamageTaken += other.DamageTaken;
+            Dodges += other.Dodges;
+            NavigationRecoveries += other.NavigationRecoveries;
             foreach (var entry in other.moves.Values)
             {
                 var tally = GetMove(entry.MoveId, entry.Offensive);
@@ -203,6 +253,7 @@ public sealed class BattleSimulation
                 {
                     Uses = tally.Uses + entry.Uses, Hits = tally.Hits + entry.Hits, Misses = tally.Misses + entry.Misses,
                     ImmuneContacts = tally.ImmuneContacts + entry.ImmuneContacts,
+                    EffectsApplied = tally.EffectsApplied + entry.EffectsApplied,
                     Damage = tally.Damage + entry.Damage
                 };
             }
@@ -210,6 +261,6 @@ public sealed class BattleSimulation
 
         public SimulationStats Export() => new(id, name, battles, wins, losses, draws,
             battles > 0 ? remainingHP / (double)battles : null, damageDealt, DamageTaken,
-            moves.Values.OrderBy(m => m.MoveId, StringComparer.Ordinal).ToArray());
+            moves.Values.OrderBy(m => m.MoveId, StringComparer.Ordinal).ToArray(), Dodges, NavigationRecoveries);
     }
 }

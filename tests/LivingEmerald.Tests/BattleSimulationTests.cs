@@ -36,6 +36,33 @@ public sealed class BattleSimulationTests
     }
 
     [Fact]
+    public void ReadOnlyObservationsFollowEntrantsWithoutChangingVersionSevenResults()
+    {
+        var runner = Create(2);
+        var lastTick = new int[2];
+        var countedMoves = new int[2];
+        bool observedDecision = false;
+        var result = runner.Run(observe: sample =>
+        {
+            bool swapped = sample.BattleIndex == 1;
+            Assert.Equal(swapped ? "enemy" : "player", sample.First.CombatantId);
+            Assert.Equal(swapped ? "player" : "enemy", sample.Second.CombatantId);
+            Assert.Equal(++lastTick[sample.BattleIndex], sample.Tick);
+            observedDecision |= sample.First.Decision != null || sample.Second.Decision != null;
+            foreach (var e in sample.Events)
+            {
+                if (e.Kind != "prepare") continue;
+                countedMoves[e.SourceCombatantId == sample.First.CombatantId ? 0 : 1]++;
+            }
+        });
+
+        Assert.True(observedDecision);
+        Assert.Equal(result.Battles.Select(battle => battle.Ticks), lastTick);
+        Assert.Equal(result.Combatants.Select(entrant => entrant.Moves.Sum(move => move.Uses)), countedMoves);
+        Assert.Equal(JsonSerializer.Serialize(runner.Run()), JsonSerializer.Serialize(result));
+    }
+
+    [Fact]
     public void ReportsOnlyHpActuallyLostAndRestoresEachBattlesInitialHpAndPp()
     {
         var moves = Moves();
@@ -68,7 +95,10 @@ public sealed class BattleSimulationTests
         var moves = Moves();
         var first = BattleSpecies.Player();
         first.Species = TestSpecies(first.Species, "growl", 160, .1f);
-        var result = new BattleSimulation(new(2, 100, 8), Arena(), moves, first, first).Run();
+        var second = BattleSpecies.Enemy();
+        second.Species = TestSpecies(second.Species, "tackle", 160, .1f);
+        moves["tackle"] = moves["tackle"] with { Power = 20 };
+        var result = new BattleSimulation(new(2, 100, 8), Arena(), moves, first, second).Run();
         Assert.Equal(2, result.TimeLimits);
         Assert.Equal(2, result.Draws);
         Assert.Equal(8, result.AverageSeconds);
@@ -76,22 +106,16 @@ public sealed class BattleSimulationTests
         {
             Assert.Equal(8 * Battle.UpdatesPerSecond, battle.Ticks);
             Assert.Equal(SimulationWinner.Draw, battle.Winner);
-            Assert.Equal(160, battle.FirstHP);
             Assert.Equal(160, battle.SecondHP);
         });
-        Assert.All(result.Combatants, stats =>
-        {
-            var effect = Assert.Single(stats.Moves);
-            Assert.Equal("growl", effect.MoveId);
-            Assert.True(effect.Hits > 0);
-            Assert.False(effect.Offensive);
-            Assert.Null(effect.HitRate);
-            Assert.Equal(0, stats.DamageDealt);
-        });
-        var species = Assert.Single(result.Species);
-        Assert.Equal(4, species.Battles);
-        Assert.Equal(4, species.Draws);
-        Assert.Equal(160, species.AverageRemainingHP);
+        var effect = Assert.Single(result.Combatants[0].Moves);
+        Assert.Equal("growl", effect.MoveId);
+        Assert.True(effect.Hits > 0);
+        Assert.False(effect.Offensive);
+        Assert.Null(effect.HitRate);
+        Assert.Equal(0, result.Combatants[0].DamageDealt);
+        Assert.NotNull(Assert.Single(result.Combatants[1].Moves).HitRate);
+        Assert.Equal(2, result.Species.Single(s => s.Id == second.Species.Id).Draws);
     }
 
     [Fact]
@@ -185,15 +209,19 @@ public sealed class BattleSimulationTests
 
             Click(446, 31);
             Assert.Equal(Route.Apply, Click(350, 150));
-            var visible = lab.Apply((active, catalog, _) => new(new(Arena().Bounds), active,
+            var visible = lab.Apply((active, catalog, _, _) => new(new(Arena().Bounds), active,
                 (catalog!.Species[0], BattleSpecies.Player().Animations), (catalog.Species[1], BattleSpecies.Enemy().Animations),
                 Arena().Left, Arena().Right))!;
             Assert.Equal(171, visible.Player.HP);
             Frame(presses: [Keys.F1]);
             Click(285, 30);
+            Click(225, 77); // Wrap to profile of the second combatant.
+            Click(431, 115); // Strategic.
+            Click(225, 77); // Profile of the first combatant.
+            Click(455, 115); // Aggressive.
             Assert.Equal(Route.RunSimulation, Click(350, 164));
-            lab.StartSimulation((_, active, a, b, accuracy) => new(new(2, 37, 2), Arena(), active,
-                (a, BattleSpecies.Player().Animations), (b, BattleSpecies.Enemy().Animations), accuracy));
+            lab.StartSimulation((settings, active, a, b, accuracy) => new(settings with { Battles = 2, InitialSeed = 37, LimitSeconds = 2 },
+                Arena(), active, (a, BattleSpecies.Player().Animations), (b, BattleSpecies.Enemy().Animations), accuracy));
             string exports = Path.Combine(folder, "exports");
             for (int i = 0; i < 200 && !Directory.Exists(exports); i++)
             {
@@ -204,6 +232,9 @@ public sealed class BattleSimulationTests
 
             using var data = JsonDocument.Parse(File.ReadAllText(Assert.Single(Directory.GetFiles(exports))));
             var report = data.RootElement;
+            Assert.Equal(7, report.GetProperty("formatVersion").GetInt32());
+            Assert.Equal("Aggressive", report.GetProperty("settings").GetProperty("firstProfile").GetString());
+            Assert.Equal("Strategic", report.GetProperty("settings").GetProperty("secondProfile").GetString());
             Assert.Equal(171, report.GetProperty("first").GetProperty("species").GetProperty("maxHP").GetInt32());
             Assert.Equal(211, report.GetProperty("moves").EnumerateArray()
                 .Single(m => m.GetProperty("id").GetString() == "water-gun").GetProperty("projectileSpeed").GetInt32());

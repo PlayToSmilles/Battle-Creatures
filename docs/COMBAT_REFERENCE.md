@@ -1,5 +1,36 @@
 # Referência de combate — Pokémon e Battle-Creatures
 
+## Espécies canônicas do protótipo — PLE-004.4
+
+Os quatro registros usam valores diretos experimentais de combate, aprovados para a etapa; não são atributos oficiais calculados por nível. O catálogo único species.json mantém playerId 0258 e enemyId 0007. Os parâmetros dos treze golpes e os dois registros anteriores não mudaram.
+
+| Espécie | Tipo | HP / ATK / DEF / SPA / SDF / Speed / raio | Golpes na ordem dos slots |
+|---|---|---|---|
+| Treecko 0252 | Grass | 100 / 55 / 48 / 72 / 58 / 56 / 8 | Pound, Leafage, Quick Attack, Leer |
+| Torchic 0255 | Fire | 100 / 65 / 50 / 76 / 55 / 46 / 8 | Scratch, Ember, Peck, Growl |
+
+Speed continua em pixels lógicos/s; raio é físico e independente do tamanho gráfico. Leafage continua Physical, apesar de Treecko ter SpecialAttack maior; Ember continua Special. A escolha de Grass/Fire não acrescenta características das evoluções ou habilidades passivas. Seleção livre de ambos os participantes é uma ferramenta do Developer Lab. A futura seleção do jogador comum escolherá apenas seu personagem, com adversário padrão nesta fase. [Validação da integração](PLE-004.4_REPORT.md).
+
+## Expansão PLE-004.3 — referência moderna e adaptações aprovadas
+
+Desde a PLE-004.3 o catálogo possui treze golpes, mantendo os seis da v0.1.0. A tabela abaixo adota os valores modernos descritos nas fontes, compatíveis com a categoria por golpe escolhida pelo projeto; não representa aprendizado por nível. Leafage foi introduzido na geração VII e é parte da seleção moderna de Treecko, não de Emerald.
+
+| Golpe / fonte | Tipo / categoria moderna | Potência / PP de referência | Adaptação aprovada |
+|---|---|---|---|
+| [Pound](https://pokemondb.net/move/pound) | Normal / Physical | 40 / 35 | Investida compartilhada; parâmetros espaciais de Tackle. |
+| [Leafage](https://pokemondb.net/move/leafage) | Grass / Physical | 40 / 40 | Um projétil físico, sem colisões/dano das partículas decorativas. |
+| [Quick Attack](https://pokemondb.net/move/quick-attack) | Normal / Physical | 40 / 30 | Potência experimental **30**, preparo/recuperação menores; não há prioridade de turno. |
+| [Leer](https://pokemondb.net/move/leer) | Normal / Status | — / 30 | Defense -1/7 s, alcance e linha livre no HitFrame; só um adversário nesta simulação. |
+| [Scratch](https://pokemondb.net/move/scratch) | Normal / Physical | 40 / 35 | Investida compartilhada, apresentação de garras. |
+| [Ember](https://pokemondb.net/move/ember) | Fire / Special | 40 / 25 | Projétil especial; a queimadura original de 10% está explicitamente omitida nesta versão provisória. |
+| [Peck](https://pokemondb.net/move/peck) | Flying / Physical | 35 / 35 | Investida compartilhada e contato frontal. |
+
+Fontes consultadas em 12/12/2026; PP são básicos. São usados os conceitos modernos, com referência de catálogo da geração IX, sem transportar regras de outros formatos como Z-Moves ou batalhas triplas. As páginas registram precisão 100 para esses golpes; no tempo real continuam valendo mira, trajetória, alcance, obstáculos e os mecanismos existentes de Accuracy, sem um sorteio adicional após contato. Os demais parâmetros experimentais e suas justificativas estão no [relatório PLE-004.3](PLE-004.3_REPORT.md).
+
+Growl é reutilizado pela definição existente. Novos golpes não cadastram Treecko/Torchic no species.json nem alteram seus futuros atributos. Os testes/diagnósticos usam cópias experimentais isoladas dos valores neutros existentes. Leafage consulta Attack/Defense no impacto, mesmo usando Shoot; Ember consulta SpecialAttack/SpecialDefense. Não inferir categoria de dano pelo estilo visual ou pelo conjunto sonoro.
+
+MoveDefinition acrescenta `presentation.visualStyle` e `presentation.soundSet`, transportados em CombatEvent sem interpretação pelo Core. O Game valida as referências e exige renderer de projétil existente, evitando tiros invisíveis. O estilo pode ser reutilizado por outro ID sem novo código. Exportação do simulador passa ao contrato 5 pela inclusão destes metadados; fórmula, ações, RNG e hashes históricos do combate permanecem preservados.
+
 Referência de pesquisa da PLE-003.6A, consultada em **11/12/2026**. Separa fatos dos jogos originais, comportamento atual do protótipo e recomendações ainda sujeitas à aprovação. Não autoriza importar código, copiar a engine Emerald ou implementar regras futuras. Os resultados medidos no Core estão no [diagnóstico](PLE-003.6A_REPORT.md).
 
 ## 1. Três conceitos independentes
@@ -16,7 +47,7 @@ Desde a PLE-003.6B, `MoveDefinition.Element` define tipo, `DamageCategory` defin
 
 **Implementado na PLE-003.6B:** categoria de dano explícita e validada, independente da execução. Status não causa dano direto. A fonte dos atributos e dos multiplicadores permanece no Core. Não inferir categoria por aparência, animação ou trajetória; documentar a geração escolhida para cada definição.
 
-## 2. Os seis golpes: Emerald e diferenças posteriores
+## 2. Os seis golpes da v0.1.0: Emerald e diferenças posteriores
 
 Valores de PP abaixo são os básicos, sem aumentos. Precisão se refere ao teste probabilístico original, não a uma garantia de colisão no tempo real. A tabela usa os registros de [battle_moves.h, revisão fixa 6794a61d](https://github.com/pret/pokeemerald/blob/6794a61d4d2d1efdc5a8002bd0fd05ac2a06f516/src/data/battle_moves.h), confrontados com as páginas individuais.
 

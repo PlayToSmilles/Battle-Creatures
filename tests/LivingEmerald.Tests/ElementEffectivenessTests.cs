@@ -180,7 +180,7 @@ public sealed class ElementEffectivenessTests
         var canonical = SpeciesData.Load(source, moves);
         Assert.All(canonical.Species, entry =>
         {
-            Assert.Equal(Element.Water, entry.Element);
+            Assert.Equal(entry.Id switch { "0252" => Element.Grass, "0255" => Element.Fire, _ => Element.Water }, entry.Element);
             Assert.Null(entry.SecondaryElement);
         });
         using var stream = new MemoryStream();
@@ -208,7 +208,7 @@ public sealed class ElementEffectivenessTests
     }
 
     [Fact]
-    public void SimulatedBattlesUseDualTypesAndCountImmuneContactsAsHits()
+    public void SimulatedBattlesUseDualTypesAndSkipMovesAgainstImmuneTargets()
     {
         var first = BattleSpecies.Player();
         var second = BattleSpecies.Enemy();
@@ -217,14 +217,10 @@ public sealed class ElementEffectivenessTests
             (second.Species with { Speed = .1f, SecondaryElement = Element.Flying, MoveIds = ["growl", "growl", "growl", "growl"] },
                 second.Animations)).Run();
         Assert.Equal(Element.Flying, result.Second.Species.SecondaryElement);
-        var mud = Assert.Single(result.Combatants[0].Moves);
-        Assert.Equal("mud-slap", mud.MoveId);
-        Assert.True(mud.ImmuneContacts > 0);
-        Assert.Equal(mud.Hits, mud.ImmuneContacts);
-        Assert.Equal(mud.ImmuneContacts, Assert.Single(result.Species.Single(s => s.Id == first.Species.Id).Moves).ImmuneContacts);
-        Assert.Equal(0, mud.Damage);
+        Assert.Empty(result.Combatants[0].Moves);
+        Assert.Empty(result.Species.Single(s => s.Id == first.Species.Id).Moves);
+        Assert.Equal(6, result.TimeLimits);
         Assert.Equal(0, result.Combatants[1].DamageTaken);
-        Assert.Equal(mud.Hits / (double)(mud.Hits + mud.Misses), mud.HitRate);
     }
 
     private static Battle Create(Element attack = Element.Water, Element? attack2 = null,

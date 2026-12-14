@@ -2,7 +2,7 @@
   "origin": "Original procedural synthesis; no sampled or commercial game audio",
   "generator": "scripts/Generate-ProvisionalSfx.ps1",
   "format": "WAV PCM signed 16-bit little-endian, mono, 44100 Hz",
-  "revision": 1,
+  "revision": 2,
   "files": [
     {
       "path": "assets/audio/sfx/defeat.wav",
@@ -93,6 +93,55 @@
       "sha256": "355F27CD8404EFDB30C1D0C6A2DDF52E4F990029856A2DADFED956294EC67A53",
       "seconds": 0.32,
       "peak": 0.58652,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/leaves/impact.wav",
+      "sha256": "8D8810A6B69126DE95CC9D1BF593FF73AED6962C155BD2D2345EA9BB7FE1E565",
+      "seconds": 0.18,
+      "peak": 0.77997,
+      "rms": 0.15445
+    },
+    {
+      "path": "assets/audio/sfx/leaves/launch.wav",
+      "sha256": "DF6C87C85D6D3AE57EAD7EE9CBB685F9E8157FCEAF00ADB52C6B23328632E27C",
+      "seconds": 0.24,
+      "peak": 0.63965,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/embers/impact.wav",
+      "sha256": "A21FF2EC4ABF43648F19505A9E43B930FBFEF202FF2FBC05595B23F134CF4F4B",
+      "seconds": 0.2,
+      "peak": 0.77997,
+      "rms": 0.14306
+    },
+    {
+      "path": "assets/audio/sfx/embers/launch.wav",
+      "sha256": "F2E9467E6A4C728C6489B9E5C30DCCB827731116C99773A942B9E48118C0AEAE",
+      "seconds": 0.28,
+      "peak": 0.50452,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/claws/impact.wav",
+      "sha256": "75C202E8C2DB42B401D720B92442487F963BC1CEB7852EAAA232387425808FC5",
+      "seconds": 0.18,
+      "peak": 0.77997,
+      "rms": 0.14758
+    },
+    {
+      "path": "assets/audio/sfx/claws/launch.wav",
+      "sha256": "4B9A01506BE5E7DDCAF68D9922CE34667792FA0402105C05BF1CAE9B07E9B255",
+      "seconds": 0.16,
+      "peak": 0.70242,
+      "rms": 0.16
+    },
+    {
+      "path": "assets/audio/sfx/glare/launch.wav",
+      "sha256": "11EDD3FFF21E4C91EC1849A5D7A9CBB4C2B4C694299C126B6320E2B18EB030C1",
+      "seconds": 0.3,
+      "peak": 0.38965,
       "rms": 0.16
     }
   ]

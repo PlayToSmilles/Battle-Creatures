@@ -23,6 +23,10 @@
       "preparation": 0,
       "execution": 0,
       "recovery": 0.5
+    },
+    "presentation": {
+      "visualStyle": "rush",
+      "soundSet": "impact"
     }
   },
   {
@@ -51,6 +55,10 @@
       "preparation": 0.5,
       "execution": 0.35,
       "recovery": 1
+    },
+    "presentation": {
+      "visualStyle": "water-stream",
+      "soundSet": "water"
     }
   },
   {
@@ -83,6 +91,10 @@
       "preparation": 0.6,
       "execution": 0.5,
       "recovery": 1
+    },
+    "presentation": {
+      "visualStyle": "mud",
+      "soundSet": "mud"
     }
   },
   {
@@ -113,6 +125,10 @@
       "preparation": 1,
       "execution": 1,
       "recovery": 1
+    },
+    "presentation": {
+      "visualStyle": "voice",
+      "soundSet": "voice"
     }
   },
   {
@@ -145,6 +161,10 @@
       "preparation": 0.5,
       "execution": 0.35,
       "recovery": 1
+    },
+    "presentation": {
+      "visualStyle": "bubbles",
+      "soundSet": "bubbles"
     }
   },
   {
@@ -175,6 +195,228 @@
       "preparation": 0.75,
       "execution": 0.5,
       "recovery": 1
+    },
+    "presentation": {
+      "visualStyle": "tail",
+      "soundSet": "tail"
+    }
+  },
+  {
+    "id": "pound",
+    "name": "Pound",
+    "element": "Normal",
+    "power": 40,
+    "range": 54,
+    "windup": 0.36,
+    "execution": 0.46,
+    "recovery": 0.4,
+    "cooldown": 2.2,
+    "pp": 35,
+    "category": "PhysicalDash",
+    "damageCategory": "Physical",
+    "animation": "Attack",
+    "impact": {
+      "knockback": 12,
+      "hitstopMs": 50,
+      "flashMs": 100,
+      "shake": 1.5
+    },
+    "movement": {
+      "preparation": 0,
+      "execution": 0,
+      "recovery": 0.5
+    },
+    "presentation": {
+      "visualStyle": "rush",
+      "soundSet": "impact"
+    }
+  },
+  {
+    "id": "leafage",
+    "name": "Leafage",
+    "element": "Grass",
+    "power": 40,
+    "range": 148,
+    "windup": 0.44,
+    "execution": 0.56,
+    "recovery": 0.32,
+    "cooldown": 2.6,
+    "pp": 40,
+    "category": "Projectile",
+    "damageCategory": "Physical",
+    "animation": "Shoot",
+    "projectileSpeed": 150,
+    "projectileRadius": 3,
+    "impact": {
+      "knockback": 5,
+      "hitstopMs": 17,
+      "flashMs": 80,
+      "shake": 0.5
+    },
+    "movement": {
+      "preparation": 0.5,
+      "execution": 0.35,
+      "recovery": 1
+    },
+    "presentation": {
+      "visualStyle": "leaves",
+      "soundSet": "leaves"
+    }
+  },
+  {
+    "id": "quick-attack",
+    "name": "Quick Attack",
+    "element": "Normal",
+    "power": 30,
+    "range": 54,
+    "windup": 0.18,
+    "execution": 0.46,
+    "recovery": 0.2,
+    "cooldown": 1.6,
+    "pp": 30,
+    "category": "PhysicalDash",
+    "damageCategory": "Physical",
+    "animation": "Attack",
+    "impact": {
+      "knockback": 9,
+      "hitstopMs": 33,
+      "flashMs": 90,
+      "shake": 1
+    },
+    "movement": {
+      "preparation": 0,
+      "execution": 0,
+      "recovery": 0.75
+    },
+    "presentation": {
+      "visualStyle": "rush",
+      "soundSet": "impact"
+    }
+  },
+  {
+    "id": "leer",
+    "name": "Leer",
+    "element": "Normal",
+    "power": 0,
+    "range": 90,
+    "windup": 0.3,
+    "execution": 0.55,
+    "recovery": 0.3,
+    "cooldown": 5,
+    "pp": 30,
+    "category": "Attribute",
+    "damageCategory": "Status",
+    "animation": "Charge",
+    "debuff": "Defense",
+    "debuffDuration": 7,
+    "stageDelta": -1,
+    "debuffChance": 100,
+    "impact": {
+      "knockback": 0,
+      "hitstopMs": 0,
+      "flashMs": 0,
+      "shake": 0
+    },
+    "movement": {
+      "preparation": 1,
+      "execution": 1,
+      "recovery": 1
+    },
+    "presentation": {
+      "visualStyle": "glare",
+      "soundSet": "glare"
+    }
+  },
+  {
+    "id": "scratch",
+    "name": "Scratch",
+    "element": "Normal",
+    "power": 40,
+    "range": 54,
+    "windup": 0.3,
+    "execution": 0.46,
+    "recovery": 0.32,
+    "cooldown": 2.0,
+    "pp": 35,
+    "category": "PhysicalDash",
+    "damageCategory": "Physical",
+    "animation": "Attack",
+    "impact": {
+      "knockback": 10,
+      "hitstopMs": 33,
+      "flashMs": 90,
+      "shake": 1
+    },
+    "movement": {
+      "preparation": 0,
+      "execution": 0,
+      "recovery": 0.5
+    },
+    "presentation": {
+      "visualStyle": "claws",
+      "soundSet": "claws"
+    }
+  },
+  {
+    "id": "ember",
+    "name": "Ember",
+    "element": "Fire",
+    "power": 40,
+    "range": 148,
+    "windup": 0.44,
+    "execution": 0.56,
+    "recovery": 0.32,
+    "cooldown": 2.6,
+    "pp": 25,
+    "category": "Projectile",
+    "damageCategory": "Special",
+    "animation": "Shoot",
+    "projectileSpeed": 150,
+    "projectileRadius": 3,
+    "impact": {
+      "knockback": 5,
+      "hitstopMs": 17,
+      "flashMs": 80,
+      "shake": 0.5
+    },
+    "movement": {
+      "preparation": 0.5,
+      "execution": 0.35,
+      "recovery": 1
+    },
+    "presentation": {
+      "visualStyle": "embers",
+      "soundSet": "embers"
+    }
+  },
+  {
+    "id": "peck",
+    "name": "Peck",
+    "element": "Flying",
+    "power": 35,
+    "range": 50,
+    "windup": 0.28,
+    "execution": 0.46,
+    "recovery": 0.32,
+    "cooldown": 2.2,
+    "pp": 35,
+    "category": "PhysicalDash",
+    "damageCategory": "Physical",
+    "animation": "Attack",
+    "impact": {
+      "knockback": 9,
+      "hitstopMs": 33,
+      "flashMs": 90,
+      "shake": 1
+    },
+    "movement": {
+      "preparation": 0,
+      "execution": 0,
+      "recovery": 0.5
+    },
+    "presentation": {
+      "visualStyle": "peck",
+      "soundSet": "contact"
     }
   }
 ]

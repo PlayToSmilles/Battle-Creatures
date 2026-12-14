@@ -1,6 +1,7 @@
 param(
     [string]$OutputDirectory = (Join-Path $PSScriptRoot '../assets/audio/sfx'),
-    [switch]$OverwriteExisting
+    [switch]$OverwriteExisting,
+    [switch]$ExpansionOnly
 )
 $ErrorActionPreference = 'Stop'
 # Deliberate offline tool. Never invoked by the build or the game.
@@ -26,8 +27,10 @@ public static class ProvisionalSfx
     {
         string[] names = { "tackle/launch", "tackle/impact", "water-gun/launch", "water-gun/impact",
             "mud-slap/launch", "mud-slap/impact", "bubble/launch", "bubble/impact",
-            "growl/launch", "tail-whip/launch", "dodge", "hit", "defeat" };
-        double[] lengths = { .16, .21, .32, .24, .28, .24, .40, .18, .55, .14, .13, .10, .62 };
+            "growl/launch", "tail-whip/launch", "dodge", "hit", "defeat",
+            "leaves/launch", "leaves/impact", "embers/launch", "embers/impact", "claws/launch", "claws/impact", "glare/launch" };
+        double[] lengths = { .16, .21, .32, .24, .28, .24, .40, .18, .55, .14, .13, .10, .62,
+            .24, .18, .28, .20, .16, .18, .30 };
         var result = new Dictionary<string, byte[]>();
         for (int sound = 0; sound < names.Length; sound++)
         {
@@ -58,7 +61,14 @@ public static class ProvisionalSfx
                     case 9: value = high * Math.Pow(Math.Sin(Math.PI * u), 2) + .12 * Sweep(t, duration, 1800, 300); break;
                     case 10: value = low * Math.Sin(Math.PI * u) + .08 * Sweep(t, duration, 440, 180); break;
                     case 11: value = high * Math.Exp(-t * 65) + .65 * Sweep(t, duration, 180, 65) * Math.Exp(-t * 45); break;
-                    default: value = (Triangle(380 * t - 180 * t * t) * .7 + Sine(190 * t - 90 * t * t) * .3) * (1 - u); break;
+                    case 12: value = (Triangle(380 * t - 180 * t * t) * .7 + Sine(190 * t - 90 * t * t) * .3) * (1 - u); break;
+                    case 13: value = high * (.4 + .6 * Math.Pow(Sine(t * 12), 2)) * Math.Sin(Math.PI * u) + .12 * Sweep(t, duration, 1600, 250); break;
+                    case 14: value = high * Math.Exp(-t * 18) + .2 * Triangle(110 * t) * Math.Exp(-t * 20); break;
+                    case 15: value = low * (1 - u) + .45 * Triangle(90 * t + 80 * t * t) * Math.Sin(Math.PI * u); break;
+                    case 16: value = smooth * Math.Exp(-t * 23) + .2 * Sine(170 * t) * Math.Exp(-t * 32); break;
+                    case 17: value = high * Math.Sin(Math.PI * u) * (.6 + .4 * Sine(t * 24)) + .15 * Sweep(t, duration, 2200, 700); break;
+                    case 18: value = high * Math.Exp(-t * 16) + .25 * Sweep(t, duration, 500, 90) * Math.Exp(-t * 18); break;
+                    default: value = (Sine(740 * t - 250 * t * t) + .35 * Sine(1110 * t - 375 * t * t)) * Math.Sin(Math.PI * u); break;
                 }
                 double fade = Math.Min(1, t / .005) * Math.Min(1, (duration - t - 1d / Rate) / .012);
                 samples[i] = value * Math.Max(0, fade);
@@ -89,6 +99,7 @@ public static class ProvisionalSfx
 }
 $root = [IO.Path]::GetFullPath($OutputDirectory)
 foreach ($sound in [ProvisionalSfx]::Generate().GetEnumerator()) {
+    if ($ExpansionOnly -and $sound.Key -notmatch '^(leaves|embers|claws|glare)/') { continue }
     $path = Join-Path $root $sound.Key
     if ((Test-Path -LiteralPath $path) -and -not $OverwriteExisting) {
         Write-Output "Preservado: $($sound.Key)"

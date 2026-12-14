@@ -9,17 +9,27 @@ internal sealed class CombatAudio(string assets, Func<Stream, SoundEffect>? load
     public const int MaxVoices = 4;
     private static readonly Dictionary<(string Kind, string Move), string> routes = new()
     {
-        [("execute", "tackle")] = "tackle/launch.wav",
-        [("launch", "water-gun")] = "water-gun/launch.wav",
-        [("launch", "mud-slap")] = "mud-slap/launch.wav",
-        [("launch", "bubble")] = "bubble/launch.wav",
-        [("wave", "growl")] = "growl/launch.wav",
-        [("wave", "tail-whip")] = "tail-whip/launch.wav",
-        [("hit", "tackle")] = "tackle/impact.wav",
-        [("hit", "water-gun")] = "water-gun/impact.wav",
-        [("hit", "mud-slap")] = "mud-slap/impact.wav",
-        [("hit", "bubble")] = "bubble/impact.wav"
+        [("execute", "impact")] = "tackle/launch.wav",
+        [("launch", "water")] = "water-gun/launch.wav",
+        [("launch", "mud")] = "mud-slap/launch.wav",
+        [("launch", "bubbles")] = "bubble/launch.wav",
+        [("wave", "voice")] = "growl/launch.wav",
+        [("wave", "tail")] = "tail-whip/launch.wav",
+        [("hit", "impact")] = "tackle/impact.wav",
+        [("hit", "water")] = "water-gun/impact.wav",
+        [("hit", "mud")] = "mud-slap/impact.wav",
+        [("hit", "bubbles")] = "bubble/impact.wav",
+        [("launch", "leaves")] = "leaves/launch.wav",
+        [("hit", "leaves")] = "leaves/impact.wav",
+        [("launch", "embers")] = "embers/launch.wav",
+        [("hit", "embers")] = "embers/impact.wav",
+        [("execute", "claws")] = "claws/launch.wav",
+        [("hit", "claws")] = "claws/impact.wav",
+        [("wave", "glare")] = "glare/launch.wav",
+        [("execute", "contact")] = "tackle/launch.wav",
+        [("hit", "contact")] = "hit.wav"
     };
+    internal static bool Supports(string set) => set == "silent" || routes.Keys.Any(key => key.Move == set);
     public static IEnumerable<string> Paths => routes.Values.Concat(["dodge.wav", "hit.wav", "defeat.wav"]).Distinct();
     private readonly Dictionary<string, SoundEffect?> clips = [];
     private readonly List<SoundEffectInstance> voices = [];
@@ -56,7 +66,8 @@ internal sealed class CombatAudio(string assets, Func<Stream, SoundEffect>? load
         if (e.Kind == "dodge") return "dodge.wav";
         if (e.Kind == "finish") return "defeat.wav";
         if (e.Kind == "hit" && !(e.HpLost > 0)) return null;
-        return routes.TryGetValue((e.Kind, e.MoveId), out var path) ? path :
+        if (e.Presentation?.SoundSet == "silent") return null;
+        return routes.TryGetValue((e.Kind, e.Presentation?.SoundSet ?? ""), out var path) ? path :
             e.Kind == "hit" && e.HpLost > 0 ? "hit.wav" : null;
     }
 

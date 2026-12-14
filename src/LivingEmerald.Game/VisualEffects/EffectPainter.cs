@@ -5,6 +5,10 @@ namespace LivingEmerald.Game.VisualEffects;
 
 internal sealed class EffectPainter(PixelCanvas p)
 {
+    private static readonly HashSet<string> styles = ["rush", "water-stream", "mud", "bubbles", "voice", "tail", "leaves", "embers", "claws", "peck", "glare"];
+    private static readonly HashSet<string> projectileStyles = ["water-stream", "mud", "bubbles", "leaves", "embers"];
+    internal static bool Supports(string style, LivingEmerald.Core.MoveCategory category) =>
+        styles.Contains(style) && (category != LivingEmerald.Core.MoveCategory.Projectile || projectileStyles.Contains(style));
     private static Color Water => new(85, 164, 218);
     private static Color Foam => new(209, 249, 246);
     private static Color Mud => new(134, 91, 57);
@@ -14,10 +18,10 @@ internal sealed class EffectPainter(PixelCanvas p)
     private void Dot(V v, int size, Color c) => p.Rect((int)MathF.Round(v.X), (int)MathF.Round(v.Y), size, size, c);
     private void Line(V a, V b, Color c, int thickness = 1) => p.Line(a.X, a.Y, b.X, b.Y, c, thickness);
 
-    public void Shot(string move, V point, V direction, float age, float radius)
+    public void Shot(string style, V point, V direction, float age, float radius)
     {
         var side = new V(-direction.Y, direction.X);
-        if (move == "water-gun")
+        if (style == "water-stream")
         {
             float length = Math.Min(18, age * 150 + 2);
             var tail = point - direction * length;
@@ -32,7 +36,7 @@ internal sealed class EffectPainter(PixelCanvas p)
                 Dot(point - direction * behind + side * offset, 1 + i % 2, i % 2 == 0 ? Water : Foam);
             }
         }
-        else if (move == "bubble")
+        else if (style == "bubbles")
         {
             Bubble(point + side * MathF.Sin(age * 9) * .7f, radius - 1, 1);
             for (int i = 0; i < 2; i++)
@@ -42,7 +46,7 @@ internal sealed class EffectPainter(PixelCanvas p)
                 Bubble(point - direction * behind + side * (MathF.Sin(age * 10 + i * 2) * 3), 2 + i % 2, .8f);
             }
         }
-        else if (move == "mud-slap")
+        else if (style == "mud")
         {
             Dot(point - new V(3, 2), 6, new(91, 65, 47));
             p.Rect((int)point.X - 2, (int)point.Y - 3, 4, 5, Mud);
@@ -51,6 +55,29 @@ internal sealed class EffectPainter(PixelCanvas p)
             for (int i = 1; i <= 3; i++)
                 if (age * 115 > i * 4) Dot(point - direction * (i * 4) + side * MathF.Sin(age * 22 + i) * 3, i == 1 ? 2 : 1, i % 2 == 0 ? Sand : Mud);
         }
+        else if (style == "leaves")
+        {
+            Leaf(point, MathF.Atan2(direction.Y, direction.X) + MathF.Sin(age * 16) * .4f, new(154, 221, 92));
+            for (int i = 1; i <= 3; i++)
+                if (age * 150 > i * 4)
+                    Leaf(point - direction * (i * 4) + side * MathF.Sin(age * 19 + i) * 3, age * 9 + i, new(69, 155, 73));
+        }
+        else if (style == "embers")
+        {
+            p.Ellipse(point.X, point.Y, 3, 2, new(224, 87, 49));
+            p.Ellipse(point.X + direction.X, point.Y + direction.Y, 2, 1, new(255, 216, 115));
+            for (int i = 1; i <= 4; i++)
+                if (age * 150 > i * 3) Dot(point - direction * (i * 3) + side * MathF.Sin(age * 23 + i) * 2, 1, new(244, 143, 62));
+        }
+        else throw new InvalidDataException("No projectile renderer for style: " + style);
+    }
+    private void Leaf(V at, float angle, Color color)
+    {
+        var axis = new V(MathF.Cos(angle), MathF.Sin(angle));
+        var side = new V(-axis.Y, axis.X);
+        Line(at - axis * 3, at + axis * 3, color, 2);
+        Line(at - side * 2, at + axis * 2, color);
+        Line(at - axis * 2, at + axis * 2, new(207, 238, 128));
     }
     private void Bubble(V point, float r, float alpha)
     {
@@ -125,13 +152,55 @@ internal sealed class EffectPainter(PixelCanvas p)
             p.Arc(point.X, point.Y, 6, sweep - .7f, sweep + .15f, Alpha(new(218, 174, 140), fade), .8f);
             return;
         }
+        if (e.Kind == "glare")
+        {
+            var side = new V(-e.Direction.Y, e.Direction.X);
+            var front = point + e.Direction * (t * 12);
+            for (int i = -1; i <= 1; i += 2)
+            {
+                var eye = front + side * (i * 4);
+                Line(eye - e.Direction * 2, eye + e.Direction * (4 + t * 6), Alpha(new(239, 180, 124), fade));
+                Dot(eye, 2, Alpha(new(255, 229, 164), fade));
+            }
+            return;
+        }
         if (e.Kind == "muzzle")
         {
-            var color = e.MoveId == "mud-slap" ? Sand : Foam;
+            var color = e.Style == "mud" ? Sand : e.Style == "leaves" ? new Color(154, 221, 92) :
+                e.Style == "embers" ? new Color(255, 183, 91) : Foam;
             Line(point - new V(-e.Direction.Y, e.Direction.X) * (2 + t), point + new V(-e.Direction.Y, e.Direction.X) * (2 + t), Alpha(color, fade));
             return;
         }
-        if (e.MoveId == "bubble")
+        if (e.Style is "leaves" or "embers")
+        {
+            for (int i = 0; i < 6; i++)
+            {
+                float a = i * MathF.Tau / 6 + e.Seed * .2f;
+                var particle = point + new V(MathF.Cos(a), MathF.Sin(a)) * (2 + t * 12);
+                if (e.Style == "leaves") Leaf(particle, a + t * 3, Alpha(new(117, 194, 83), fade));
+                else Dot(particle + new V(0, -t * 4), i % 2 + 1, Alpha(i % 2 == 0 ? new(255, 214, 115) : new(231, 101, 51), fade));
+            }
+            return;
+        }
+        if (e.Style is "claws" or "peck")
+        {
+            var axis = e.Direction == V.Zero ? V.UnitX : e.Direction;
+            var side = new V(-axis.Y, axis.X);
+            if (e.Style == "claws")
+                for (int i = -1; i <= 1; i++)
+                {
+                    var at = point + side * i * 4;
+                    Line(at - axis * (5 + t * 3) - side * 2, at + axis * 4 + side * 2, Alpha(Foam, fade));
+                }
+            else
+            {
+                var tip = point + axis * (4 + t * 5);
+                Line(point - axis * 4 + side * 3, tip, Alpha(new(252, 224, 167), fade));
+                Line(point - axis * 4 - side * 3, tip, Alpha(Foam, fade));
+            }
+            return;
+        }
+        if (e.Style == "bubbles")
         {
             float r = e.Kind == "fade" ? 5 * fade : 5 + t * 6;
             for (int i = 0; i < 4; i++)
@@ -140,7 +209,7 @@ internal sealed class EffectPainter(PixelCanvas p)
             { float a = i * MathF.PI / 2 + .5f; Bubble(point + new V(MathF.Cos(a), MathF.Sin(a)) * (4 + t * 7), 1, fade); }
             return;
         }
-        if (e.MoveId == "tackle")
+        if (e.Style == "rush")
         {
             for (int i = 0; i < 6; i++)
             {
@@ -149,7 +218,7 @@ internal sealed class EffectPainter(PixelCanvas p)
             }
             return;
         }
-        bool mud = e.MoveId == "mud-slap";
+        bool mud = e.Style == "mud";
         int count = e.Kind == "fade" ? 5 : 9;
         for (int i = 0; i < count; i++)
         {

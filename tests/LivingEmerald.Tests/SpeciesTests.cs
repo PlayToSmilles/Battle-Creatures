@@ -42,7 +42,7 @@ public sealed class SpeciesTests
     [InlineData(6)]
     public void InvalidSpeciesOrReferencesAreRejected(int variation)
     {
-        var good = BattleSpecies.Catalog;
+        var good = BattleSpecies.HistoricalCatalog;
         var species = good.Species[0];
         var invalid = variation switch
         {
@@ -64,7 +64,7 @@ public sealed class SpeciesTests
     [InlineData("0007", "0258")]
     public void CombatantsKeepIndependentSlotsPositionDamageAndFeedback(string playerId, string enemyId)
     {
-        var battle = CreateBattle(Moves(), BattleSpecies.Catalog with { PlayerId = playerId, EnemyId = enemyId });
+        var battle = CreateBattle(Moves(), BattleSpecies.HistoricalCatalog with { PlayerId = playerId, EnemyId = enemyId });
         var player = battle.Player;
         var enemy = battle.Enemy;
         Assert.Equal((playerId, enemyId), (player.SpeciesId, enemy.SpeciesId));
@@ -104,7 +104,7 @@ public sealed class SpeciesTests
 
     [Fact] public void CollisionUsesEachCombatantsConfiguredRadius()
     {
-        var canonical = BattleSpecies.Catalog;
+        var canonical = BattleSpecies.HistoricalCatalog;
         var catalog = canonical with { Species = canonical.Species.SetItem(0, canonical.Species[0] with { Radius = 16 }) };
         var battle = CreateBattle(Moves(), catalog);
         battle.World.MoveFighter(battle.Player, battle.Enemy, Vector2.UnitX, 100, 1);
@@ -115,7 +115,7 @@ public sealed class SpeciesTests
 
     [Fact] public void MirroredSpeciesStillGiveOnlyTheRivalAutomaticOrders()
     {
-        var catalog = BattleSpecies.Catalog with { EnemyId = BattleSpecies.Catalog.PlayerId };
+        var catalog = BattleSpecies.HistoricalCatalog with { EnemyId = BattleSpecies.HistoricalCatalog.PlayerId };
         var battle = CreateBattle(Moves(), catalog);
         for (int frame = 0; frame < 400; frame++) battle.Update(Dt);
         Assert.Contains(battle.Events, e => e.Kind == "prepare" && e.SourceCombatantId == battle.Enemy.CombatantId);
@@ -157,11 +157,49 @@ public sealed class SpeciesTests
         lab.Click(350, 115);
         lab.Frame("0");
         Assert.Equal(Route.Apply, lab.Click(350, 150));
-        Assert.Null(lab.Panel.Apply((_, _, _) => throw new InvalidOperationException("Invalid draft reached the battle factory.")));
+        Assert.Null(lab.Panel.Apply((_, _, _, _) => throw new InvalidOperationException("Invalid draft reached the battle factory.")));
         Assert.True(lab.Panel.IsOpen);
         lab.Click(400, 163); // Restore all.
         var restored = lab.Apply();
         Assert.Equal(("0258", "0007"), (restored.Player.SpeciesId, restored.Enemy.SpeciesId));
+    }
+
+    [Fact] public void DuelProfilesApplyIndependentlyAndStayOutOfSpeciesFiles()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), $"living-emerald-behavior-{Guid.NewGuid():N}");
+        try
+        {
+            var files = new DeveloperLabFiles(folder);
+            var lab = new Lab(files);
+            lab.OpenSpecies();
+            lab.Click(456, 77); lab.Click(456, 77); // Duelo.
+            lab.Click(456, 91); // Rival.
+            lab.Click(454, 115); // Same species as player.
+            lab.Click(456, 91); lab.Click(454, 115); // Aggressive player.
+            lab.Click(456, 91); lab.Click(432, 115); // Strategic rival by wrapping left.
+            lab.Click(280, 177); // Save only the existing species draft.
+            var battle = lab.Apply();
+            Assert.Equal(battle.Player.SpeciesId, battle.Enemy.SpeciesId);
+            Assert.Equal(BehaviorProfile.Aggressive, battle.Player.Profile);
+            Assert.Equal(BehaviorProfile.Strategic, battle.Enemy.Profile);
+
+            var reopened = new Lab(files);
+            reopened.OpenSpecies();
+            reopened.Click(400, 177);
+            var loaded = reopened.Apply();
+            Assert.Equal(loaded.Player.SpeciesId, loaded.Enemy.SpeciesId);
+            Assert.Equal(BehaviorProfile.Balanced, loaded.Player.Profile);
+            Assert.Equal(BehaviorProfile.Balanced, loaded.Enemy.Profile);
+
+            lab.OpenSpecies();
+            lab.Click(400, 177); // Loading species does not replace the current profile draft.
+            var retained = lab.Apply();
+            Assert.Equal(BehaviorProfile.Strategic, retained.Enemy.Profile);
+            lab.OpenSpecies();
+            lab.Click(400, 163); // Restore all.
+            Assert.Equal(BehaviorProfile.Balanced, lab.Apply().Enemy.Profile);
+        }
+        finally { if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true); }
     }
 
     [Fact] public void SpeciesProfileAndExportRetainTheRosterAndRejectEditedResourcePaths()
@@ -170,7 +208,7 @@ public sealed class SpeciesTests
         try
         {
             var files = new DeveloperLabFiles(directory.FullName);
-            var catalog = BattleSpecies.Catalog with { PlayerId = "0007", EnemyId = "0007" };
+            var catalog = BattleSpecies.HistoricalCatalog with { PlayerId = "0007", EnemyId = "0007" };
             files.SaveSpecies(catalog, Moves());
             var exported = files.ExportSpecies(catalog, Moves());
             Assert.Equal("0007", SpeciesData.Load(exported, Moves()).PlayerId);
@@ -237,17 +275,18 @@ public sealed class SpeciesTests
         finally { directory.Delete(recursive: true); }
     }
 
-    private static Battle CreateBattle(Dictionary<string, MoveDefinition> moves, SpeciesCatalog catalog)
+    private static Battle CreateBattle(Dictionary<string, MoveDefinition> moves, SpeciesCatalog catalog,
+        (BehaviorProfile Player, BehaviorProfile Enemy) profiles = default)
     {
         (SpeciesDefinition, Dictionary<string, AnimationClip>) Participant(string id) =>
             (catalog.Species.First(s => s.Id == id), BattleSpecies.Participant(id).Animations);
         return new(new(new(0, 0, 640, 320)), moves, Participant(catalog.PlayerId), Participant(catalog.EnemyId),
-            new(200, 150), new(250, 150));
+            new(200, 150), new(250, 150), playerProfile: profiles.Player, enemyProfile: profiles.Enemy);
     }
 
     private sealed class Lab(DeveloperLabFiles? files = null)
     {
-        public DeveloperLabPanel Panel { get; } = new(Moves(), files, BattleSpecies.Catalog);
+        public DeveloperLabPanel Panel { get; } = new(Moves(), files, BattleSpecies.HistoricalCatalog);
 
         public Route Frame(string text = "", Keys[]? presses = null, int x = 0, int y = 0, bool down = false) =>
             Panel.RouteInput(new Rectangle(0, 0, 480, 270), new Vector2(x, y),
@@ -269,7 +308,7 @@ public sealed class SpeciesTests
         public Battle Apply()
         {
             Assert.Equal(Route.Apply, Click(350, 150));
-            return Assert.IsType<Battle>(Panel.Apply((moves, species, _) => CreateBattle(moves, species!)));
+            return Assert.IsType<Battle>(Panel.Apply((moves, species, _, profiles) => CreateBattle(moves, species!, profiles)));
         }
     }
 }

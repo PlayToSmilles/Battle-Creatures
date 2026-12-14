@@ -7,6 +7,7 @@ namespace LivingEmerald.Tests;
 
 public sealed class EffectsTests
 {
+    private static readonly Dictionary<string, MoveDefinition> catalog = MoveData.Load(Path.Combine(BattleSpecies.Assets, "moves.json"));
     [Theory]
     [InlineData("water-gun")] [InlineData("bubble")] [InlineData("mud-slap")]
     public void LaunchProducesOnlyMuzzleEffectWithOriginalMoveIdentity(string move)
@@ -22,7 +23,7 @@ public sealed class EffectsTests
     public void AttributeWavesDoNotInventSuccessfulDebuffs(string move, string kind)
     {
         var state = new EffectTimeline();
-        state.Add(new("wave", Vector2.Zero, Element.Normal, MoveId: move), Vector2.One, Vector2.Zero);
+        state.Add(new("wave", Vector2.Zero, Element.Normal, MoveId: move, Presentation: catalog[move].Presentation), Vector2.One, Vector2.Zero);
         Assert.Equal(kind, Assert.Single(state.Bursts).Kind);
         state.Add(new("miss", Vector2.Zero, Element.Normal, MoveId: move, Outcome: "range"), Vector2.Zero, Vector2.Zero);
         Assert.DoesNotContain(state.Bursts, e => e.Kind == "stat");
@@ -44,11 +45,11 @@ public sealed class EffectsTests
     [Fact] public void EffectsExpireAndResetClearsMarksAndBursts()
     {
         var state = new EffectTimeline();
-        state.Add(new("hit", new(20, 20), Element.Ground, "-4", "mud-slap", Outcome: "pokemon"), Vector2.Zero, new(20, 12));
+        state.Add(new("hit", new(20, 20), Element.Ground, "-4", "mud-slap", Outcome: "pokemon", Presentation: catalog["mud-slap"].Presentation), Vector2.Zero, new(20, 12));
         Assert.Single(state.Marks); Assert.Equal(2, state.Bursts.Count);
         state.Update(.7f); Assert.Empty(state.Bursts); Assert.Single(state.Marks);
         state.Update(1.2f); Assert.Empty(state.Marks);
-        state.Add(new("hit", Vector2.Zero, Element.Ground, MoveId: "mud-slap"), Vector2.Zero, Vector2.Zero);
+        state.Add(new("hit", Vector2.Zero, Element.Ground, MoveId: "mud-slap", Presentation: catalog["mud-slap"].Presentation), Vector2.Zero, Vector2.Zero);
         state.Clear(); Assert.Empty(state.Bursts); Assert.Empty(state.Marks);
     }
     [Fact] public void ParticleAndGroundMarkCapacityIsBounded()
@@ -56,7 +57,7 @@ public sealed class EffectsTests
         var state = new EffectTimeline();
         for (int i = 0; i < 600; i++)
         {
-            state.Add(new("hit", new(i, 0), Element.Ground, MoveId: "mud-slap"), Vector2.Zero, Vector2.Zero);
+            state.Add(new("hit", new(i, 0), Element.Ground, MoveId: "mud-slap", Presentation: catalog["mud-slap"].Presentation), Vector2.Zero, Vector2.Zero);
             state.Dust(new(i, 0), Vector2.UnitX);
         }
         Assert.Equal(EffectTimeline.MaxBursts, state.Bursts.Count); Assert.Equal(EffectTimeline.MaxMarks, state.Marks.Count);
@@ -89,9 +90,9 @@ public sealed class EffectsTests
         Assert.Same(launch.Shot, impact.Shot); Assert.Equal("pokemon", impact.Outcome);
         Assert.Equal(b.Enemy.MaxHP - 5, b.Enemy.HP);
         var state = new EffectTimeline();
-        state.Add(impact with { Kind = "miss", MoveId = "mud-slap", Outcome = "expired" }, Vector2.Zero, Vector2.Zero);
+        state.Add(impact with { Kind = "miss", MoveId = "mud-slap", Presentation = catalog["mud-slap"].Presentation, Outcome = "expired" }, Vector2.Zero, Vector2.Zero);
         Assert.Equal("fade", Assert.Single(state.Bursts).Kind); Assert.Empty(state.Marks);
-        state.Add(impact with { Kind = "miss", MoveId = "mud-slap", Outcome = "obstacle" }, Vector2.Zero, Vector2.Zero);
+        state.Add(impact with { Kind = "miss", MoveId = "mud-slap", Presentation = catalog["mud-slap"].Presentation, Outcome = "obstacle" }, Vector2.Zero, Vector2.Zero);
         Assert.Single(state.Marks); Assert.Contains(state.Bursts, e => e.Kind == "impact");
     }
 }

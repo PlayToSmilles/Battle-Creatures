@@ -1,6 +1,6 @@
 # Combate do protótipo
 
-Mudkip: Tackle, Water Gun, Mud-Slap, Growl. Squirtle: Tackle, Water Gun, Bubble, Tail Whip. Ambos têm quatro espaços; não há aprendizado ou troca de golpes.
+Cada criatura tem quatro espaços de golpe. Mudkip equipa Tackle, Water Gun, Mud-Slap e Growl. Squirtle equipa Tackle, Water Gun, Bubble e Tail Whip. Treecko equipa Pound, Leafage, Quick Attack e Leer. Torchic equipa Scratch, Ember, Peck e Growl. A tabela abaixo registra os seis golpes da dupla inicial. [Catálogo canônico dos treze golpes](../assets/moves.json) · [Atributos das quatro espécies](../assets/species.json)
 
 | Golpe | Execução | Tipo / potência | Alcance | Preparação / execução mínima / recuperação | Recarga | PP |
 |---|---|---|---:|---|---:|---:|
@@ -19,7 +19,7 @@ O padrão é manual: WASD/setas movem continuamente, com velocidade diagonal nor
 
 1–4 guardam a direção apontada **ao receber a ordem**, antes do próximo tick de simulação. Não há aproximação automática no manual, nem validação de distância do inimigo para começar: é possível gastar PP atirando no vazio ou numa parede. Preparação consome 1 PP e inicia a mesma recarga da PLE-001. Tackle investe nessa direção; tiros não seguem o adversário nem mudanças posteriores do cursor. Growl mantém seu pulso de atributo com alcance e linha livre no HitFrame, podendo errar se o rival estiver longe.
 
-No autônomo, permanece a ordem pendente da PLE-001: Mudkip alcança distância/linha livre e mira no rival ao começar a preparação. O mouse não controla sua mira. Em ambos os modos, novas ordens durante preparação/execução/recuperação são recusadas. Até a PLE-003.2, o movimento livre ficava bloqueado durante a ação completa; a PLE-003.3 aplica os perfis de movimento descritos ao final deste documento. Movimentos impostos pelo golpe, como a investida, continuam normalmente. Nenhum tempo, PP, recarga ou fórmula de dano foi alterado.
+No autônomo, o personagem se aproxima até alcançar distância e linha livre para executar a ordem pendente e mira no rival ao começar a preparação. Em ambos os modos, novas ordens durante preparação, execução e recuperação são recusadas. A movimentação voluntária segue os multiplicadores por fase descritos ao final deste documento. Movimentos impostos pelo golpe, como a investida, continuam normalmente.
 
 Tab troca o modo imediatamente quando livre e agenda a troca quando existe uma ação ativa, aguardando inclusive a recuperação. Outro Tab cancela apenas a troca agendada. A mudança não altera HP, PP, cooldown, fase ou direção de um golpe comprometido. Ao trocar enquanto ainda se aproximava por uma ordem autônoma não iniciada, essa ordem é descartada (sem PP gasto); evita um disparo surpresa ao entrar no manual. R restaura a batalha e o modo manual. Só existe uma ordem pendente, sem fila ilimitada.
 
@@ -34,11 +34,11 @@ Simplificações deliberadas:
 - Charge pode ser interrompida pela transição de preparação para execução; os quadros exibidos mantêm suas durações. Hurt pode interromper repouso/movimento; uma ação comprometida continua até a recuperação, salvo derrota.
 - Atingir zero HP encerra o combate; projéteis restantes são descartados. Não há cura, captura ou save. R recria as entidades e zera todas as condições da batalha.
 
-IA: estados explícitos de espera, movimento, aproximação, reposicionamento, preparação, execução, recuperação, esquiva e derrota. No modo autônomo, sem ordens, Mudkip orbita/mantém distância e não ataca. Squirtle escolhe entre golpes disponíveis em intervalos de 1,05–1,70 s, independentemente do modo de Mudkip. Reação a tiros já visíveis ocorre no máximo a cada 0,32 s e com 38% de chance; esquiva dura 0,28 s. Não consulta decisões futuras do treinador nem recebe invulnerabilidade.
+Os estados explícitos da IA incluem espera, movimento, aproximação, reposicionamento, preparação, execução, recuperação, esquiva e derrota. Na arena, o rival avalia a utilidade dos golpes em intervalos de 1,05–1,70 s quando está livre. Em modo autônomo, o jogador continua dando as ordens, e o combatente se move sozinho. A defesa avalia projéteis visíveis e investidas comprometidas a cada 0,32 s. Quando uma passada comum é insuficiente e há uma direção viável, a IA tem 38% de chance de usar a mesma esquiva de Espaço, com 22 px, duração de 0,16 s e recarga de 0,8 s. O simulador usa as mesmas políticas dos dois lados. [Critérios de posicionamento e defesa](PLE-004.6B_REPORT.md)
 
-O problema das bordas vinha da ausência de memória de bloqueio: a direção seguinte voltava ao mesmo objetivo mesmo após deslizar lateralmente. A navegação agora sonda 18 unidades, acumula bloqueio por 0,18 s e avalia oito saídas com deslocamento e espaço livre a 32 unidades, considerando paredes, obstáculos e o outro corpo. A direção de saída persiste por 0,65 s de movimentação antes de voltar à intenção normal. Os mesmos círculos, limites e colisões continuam valendo. Não há pathfinding global nem alteração nas escolhas/tempos dos golpes do Squirtle.
+O problema das bordas vinha da ausência de memória de bloqueio. A direção seguinte voltava ao mesmo objetivo mesmo após deslizar lateralmente. A navegação sonda 18 unidades, acumula bloqueio por 0,18 s e avalia oito saídas com deslocamento e espaço livre a 32 unidades, considerando paredes, obstáculos e o outro corpo. A direção de saída persiste por 0,65 s de movimentação antes de voltar à intenção normal. A navegação local usa os mesmos círculos, limites e colisões do combate.
 
-Limitações: evitação local sem garantia de rota em labirintos ou obstáculos côncavos; o rival ainda pode ser pressionado por posicionamento tático. A arena não tem obstáculos complexos. O equilíbrio é experimental. Os eventos de dano e as partículas continuam independentes.
+A evitação local tem alcance limitado diante de obstáculos côncavos. O rival ainda pode ser pressionado por posicionamento tático. Os eventos de dano e as partículas são independentes. [Dívidas técnicas da v0.2.0](ARCHITECTURE.md#dívidas-técnicas-para-investigação-na-v030)
 
 
 ## VFX — PLE-003.1
@@ -86,7 +86,7 @@ Dados em `movement.preparation/execution/recovery` no mesmo moves.json; valores 
 
 Durante uma ação, estado e Aim permanecem comprometidos e Facing não é atualizado pelo deslocamento voluntário. O mouse pode apontar a próxima ordem sem redirecionar a atual. Não há Walk substituindo preparação/execução/recuperação: Charge e o clip do golpe continuam, e a recuperação conserva a pose Idle anterior (ou Hurt já existente). Após Active terminar, o próximo deslocamento livre volta a orientar o corpo e a usar velocidade normal. O primeiro update que recebe a ordem continua dedicado a iniciá-la; o movimento comprometido começa no update seguinte, como permite a quantização a 60 Hz.
 
-A IA reutiliza a mesma aproximação distante/órbita de manutenção de espaço e a navegação local anteriores, agora também para translação durante ações permitidas. Não escolhe outro golpe nem inicia esquiva durante compromisso. O viés de velocidade de órbita já existente (0,78) é preservado antes do fator de fase; ambos os atores/modos recebem o mesmo fator na geometria. Pausas naturais da intenção autônoma continuam possíveis.
+A PLE-003.3 aplicava o movimento por fase às intenções de aproximação e órbita daquele período. Na PLE-004.6B, a intenção de posicionamento escolhida antes da ação pode continuar até expirar. Ambos os modos usam a velocidade efetiva e o multiplicador da fase. A escolha de golpe e a defesa aguardam o fim do compromisso.
 
 Investida e impulso recebido usam a integração física anterior, sem multiplicador voluntário. A componente de entrada oposta ao knockback continua limitada. Hitstop retorna antes de qualquer movimento e congela fases/animações; a retomada usa o perfil da fase preservada. Dano, impacto, PP, recarga, alcance, velocidade e área de tiros não foram alterados. Mover-se pode mudar naturalmente se ataques posteriores acertam, sem alterar sua fórmula.
 

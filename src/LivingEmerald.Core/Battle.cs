@@ -6,15 +6,19 @@ public sealed class Battle
 {
     public const int UpdatesPerSecond = 60;
     public const float FixedStepSeconds = 1f / UpdatesPerSecond;
+    internal const float DashSpeed = 230;
+    internal const float DashContactTolerance = 1.5f;
     private readonly Dictionary<string, MoveDefinition> definitions;
     private readonly (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) player, enemy;
     private readonly Vector2 playerStart, enemyStart;
     private readonly int seed;
     private readonly PlayerControlMode initialControl;
     private readonly bool autoSelectPlayer;
+    private readonly BehaviorProfile playerProfile, enemyProfile;
     private Vector2 manualMovement;
     private Vector2? manualAim, manualOrderAim;
     private Random random;
+    private bool captureAiDecisions;
     public WorldGeometry World { get; }
     public ProjectileAccuracySettings Accuracy { get; }
     public Fighter Player { get; private set; } = null!;
@@ -32,29 +36,45 @@ public sealed class Battle
     public float HitstopRemaining { get; private set; }
     public float AdvancedTime { get; private set; }
     public bool PausedThisUpdate { get; private set; }
-    public bool CanManualDodge => ControlMode == PlayerControlMode.Manual && !Finished &&
-        HitstopRemaining <= 1e-6f && Player.Active == null && Player.PendingSlot == null &&
-        !Player.IsManualDodging && Player.KnockbackRemaining <= 0 && Player.ManualDodgeCooldown <= 0;
+    public bool CaptureAiDecisions
+    {
+        get => captureAiDecisions;
+        set
+        {
+            if (captureAiDecisions && !value)
+            {
+                Player.LastAiDecision = Enemy.LastAiDecision = null;
+                Player.LastAiPosition = Enemy.LastAiPosition = null;
+            }
+            captureAiDecisions = value;
+        }
+    }
+    public bool CanManualDodge => ControlMode == PlayerControlMode.Manual && CanDodge(Player, autonomous: false);
+    internal bool CanDodge(Fighter actor, bool autonomous) => !Finished && HitstopRemaining <= 1e-6f &&
+        actor.Active == null && !actor.IsDodging && actor.KnockbackRemaining <= 0 && actor.DodgeCooldown <= 0 &&
+        (actor.PendingSlot == null || autonomous && actor.AutomaticOrder);
 
     public Battle(WorldGeometry world, Dictionary<string, MoveDefinition> moves,
         (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) player,
         (SpeciesDefinition Species, Dictionary<string, AnimationClip> Animations) enemy,
         Vector2 playerPosition, Vector2 enemyPosition, int randomSeed = 258,
         PlayerControlMode initialControl = PlayerControlMode.Manual, bool impactPhysicsEnabled = true, bool autoSelectPlayer = false,
-        ProjectileAccuracySettings? accuracy = null)
+        ProjectileAccuracySettings? accuracy = null, BehaviorProfile playerProfile = BehaviorProfile.Balanced,
+        BehaviorProfile enemyProfile = BehaviorProfile.Balanced)
     {
         World = world; definitions = moves; this.player = player; this.enemy = enemy;
         playerStart = playerPosition; enemyStart = enemyPosition; seed = randomSeed;
         this.initialControl = initialControl; ImpactPhysicsEnabled = impactPhysicsEnabled;
         this.autoSelectPlayer = autoSelectPlayer;
+        this.playerProfile = playerProfile; this.enemyProfile = enemyProfile;
         Accuracy = (accuracy ?? ProjectileAccuracySettings.Default).Validate();
         random = new Random(seed); Reset();
     }
 
     public void Reset()
     {
-        Player = new("player", player.Species, playerStart, Vector2.UnitX, definitions, player.Animations);
-        Enemy = new("enemy", enemy.Species, enemyStart, -Vector2.UnitX, definitions, enemy.Animations);
+        Player = new("player", player.Species, playerStart, Vector2.UnitX, definitions, player.Animations, playerProfile);
+        Enemy = new("enemy", enemy.Species, enemyStart, -Vector2.UnitX, definitions, enemy.Animations, enemyProfile);
         Time = 0; Hits = 0; Misses = 0; Projectiles.Clear(); Events.Clear(); random = new(seed);
         ControlMode = initialControl; PendingControlMode = null; manualMovement = Vector2.Zero;
         manualAim = null; manualOrderAim = null;
@@ -67,12 +87,29 @@ public sealed class Battle
     {
         if (!CanManualDodge) return false;
         var direction = manualMovement != Vector2.Zero ? manualMovement : WorldGeometry.NormalizeMovement(Player.Facing);
-        if (direction == Vector2.Zero) return false;
-        Player.BeginManualDodge(direction);
-        Events.Add(new("dodge", Player.Position, Element.Normal, SourceId: Player.SpeciesId,
-            Direction: direction, SourceCombatantId: Player.CombatantId));
+        if (!TryDodge(Player, direction, autonomous: false)) return false;
         Message = "Esquiva!";
         return true;
+    }
+
+    internal bool TryDodge(Fighter actor, Vector2 direction, bool autonomous)
+    {
+        if (direction == Vector2.Zero || !CanDodge(actor, autonomous)) return false;
+        actor.PendingSlot = null; actor.AutomaticOrder = false;
+        actor.BeginDodge(direction);
+        Events.Add(new("dodge", actor.Position, Element.Normal, SourceId: actor.SpeciesId,
+            Direction: direction, SourceCombatantId: actor.CombatantId));
+        return true;
+    }
+
+    internal void AdvanceDodge(Fighter actor, Fighter other, float dt)
+    {
+        // Clip the last update to the remaining duration; never carry unused distance past a wall.
+        float step = Math.Min(dt, actor.DodgeRemaining);
+        World.MoveFighter(actor, other, actor.DodgeDirection, ManualDodgeSettings.Speed * (step / dt), dt);
+        actor.Facing = actor.DodgeDirection;
+        actor.DodgeRemaining = Math.Max(0, actor.DodgeRemaining - dt);
+        if (actor.DodgeRemaining < 1e-6f) { actor.DodgeRemaining = 0; actor.State = BrainState.Idle; }
     }
     public void SetManualAim(Vector2 direction)
     {
@@ -94,7 +131,8 @@ public sealed class Battle
     private void ChangeControl(PlayerControlMode mode)
     {
         ControlMode = mode; PendingControlMode = null;
-        Player.PendingSlot = null; Player.DodgeTime = 0; Player.EscapeTime = 0; Player.BlockedTime = 0;
+        Player.PendingSlot = null; Player.AutomaticOrder = false; Player.EscapeTime = 0; Player.BlockedTime = 0;
+        Player.PositionPlan = default; Player.PositionUntil = Player.DefendUntil = 0; Player.LastAiPosition = null;
         manualOrderAim = null;
         Player.Velocity = Vector2.Zero;
         if (!Player.Defeated) Player.State = BrainState.Idle;
@@ -108,17 +146,7 @@ public sealed class Battle
         if (Player.Defeated) return;
         if (Player.IsManualDodging)
         {
-            // Clip the last update to the remaining duration; never carry unused distance past a wall.
-            float step = Math.Min(dt, Player.ManualDodgeRemaining);
-            World.MoveFighter(Player, Enemy, Player.ManualDodgeDirection,
-                ManualDodgeSettings.Distance / ManualDodgeSettings.Duration * (step / dt), dt);
-            Player.Facing = Player.ManualDodgeDirection;
-            Player.ManualDodgeRemaining = Math.Max(0, Player.ManualDodgeRemaining - dt);
-            if (Player.ManualDodgeRemaining < 1e-6f)
-            {
-                Player.ManualDodgeRemaining = 0;
-                Player.State = BrainState.Idle;
-            }
+            AdvanceDodge(Player, Enemy, dt);
             return;
         }
         if (Player.Active != null)
@@ -143,7 +171,8 @@ public sealed class Battle
             return false;
         }
         // Exactly one pending order, replaceable before preparation; never an unlimited queue.
-        Player.PendingSlot = slot;
+        Player.PendingSlot = slot; Player.AutomaticOrder = false;
+        Player.PositionUntil = 0;
         manualOrderAim = ControlMode == PlayerControlMode.Manual
             ? manualAim ?? (manualMovement != Vector2.Zero ? manualMovement : Player.Facing) : null;
         Message = "Ordem recebida: " + Player.Moves[slot].Definition.Name;
@@ -151,6 +180,8 @@ public sealed class Battle
     }
 
     public static bool InRange(Fighter a, Fighter b, MoveDefinition move) => Vector2.Distance(a.Position, b.Position) <= move.Range;
+    internal bool HasTargetLine(Fighter actor, Fighter target) => HasTargetLine(actor.Position, target.Position);
+    internal bool HasTargetLine(Vector2 from, Vector2 to) => World.ClearLine(from, to, 3);
 
     public void Update(float dt)
     {
@@ -160,7 +191,7 @@ public sealed class Battle
         AdvancedTime = dt;
         Time += dt;
         Player.Tick(dt, Events); Enemy.Tick(dt, Events);
-        if (Finished) { Player.CancelManualDodge(); Enemy.CancelManualDodge(); Projectiles.Clear(); return; }
+        if (Finished) { Player.CancelDodge(); Enemy.CancelDodge(); Projectiles.Clear(); return; }
         if (ControlMode == PlayerControlMode.Manual) UpdateManual(dt);
         else AutonomousController.Think(this, Player, Enemy, enemy: false, autoSelectPlayer, dt, random);
         AutonomousController.Think(this, Enemy, Player, enemy: true, autoSelect: true, dt, random);
@@ -171,7 +202,7 @@ public sealed class Battle
         if (PendingControlMode is { } mode && Player.Active == null && !Player.IsManualDodging) ChangeControl(mode);
         if (Finished)
         {
-            Player.CancelManualDodge(); Enemy.CancelManualDodge();
+            Player.CancelDodge(); Enemy.CancelDodge();
             Player.ClearPush(); Enemy.ClearPush(); Projectiles.Clear();
             Message = Enemy.Defeated ? "Vitoria! R para uma nova batalha." : "Derrota. R para tentar novamente.";
             Events.Add(new("finish", (Enemy.Defeated ? Enemy : Player).Position, Element.Normal, Message));
@@ -182,9 +213,10 @@ public sealed class Battle
     {
         if (actor.PendingSlot is not int index || actor.Active != null || actor.IsManualDodging) return;
         var slot = actor.Moves[index];
-        if (!slot.Available) { actor.PendingSlot = null; return; }
-        if (directedAim == null && (!InRange(actor, target, slot.Definition) || !World.ClearLine(actor.Position, target.Position, 3))) return;
-        actor.PendingSlot = null; actor.Active = slot; actor.PhaseTime = 0;
+        if (!slot.Available) { actor.PendingSlot = null; actor.AutomaticOrder = false; return; }
+        if (directedAim == null && (!InRange(actor, target, slot.Definition) || !HasTargetLine(actor, target))) return;
+        actor.PendingSlot = null; actor.AutomaticOrder = false;
+        actor.Active = slot; actor.PhaseTime = 0;
         actor.State = BrainState.Preparing;
         actor.IntendedAim = WorldGeometry.NormalizeMovement(directedAim ?? target.Position - actor.Position);
         actor.Aim = actor.IntendedAim;
@@ -198,7 +230,7 @@ public sealed class Battle
         actor.Released = false; actor.Contacted = false;
         actor.Velocity = Vector2.Zero; slot.PP--; slot.Cooldown = slot.Definition.Cooldown;
         Events.Add(new("prepare", actor.Position, slot.Definition.Element, slot.Definition.Name,
-            slot.Definition.Id, actor.SpeciesId, actor.Aim, SourceCombatantId: actor.CombatantId));
+            slot.Definition.Id, actor.SpeciesId, actor.Aim, SourceCombatantId: actor.CombatantId, Presentation: slot.Definition.Presentation));
     }
 
     private void UpdateAction(Fighter actor, Fighter target, float dt)
@@ -213,18 +245,18 @@ public sealed class Battle
                 actor.State = BrainState.Executing; actor.PhaseTime = 0;
                 if (move.Category == MoveCategory.PhysicalDash)
                     Events.Add(new("execute", actor.Position, move.Element, MoveId: move.Id,
-                        SourceId: actor.SpeciesId, Direction: actor.Aim, SourceCombatantId: actor.CombatantId));
+                        SourceId: actor.SpeciesId, Direction: actor.Aim, SourceCombatantId: actor.CombatantId, Presentation: move.Presentation));
                 // Aim remains the visible direction chosen at preparation; no homing.
             }
             return;
         }
         if (actor.State == BrainState.Recovering)
         {
-            if (actor.PhaseTime >= move.Recovery) { actor.Active = null; actor.State = BrainState.Idle; actor.PhaseTime = 0; }
+            if (actor.PhaseTime >= move.Recovery) { actor.Active = null; actor.State = BrainState.Idle; actor.PhaseTime = 0; actor.PositionUntil = 0; }
             return;
         }
         var clip = actor.Animations[move.Animation];
-        float execution = Math.Max(move.Execution, (float)clip.Duration);
+        float execution = move.ExecutionDuration(clip);
         float hitTime = (float)clip.HitTime;
         if (actor.PhaseTime >= hitTime && !actor.Released)
         {
@@ -235,27 +267,26 @@ public sealed class Battle
                     actor.Aim, actor.IntendedAim);
                 Projectiles.Add(shot);
                 Events.Add(new("launch", actor.Position, move.Element, MoveId: move.Id,
-                    SourceId: actor.SpeciesId, Direction: actor.Aim, Shot: shot, SourceCombatantId: actor.CombatantId));
+                    SourceId: actor.SpeciesId, Direction: actor.Aim, Shot: shot, SourceCombatantId: actor.CombatantId, Presentation: move.Presentation));
             }
             else if (move.Category == MoveCategory.Attribute)
             {
                 Events.Add(new("wave", actor.Position, move.Element, move.Name, move.Id, actor.SpeciesId, actor.Aim,
-                    SourceCombatantId: actor.CombatantId));
+                    SourceCombatantId: actor.CombatantId, Presentation: move.Presentation));
                 if (InRange(actor, target, move) && World.ClearLine(actor.Position, target.Position, 1)) ApplyHit(actor, target, move);
                 else Miss(actor.Position, move, actor, "range");
             }
         }
         if (move.Category == MoveCategory.PhysicalDash)
         {
-            float rushTime = clip.Ticks.Take(clip.RushFrame ?? 0).Sum() / 60f;
-            float returnTime = clip.Ticks.Take(clip.ReturnFrame ?? clip.Ticks.Length).Sum() / 60f;
-            if (actor.PhaseTime >= rushTime && actor.PhaseTime <= returnTime + .12f)
+            var (start, end) = DashWindow(clip);
+            if (actor.PhaseTime >= start && actor.PhaseTime <= end)
             {
                 var before = actor.Position;
-                actor.Position = World.Move(actor.Position, actor.ConstrainMovement(actor.Aim * 230 * dt), actor.Radius, target.Position, target.Radius);
+                actor.Position = World.Move(actor.Position, actor.ConstrainMovement(actor.Aim * DashSpeed * dt), actor.Radius, target.Position, target.Radius);
                 actor.Velocity = (actor.Position - before) / dt;
                 if (!actor.Contacted && actor.PhaseTime >= hitTime &&
-                    Vector2.Distance(actor.Position, target.Position) <= actor.Radius + target.Radius + 1.5f)
+                    Vector2.Distance(actor.Position, target.Position) <= actor.Radius + target.Radius + DashContactTolerance)
                 { actor.Contacted = true; ApplyHit(actor, target, move); }
             }
         }
@@ -265,6 +296,9 @@ public sealed class Battle
             actor.State = BrainState.Recovering; actor.PhaseTime = 0; actor.Velocity = Vector2.Zero;
         }
     }
+
+    internal static (float Start, float End) DashWindow(AnimationClip clip) =>
+        (clip.Ticks.Take(clip.RushFrame ?? 0).Sum() / 60f, clip.Ticks.Take(clip.ReturnFrame ?? clip.Ticks.Length).Sum() / 60f + .12f);
 
     private void UpdateProjectiles(float dt)
     {
@@ -297,7 +331,7 @@ public sealed class Battle
         return FirstProjectileContact(shot, end, target)?.Point ?? end;
     }
 
-    private (Vector2 Point, bool Blocked)? FirstProjectileContact(Projectile shot, Vector2 next, Fighter target)
+    internal (Vector2 Point, bool Blocked)? FirstProjectileContact(Projectile shot, Vector2 next, Fighter? target)
     {
         // Obstacles stop the shot before it can hit a target behind them.
         int steps = Math.Max(1, (int)MathF.Ceiling(Vector2.Distance(shot.Position, next) / 1.5f));
@@ -305,7 +339,7 @@ public sealed class Battle
         {
             var point = Vector2.Lerp(shot.Position, next, i / (float)steps);
             if (World.Blocked(point, shot.Move.ProjectileRadius)) return (point, true);
-            if (WorldGeometry.SegmentHitsCircle(shot.Position, point, target.Position, target.Radius + shot.Move.ProjectileRadius))
+            if (target != null && WorldGeometry.SegmentHitsCircle(shot.Position, point, target.Position, target.Radius + shot.Move.ProjectileRadius))
                 return (point, false);
         }
         return null;
@@ -330,12 +364,12 @@ public sealed class Battle
         Hits++;
         Events.Add(new("hit", target.Position, move.Element, damage > 0 ? "-" + damage : change?.Caption ?? "",
             move.Id, actor.SpeciesId, direction, immune ? "immune" : move.Category == MoveCategory.Attribute ? "attribute" : "pokemon", shot,
-            lostHP, target.SpeciesId, immune ? null : move.Impact, actor.CombatantId, target.CombatantId, change, effectiveness));
+            lostHP, target.SpeciesId, immune ? null : move.Impact, actor.CombatantId, target.CombatantId, change, effectiveness, move.Presentation));
     }
     private void Miss(Vector2 p, MoveDefinition move, Fighter actor, string outcome, Projectile? shot = null)
     {
         Misses++;
         Events.Add(new("miss", p, move.Element, MoveId: move.Id, SourceId: actor.SpeciesId,
-            Direction: shot?.Direction ?? actor.Aim, Outcome: outcome, Shot: shot, SourceCombatantId: actor.CombatantId));
+            Direction: shot?.Direction ?? actor.Aim, Outcome: outcome, Shot: shot, SourceCombatantId: actor.CombatantId, Presentation: move.Presentation));
     }
 }

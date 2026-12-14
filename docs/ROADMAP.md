@@ -95,12 +95,84 @@
 
 - [x] Fase inicial de combate encerrada pelo responsável após a aprovação visual da PLE-003.6D.
 - [x] Consolidação e tag interna `v0.1.0` autorizadas pelo responsável e registradas no Git local. [Changelog](../CHANGELOG.md)
-- [ ] Envio do marco a um remoto privado. O remoto consultado no GitHub está público.
+- [x] Marco enviado ao GitHub e integrado à main com os dois históricos preservados. Visibilidade privada confirmada na PLE-004.2.
+
+## v0.2.0 — Creature Expansion
+
+- [x] Integração de v0.1.0 à main e criação de develop/v0.2.0 a partir de `dec25eeec9486c4ecb82bda6124c9ec227eed82d`, com 350 testes aprovados. Tag e milestone preservadas.
+- [x] **PLE-004.1 — Investigação arquitetural** concluída; [plano para aprovação](PLE-004.1_PLAN.md). Nenhuma criatura, golpe ou recurso novo implementado/importado.
+- [x] Aprovação da investigação PLE-004.1 e autorização do pipeline gráfico no pedido PLE-004.2. Conjuntos de golpes e demais adaptações continuam sujeitos à etapa própria.
+- [x] **PLE-004.2 — Pipeline gráfico e aliases:** nomes lógicos/origem física, validação e importação mínima de 43 arquivos; 375 testes aprovados e quatro folhas de contato. [Relatório](PLE-004.2_REPORT.md).
+- [x] Aprovação da PLE-004.2 confirmada pelo responsável no MILESTONE-002.
+- [x] Aprovação técnica da PLE-004.2, registrada no pedido PLE-004.3.
+- [x] **PLE-004.3 — Novos golpes e generalização audiovisual:** treze definições, estilos/conjuntos sonoros reutilizáveis, sete WAVs novos e diagnóstico isolado com clips reais; 401 testes aprovados. [Relatório](PLE-004.3_REPORT.md).
+- [x] Aprovação da PLE-004.3 confirmada pelo responsável no MILESTONE-002.
+- [x] Aprovação técnica da PLE-004.3, registrada no pedido PLE-004.4.
+- [x] **PLE-004.4 — Cadastro de Treecko e Torchic:** quatro espécies no catálogo único, seleção pelo Lab, proteção de perfis antigos e publicação Windows jogável; 442 testes e 32 duelos curtos cobrindo os 16 pares. [Relatório](PLE-004.4_REPORT.md).
+- [x] Aprovação da PLE-004.4 confirmada pelo responsável no MILESTONE-002.
+- [x] Aprovação técnica da PLE-004.4 registrada no pedido PLE-004.5A.
+
+### Direção do projeto e etapas posteriores
+
+Battle-Creatures é planejado como **RPG de mundo aberto com combate em tempo real**. A arena atual é provisória, destinada ao desenvolvimento e à validação do combate. Ela não define um produto de luta baseado em seleção de adversários. Esta atualização altera somente o planejamento: menus não fazem parte da PLE-004.3.
+
+Após concluir os novos golpes e cadastrar Treecko/Torchic:
+
+**PLE-004.5A — Menu principal e navegação (aprovada visualmente)**
+
+- [x] Tela inicial, Iniciar jogo, Configurações provisórias com Voltar e Sair.
+- [x] Pilha pequena com Push/Pop/Replace/Clear e ciclos explícitos; Core e Lab preservados.
+- [x] Navegação por teclado/mouse, arte original externa substituível e publicação Windows para revisão. [Relatório](PLE-004.5A_REPORT.md).
+- [x] Aprovação visual do responsável registrada no pedido PLE-004.5B.
+
+**PLE-004.5B — Seleção de personagem (aprovada visualmente)**
+
+- [x] Lista, atributos, tipos, golpes e prévias das criaturas pelo catálogo existente; escolher somente o personagem controlado pelo jogador.
+- [x] Push da seleção, Pop ao cancelar e Clear + Push da arena com a espécie escolhida e o EnemyId canônico; sessões independentes, incluindo espécies iguais.
+- [x] Manter a seleção livre de adversários exclusivamente no Developer Lab, sem seleção de oponente para o jogador comum.
+- [x] Componente concreto de seleção no Game, sem novo catálogo/carregador/construtor ou criação de personagem.
+- [x] 469 testes aprovados, diagnóstico nativo com quatro sessões e publicação Windows. [Relatório](PLE-004.5B_REPORT.md).
+- [x] Aprovação visual da seleção registrada no pedido PLE-004.5C.
+
+**PLE-004.5C — Configurações (aprovada)**
+
+- [x] Áudio ativado/desativado, volume em passos de 10% e consulta dos controles; rascunho, Aplicar, Restaurar padrão e Voltar.
+- [x] Janela/tela cheia e escalas inteiras compatíveis com o monitor, sem alterar resolução lógica.
+- [x] Persistência local autorizada: settings.json separado do Lab, validação, preservação de arquivos inválidos e isolamento dos diagnósticos.
+- [x] 486 testes aprovados, execução nativa Windows e publicação jogável. [Relatório](PLE-004.5C_REPORT.md).
+- [x] Aprovação da PLE-004.5C confirmada pelo responsável no MILESTONE-002.
+
+**PLE-004.6 — Inteligência artificial**
+
+- [x] **PLE-004.6A — Seleção estratégica de golpes** implementada. Avaliação por utilidade, diagnóstico no Lab e comparação reproduzível. [Relatório para revisão](PLE-004.6A_REPORT.md).
+- [x] Aprovação técnica e visual da PLE-004.6A pelo responsável, registrada no pedido PLE-004.6B.
+- [x] **PLE-004.6B — Posicionamento estratégico e defesa** implementada. Movimento por utilidade, defesa com a esquiva compartilhada e ensaio comparativo. [Relatório para revisão](PLE-004.6B_REPORT.md).
+- [x] Aprovação técnica e visual da PLE-004.6B pelo responsável, registrada no pedido PLE-004.6C.
+- [x] **PLE-004.6C — Combinações e perfis comportamentais** implementada. Efeitos secundários na utilidade, quatro perfis por sessão do Lab e exportação versão 7. [Relatório para revisão](PLE-004.6C_REPORT.md).
+- [x] Aprovação técnica e visual da PLE-004.6C pelo responsável, registrada no pedido PLE-004.7A.
+
+**PLE-004.7 — Balanceamento**
+
+- [x] **PLE-004.7A — Investigação de balanceamento**. Referência canônica, 1.000 duelos entre espécies e 960 espelhos entre perfis, diagnóstico e propostas isoláveis. [Relatório para revisão](PLE-004.7A_REPORT.md).
+- [x] Aprovação da investigação PLE-004.7A e autorização dos ensaios A, B e C.
+- [x] **PLE-004.7B — Ajustes controlados de balanceamento**. Assimetria investigada, ensaios reproduzidos e versão Linux para avaliar os candidatos no Lab. [Relatório para revisão](PLE-004.7B_REPORT.md).
+- [x] Avaliação jogável aprovada. A versão definitiva adota A, com peso de efeitos 0,80 para o Agressivo. B e C permanecem no histórico.
+
+## MILESTONE-002 — v0.2.0 Creature Expansion (concluído)
+
+- [x] Consolidar a política A, preservar a reprodução histórica e executar a regressão final.
+- [x] Gerar as publicações autocontidas Linux e Windows x64.
+- [x] Registrar a aprovação jogável do responsável em Windows e Linux e o fechamento da v0.2.0. [Relatório de fechamento](MILESTONE-002_REPORT.md)
+
+## Dívidas técnicas para investigação na v0.3.0
+
+- **Contato das investidas.** Investigar as falhas de contato em determinadas distâncias e direções, inclusive no alcance canônico de 54 px de Scratch, antes de alterar a execução.
+- **Resolução simultânea.** Investigar a dependência do vencedor em relação à ordem de processamento de contatos letais no mesmo tick e definir a regra antes de alterar o executor.
+- **Assimetria espacial.** Investigar o efeito das posições iniciais, da ordem de atualização e da atribuição de sorteios nos confrontos espelhados.
+- **Limitação da arena.** Antes de integrar combate ao mundo, investigar como adaptar o executor de duelos a múltiplas entidades.
+
+Essas investigações ficam para antes ou durante as etapas correspondentes da v0.3.0, mediante aprovação. [Arquitetura e casos observados](ARCHITECTURE.md#dívidas-técnicas-para-investigação-na-v030)
 
 ## Após revisão
 
-- Avaliar a seleção de golpes contra imunidades e o planejamento de combinações de efeitos e ataques pela IA.
-- Definir progressão por níveis, revisar os atributos provisórios de Mudkip e Squirtle e balancear duelos entre espécies futuras.
-- Manter a possibilidade de substituir os recursos visuais e sonoros do protótipo.
-
-Avaliar melhorias de navegação local e equilíbrio. Só depois planejar integração com mapas de exploração e encontros no campo. Nenhuma cidade, inventário, captura, Pokédex, evolução ou expansão de mundo está incluída nesta entrega.
+A direção do produto continua sendo um RPG de mundo aberto com combate em tempo real. A definição de progressão, a revisão de atributos, o balanceamento de espécies futuras, a substituição de recursos provisórios e o planejamento de mapas e encontros ficam sujeitos à aprovação de etapas próprias. [Visão do projeto](PROJECT_VISION.md)

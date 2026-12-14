@@ -26,7 +26,12 @@ internal sealed class DeveloperLabFiles(string? directory = null)
 
     public void Save(IEnumerable<MoveDefinition> moves, ProjectileAccuracySettings? accuracy = null)
     {
-        if (File.Exists(ProfilePath)) LoadMoveProfile();
+        if (File.Exists(ProfilePath))
+        {
+            var previous = LoadMoveProfile();
+            if (!previous.Moves.Keys.ToHashSet().SetEquals(moves.Select(move => move.Id)))
+                throw new InvalidDataException("Perfil de outro catalogo. Preserve o arquivo antigo e exporte um novo.");
+        }
         Write(ProfilePath, stream => MoveData.WriteProfile(stream, moves, accuracy ?? ProjectileAccuracySettings.Default),
             path => MoveData.LoadProfile(path), overwrite: true);
     }
@@ -37,8 +42,16 @@ internal sealed class DeveloperLabFiles(string? directory = null)
 
     public SpeciesCatalog LoadSpecies(IReadOnlyDictionary<string, MoveDefinition> moves) => SpeciesData.Load(SpeciesPath, moves);
 
-    public void SaveSpecies(SpeciesCatalog catalog, IReadOnlyDictionary<string, MoveDefinition> moves) =>
+    public void SaveSpecies(SpeciesCatalog catalog, IReadOnlyDictionary<string, MoveDefinition> moves)
+    {
+        if (File.Exists(SpeciesPath))
+        {
+            var previous = LoadSpecies(moves);
+            if (!previous.Species.Select(species => species.Id).ToHashSet().SetEquals(catalog.Species.Select(species => species.Id)))
+                throw new InvalidDataException("Perfil de outro catalogo de especies. Preserve o arquivo antigo e exporte um novo.");
+        }
         Write(SpeciesPath, stream => SpeciesData.Write(stream, catalog), path => SpeciesData.Load(path, moves), overwrite: true);
+    }
 
     public string ExportSpecies(SpeciesCatalog catalog, IReadOnlyDictionary<string, MoveDefinition> moves) =>
         Write(ExportPath("species"), stream => SpeciesData.Write(stream, catalog), path => SpeciesData.Load(path, moves), overwrite: false);

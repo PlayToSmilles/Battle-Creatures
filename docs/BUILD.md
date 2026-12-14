@@ -1,12 +1,142 @@
 # Build e execução em Windows e Linux
 
+## v0.2.0 — Creature Expansion
+
+Use o SDK definido em `global.json` e os comandos de compilação e publicação abaixo. Os pacotes da v0.2.0 abrem no menu. A seleção inclui Mudkip, Squirtle, Treecko e Torchic, com Squirtle como rival padrão. A arena normal, o Lab e a aba **SIM** usam a política canônica com o peso de efeitos 0,80 do Agressivo. A reprodução dos ensaios A/B/C usa a árvore histórica identificada no relatório do marco. [Relatório do marco](MILESTONE-002_REPORT.md) · [Instruções históricas](PLE-004.7B_REPORT.md#9-instruções-de-reprodução)
+
+## Developer Lab
+
+```bash
+./artifacts/v0.2.0/linux/LivingEmerald.Game --developer-lab
+```
+
+```powershell
+& .\artifacts\v0.2.0\windows\LivingEmerald.Game.exe --developer-lab
+```
+
+No painel **F1 → Espécies → Duelo**, selecione **Perfil do jogador** e **Perfil do rival** pelos mesmos controles usados para escolher as espécies. **Aplicar e reiniciar** ativa os perfis na sessão, e **R** conserva os perfis aplicados. O jogador continua dando as ordens ao alternar para o modo autônomo com **Tab**. Para ver a IA escolhendo golpes, observe o rival ou rode um lote na aba **SIM**.
+
+Em **Debug → Estado e golpes da IA**, a leitura mostra o perfil, os pesos de aproximação e efeitos e a contribuição esperada `EF` por alternativa. A linha de posicionamento mostra o peso de risco `R`. A linha `APROVEITA` aparece quando o golpe escolhido prevê ganho sobre uma defesa reduzida no instante do contato. Na aba **SIM**, escolha **Perfil do primeiro** e **Perfil do segundo**. O JSON da versão 7 identifica os perfis em `settings` e conta `effectsApplied` por golpe. Os arquivos de espécies e golpes conservam seu formato e os perfis comportamentais do duelo ficam na sessão. [Relatório e reprodução](PLE-004.6C_REPORT.md)
+
+Em **F1 → Debug**, ligue **Estado e golpes da IA** e feche o painel. A leitura mostra o objetivo e o motivo do movimento. A seta indica a direção e a cruz marca a posição sondada. Diante de uma ameaça, a linha adicional mostra o golpe, o tempo estimado até contato e a resposta. A aba **SIM** exporta as contagens de esquivas e recuperações de navegação junto das métricas de combate. [Cenários para avaliação e resultados](PLE-004.6B_REPORT.md)
+
+A leitura do rival mostra o instante da última decisão, a escolha destacada e os quatro slots com pontuação e motivo. `DISTANTE` e `OBSTACULO` identificam ações que podem exigir aproximação. `SEM PP`, `RECARGA`, `IMUNE` e `SEM BENEFICIO` identificam alternativas descartadas. **Desligar tudo** limpa a captura.
+
+Para trocar o rival, escolha **Espécies → Duelo → Rival** e use **Aplicar e reiniciar**. Para observar os dois lados selecionando golpes automaticamente, execute um lote na aba **SIM** e exporte o JSON. A reprodução em lote para o comparativo encontra-se no [relatório da etapa](PLE-004.6A_REPORT.md).
+
+### Simulação canônica por linha de comando
+
+Na raiz do repositório, gere os dois lotes em uma pasta nova.
+
+```bash
+out="$PWD/artifacts/v0.2.0/reproducao"
+mkdir -p "$out"
+dotnet run -c Release --file scripts/CompareAutonomousMoves/CompareAutonomousMoves.cs -- "$out/canonical.json" --canonical
+dotnet run -c Release --file scripts/CompareAutonomousMoves/CompareAutonomousMoves.cs -- "$out/holdout.json" --holdout
+python3 scripts/CompareAutonomousMoves/summarize_balance.py "$out/canonical.json" "$out/summary.json"
+```
+
+## Configurações do jogo — PLE-004.5C
+
+```powershell
+& .\artifacts\v0.2.0\windows\LivingEmerald.Game.exe
+```
+
+No menu, abrir Configurações. As abas Áudio/Vídeo/Controles aceitam mouse ou setas/Enter; Up/Down/Tab percorrem o foco, Left/Right ajustam valores. As setas visuais nas linhas de volume/escala diminuem e aumentam pelo mouse. Aplicar efetiva e salva, Restaurar padrão modifica somente o rascunho, Voltar/Esc descarta edições. A janela só oferece escalas que cabem no monitor; a tela cheia preserva escala inteira/letterbox. A arena mantém F2 para som e F3/F4 para volume; atalhos alteram preferências ativas, mas só Aplicar salva permanentemente.
+
+Preferências em `%LOCALAPPDATA%\Battle-Creatures\settings.json` no Windows; no Linux, LocalApplicationData normalmente corresponde a `$XDG_DATA_HOME` ou `~/.local/share`, com a mesma subpasta. Não confundir com `DeveloperLab/`. Arquivo inválido permanece intacto no carregamento e ganha cópia `.invalid-<id>.bak` antes de um salvamento explícito. Avisos aparecem na tela de configurações. Escala explícita `--scale` prevalece sobre vídeo salvo e inicia em janela; flags históricas de diagnóstico/Lab usam padrões isolados.
+
+Para reproduzir a validação de navegação/vídeo sem tocar nas preferências pessoais:
+
+```powershell
+& .\artifacts\v0.2.0\windows\LivingEmerald.Game.exe --menu-review --capture artifacts\v0.2.0\diagnostico-menu\first.png --report artifacts\v0.2.0\diagnostico-menu\first.json
+& .\artifacts\v0.2.0\windows\LivingEmerald.Game.exe --menu-review --capture artifacts\v0.2.0\diagnostico-menu\restart.png --report artifacts\v0.2.0\diagnostico-menu\restart.json
+```
+
+Esse diagnóstico usa somente `Battle-Creatures/settings.json` dentro da pasta de capture; o segundo processo carrega o que o primeiro salvou. Não reutilizar nomes de capturas já existentes. [Relatório e limitações](PLE-004.5C_REPORT.md).
+
+## Histórico da seleção de personagem — PLE-004.5B
+
+Publicação Windows autocontida da PLE-004.5B:
+
+```powershell
+& .\artifacts\windows-ple004-5b\LivingEmerald.Game.exe
+```
+
+Iniciar jogo abre a seleção. Setas escolhem a criatura, Enter ou o botão Jogar confirma; mouse seleciona as linhas. Esc/Voltar cancela sem encerrar o menu. A arena começa com o personagem escolhido contra o rival padrão (Squirtle); Esc retorna ao menu para outra sessão. Não é necessário .NET instalado para executar o pacote autocontido; manter toda a pasta da publicação.
+
+`--developer-lab` continua entrando diretamente na arena, com escolha livre de jogador/rival pelo Lab. Os modos históricos de diagnóstico também preservam acesso direto.
+
+O diagnóstico existente foi ampliado, sem outro sistema de captura:
+
+```powershell
+& .\artifacts\windows-ple004-5b\LivingEmerald.Game.exe --menu-review --capture D:\dev\Pokemon\docs\evidence\selecao-nova\menu.png --report D:\dev\Pokemon\docs\evidence\selecao-nova\runtime.json
+```
+
+Usar pasta nova. Percorre configurações, cancelamento e quatro sessões (Treecko, Squirtle, Torchic, Mudkip), incluindo confronto espelhado. Salva seis capturas e o relatório de execução. [Entrega e validação manual](PLE-004.5B_REPORT.md).
+
+## Histórico do menu principal e da pilha de navegação — PLE-004.5A
+
+Publicação Windows autocontida em `artifacts/windows-ple004-5a-ready`, preservando pacotes anteriores:
+
+```powershell
+& .\artifacts\windows-ple004-5a-ready\LivingEmerald.Game.exe
+```
+
+Sem flags, abre o menu. Setas/Enter ou mouse escolhem Iniciar jogo, Configurações provisórias e Sair. Esc volta do placeholder ou da arena ao menu; no menu raiz não há tela anterior. Iniciar jogo sempre cria o duelo padrão novo. Configurações é um overlay sobre o menu preservado, com sua atualização/entrada bloqueadas. Não há seleção de personagem, pausa ou configurações funcionais nesta etapa.
+
+`--developer-lab` continua abrindo diretamente a arena com F1/engrenagem e as quatro espécies. Revisões, `--capture`, `--report`, `--smoke-seconds` e `--auto-demo` mantêm acesso direto e Esc para encerrar. O diagnóstico adicional abaixo percorre o fluxo normal sem entrada física, inclui retorno/reinício e salva somente duas capturas:
+
+```powershell
+& .\artifacts\windows-ple004-5a-ready\LivingEmerald.Game.exe --menu-review --capture D:\dev\Pokemon\docs\evidence\menu-review-novo\menu.png --report D:\dev\Pokemon\docs\evidence\menu-review-novo\runtime.json
+```
+
+Usar pasta nova. Arte: [contrato PNG e substituição sem recompilar](../assets/ui/menu/README.md). [Arquitetura da pilha](ARCHITECTURE.md) · [relatório](PLE-004.5A_REPORT.md).
+
+## Histórico da arena com quatro espécies — PLE-004.4
+
+Publicação Windows autocontida em `artifacts/windows-ple004-4`, preservando os pacotes anteriores:
+
+```powershell
+& .\artifacts\windows-ple004-4\LivingEmerald.Game.exe --developer-lab
+```
+
+O duelo inicial permanece Mudkip × Squirtle. F1/engrenagem → Espécies → seção Duelo → Jogador/Rival → Aplicar e reiniciar permite jogar com qualquer uma das quatro espécies, inclusive espelhos. Use as setas do seletor de seção/campo/valor. R reinicia a configuração ativa; Restaurar tudo no Lab só passa a valer após aplicar novamente. A seleção de espécies para edição dos atributos é distinta da seleção do participante do duelo. [Relatório e controles](PLE-004.4_REPORT.md).
+
+Perfis pessoais anteriores de duas espécies são preservados. O carregamento recusa o catálogo incompatível; salvar também impede sua sobrescrita. Exportar cria um perfil novo com as quatro espécies. Arquivar/renomear o arquivo antigo é uma ação explícita do responsável, sem migração automática. Nenhuma seleção de adversário fora do Lab foi criada.
+
+## Avaliação dos novos golpes — PLE-004.3
+
+Após build Release, executar em uma pasta de evidência nova:
+
+```powershell
+& .\src\LivingEmerald.Game\bin\Release\net10.0\LivingEmerald.Game.exe --new-moves-review --capture D:\dev\Pokemon\docs\evidence\ple004-3-review\combat.png --report D:\dev\Pokemon\docs\evidence\ple004-3-review\runtime.json
+.\scripts\Build-VfxContactSheets.ps1 -Evidence .\docs\evidence\ple004-3-review -Overview
+```
+
+São sete cenários reais, ~17,5 s, com Treecko/Torchic experimentais e alvo padrão Squirtle. O modo não altera species.json, não carrega/salva perfis pessoais e não cria um menu permanente. O mesmo VisualReview captura eventos, quadros e fases; o script existente gera somente duas folhas de resumo. F2/F3/F4 controlam áudio normalmente. [Resultados e limitações](PLE-004.3_REPORT.md).
+
+Perfis anteriores com seis golpes ou sem `presentation` são incompatíveis com o catálogo ampliado: carregar apresenta erro e salvar não sobrescreve o arquivo antigo. Exporte os treze golpes para um novo arquivo e arquive/renomeie o perfil anterior explicitamente antes de substituir seu caminho. Novos metadados audiovisuais são configurados em moves.json; o Lab continua sendo editor de balanceamento, sem criação de registros ou gerenciamento de estilos.
+
+## Diagnóstico isolado de recursos — PLE-004.2
+
+Após o build Release normal, execute na raiz (pasta de evidência nova; arquivos existentes são preservados):
+
+```powershell
+& .\src\LivingEmerald.Game\bin\Release\net10.0\LivingEmerald.Game.exe --sprite-review --capture D:\dev\Pokemon\docs\evidence\ple004-2-review\resources.png --report D:\dev\Pokemon\docs\evidence\ple004-2-review\resources.json
+```
+
+O modo opt-in usa GraphicsDevice, SpriteSet, PointClamp e as mesmas âncoras do jogo, gera duas folhas por recurso (direções e quadros) e encerra. Não cria Battle, não carrega perfis pessoais nem altera o catálogo. O JSON registra também a validação dos sprites antigos. Em Linux, usar o executável do build e caminhos correspondentes. Não combina com outros modos de revisão ou Developer Lab. [Resultados e limites](PLE-004.2_REPORT.md).
+
 ## PLE-003.6D — Teste e perfis
 
-As publicações atuais ficam em `artifacts/windows` e `artifacts/linux`. Mudkip e Squirtle iniciam com 100 HP. Abra o jogo com `--developer-lab` e pressione **F1**. Em **Espécies**, restaure os valores e clique em **Aplicar e reiniciar** para voltar ao catálogo canônico. Os cinco perfis do experimento continuam disponíveis em raízes separadas. [Como abrir os perfis](PLE-003.6C.3_REPORT.md#perfis-para-avaliação-manual).
+As publicações históricas da v0.1.0 ficam em `artifacts/windows` e `artifacts/linux`. Mudkip e Squirtle iniciam com 100 HP nessa etapa. Os cinco perfis do experimento de HP ficam em raízes locais separadas. [Como abrir os perfis](PLE-003.6C.3_REPORT.md#perfis-para-avaliação-manual)
 
 Perfis antigos com `debuffMultiplier` ou sem categoria explícita são incompatíveis e permanecem preservados. Exporte os dados atuais para um novo arquivo; arquive/renomeie explicitamente o perfil antigo antes de substituir seu caminho. Não há conversão automática. O salvamento verifica o arquivo existente para impedir sobrescrita incompatível. [Relatório e controles](PLE-003.6B_REPORT.md).
 
-Para compilar, use o **SDK .NET 10.0.302** ou um patch compatível com `global.json`. A solução usa `net10.0` e **MonoGame.Framework.DesktopGL 3.8.6.1**. Os mesmos projetos compilam para Windows x64 (`win-x64`) e Linux x64 (`linux-x64`).
+## Compilação e testes
+
+Use o **SDK .NET 10.0.302** ou um patch compatível com `global.json`. A solução usa `net10.0` e **MonoGame.Framework.DesktopGL 3.8.6.1**. Os mesmos projetos compilam para Windows x64 (`win-x64`) e Linux x64 (`linux-x64`).
 
 Pacotes de teste fixados: Microsoft.NET.Test.Sdk 17.14.1, xUnit 2.9.3 e runner Visual Studio 3.1.4. Dependências transitivas e hashes estão nos `packages.lock.json`. DesktopGL traz SDL 2.32.10.2, OpenAL 1.24.3.4 e NVorbis 0.10.4 pelos pacotes MonoGame; não é preciso instalar SDL globalmente. Não se usa MGCB: PNGs são carregados diretamente, e fonte/terreno/VFX são primitivas originais.
 
@@ -24,30 +154,31 @@ dotnet run --project src/LivingEmerald.Game -c Release --no-build
 Gere os dois pacotes na raiz do repositório nos marcos de entrega. O runtime .NET acompanha cada publicação. Mantenha a pasta publicada inteira, incluindo as bibliotecas nativas, `assets/` e `CREDITS.md`. O Git ignora `artifacts/`. [Publicação autocontida no .NET](https://learn.microsoft.com/dotnet/core/deploying/#publish-as-self-contained)
 
 ```text
-dotnet publish src/LivingEmerald.Game/LivingEmerald.Game.csproj -c Release -r win-x64 --self-contained true -p:RestoreLockedMode=true -o artifacts/windows
-dotnet publish src/LivingEmerald.Game/LivingEmerald.Game.csproj -c Release -r linux-x64 --self-contained true -p:RestoreLockedMode=true -o artifacts/linux
+dotnet publish src/LivingEmerald.Game/LivingEmerald.Game.csproj -c Release -r win-x64 --self-contained true -p:RestoreLockedMode=true -o artifacts/v0.2.0/windows
+dotnet publish src/LivingEmerald.Game/LivingEmerald.Game.csproj -c Release -r linux-x64 --self-contained true -p:RestoreLockedMode=true -o artifacts/v0.2.0/linux
 ```
 
 ### Executar no Windows x64
 
 ```powershell
-& .\artifacts\windows\LivingEmerald.Game.exe
+& .\artifacts\v0.2.0\windows\LivingEmerald.Game.exe
 ```
 
 Para validar a inicialização e o encerramento em Windows nativo a partir da raiz do repositório:
 
 ```powershell
-$game = Start-Process -FilePath .\artifacts\windows\LivingEmerald.Game.exe -ArgumentList '--smoke-seconds', '4', '--report', 'artifacts/windows-smoke.json' -WorkingDirectory (Get-Location).Path -Wait -PassThru
+$report = 'artifacts/v0.2.0/diagnostico-windows/smoke.json'
+$game = Start-Process -FilePath .\artifacts\v0.2.0\windows\LivingEmerald.Game.exe -ArgumentList '--smoke-seconds', '4', '--report', $report -WorkingDirectory (Get-Location).Path -Wait -PassThru
 $game.ExitCode
-Get-Content .\artifacts\windows-smoke.json
+Get-Content $report
 ```
 
-O diagnóstico deve retornar código 0 e registrar `cleanExit: true`.
+O diagnóstico deve retornar código 0 e registrar `cleanExit: true`. A publicação Windows foi produzida no Arch Linux. O responsável aprovou o pacote após os testes jogáveis em Windows. [Relatório de fechamento](MILESTONE-002_REPORT.md)
 
 Para habilitar a engrenagem do Developer Lab:
 
 ```powershell
-& .\artifacts\windows\LivingEmerald.Game.exe --developer-lab
+& .\artifacts\v0.2.0\windows\LivingEmerald.Game.exe --developer-lab
 ```
 
 ### Executar no Linux x64 e no Arch Linux
@@ -55,13 +186,13 @@ Para habilitar a engrenagem do Developer Lab:
 Use uma sessão gráfica X11 ou Wayland com suporte a OpenGL. No Arch, mantenha o driver gráfico da máquina instalado e o ambiente de áudio disponível. O pacote leva SDL, OpenAL e .NET. A sessão gráfica, o driver e as bibliotecas do sistema, como glibc e ICU, são fornecidos pela distribuição.
 
 ```bash
-./artifacts/linux/LivingEmerald.Game
+./artifacts/v0.2.0/linux/LivingEmerald.Game
 ```
 
 Para habilitar a engrenagem no Linux:
 
 ```bash
-./artifacts/linux/LivingEmerald.Game --developer-lab
+./artifacts/v0.2.0/linux/LivingEmerald.Game --developer-lab
 ```
 
 Clique na engrenagem ou pressione **F1** para abrir o painel. Use as setas do painel ou **Tab** e as setas do teclado para navegar. Na aba **Espécies**, use **Atributos** para editar valores e tipo primário, **Golpes equipados** para os quatro espaços e **Duelo** para selecionar jogador e rival. As setas no campo alternam as opções de catálogos. Os campos numéricos aceitam ponto ou vírgula decimal.
@@ -76,20 +207,20 @@ Na aba **SIM**, escolha os dois combatentes, a quantidade de batalhas, a semente
 
 O argumento do laboratório é incompatível com `--vfx-review`, `--impact-review` e `--movement-review`, que conduzem batalhas de diagnóstico próprias.
 
-Se a cópia do pacote perder a permissão de execução, restaure-a com `chmod +x artifacts/linux/LivingEmerald.Game`. Para um diagnóstico automatizado com uma janela gráfica, use:
+Se a cópia do pacote perder a permissão de execução, restaure-a com `chmod +x artifacts/v0.2.0/linux/LivingEmerald.Game`. Para um diagnóstico automatizado com uma janela gráfica, use:
 
 ```bash
-mkdir -p artifacts/linux-diagnostics
-./artifacts/linux/LivingEmerald.Game --auto-demo --smoke-seconds 15 \
-  --capture artifacts/linux-diagnostics/replay.png \
-  --report artifacts/linux-diagnostics/replay.json
+mkdir -p artifacts/v0.2.0/diagnostico-linux
+./artifacts/v0.2.0/linux/LivingEmerald.Game --auto-demo --smoke-seconds 15 \
+  --capture artifacts/v0.2.0/diagnostico-linux/replay.png \
+  --report artifacts/v0.2.0/diagnostico-linux/replay.json
 ```
 
 ## Integração arquitetural
 
 A configuração anterior declarava apenas `win-x64`. O `Directory.Build.props` agora declara os dois RIDs e os lockfiles de Core, Game e Tests registram os dois grafos com as mesmas versões de pacotes. Foi preservado o carregamento compartilhado a partir de `AppContext.BaseDirectory` e `Path.Combine`. A revisão conferiu a grafia dos caminhos e as bibliotecas nativas trazidas pelo MonoGame para cada RID.
 
-## Validação da manutenção multiplataforma
+## Validação histórica da manutenção multiplataforma
 
 | Destino | Publicação autocontida | Execução |
 | --- | --- | --- |
@@ -100,7 +231,7 @@ O restore em modo bloqueado e o build Release passaram. Os 138 testes passaram c
 
 Para repetir o diagnóstico offscreen no Arch, prefixe o comando de diagnóstico com `SDL_VIDEODRIVER=offscreen LIBGL_ALWAYS_SOFTWARE=1`. O diagnóstico executado a partir de fora do repositório registrou 901 atualizações, 16 impactos, quatro PNGs e encerramento normal.
 
-Os resultados da publicação mais recente estão no [relatório da PLE-003.6D](PLE-003.6D_REPORT.md).
+Os resultados da publicação da v0.1.0 estão no relatório da PLE-003.6D. [Validação histórica](PLE-003.6D_REPORT.md)
 
 ## Diagnósticos históricos
 
@@ -158,7 +289,7 @@ Nenhuma dependência, ferramenta global ou componente de sistema foi instalado n
 
 O mesmo diagnóstico real foi estendido com 13 cenários (~42 s), entradas comuns e registro das fases, multiplicadores, direção, pose, velocidade e projéteis por update. Usa o pacote publicado com dados normais, sem gerar dano sintético ou mudar atributos. Inclui recuo, lateral, diagonal, Growl correndo, Tackle, Bubble/Tail Whip autônomos, pedra, knockback durante ação, hitstop com movimento, retorno da orientação, Mudkip autônomo e reset. Use pasta nova a cada execução. As auditorias de geometria assumem a resolução padrão de 480×270 desses fixtures.
 
-Evidência definitiva em `docs/evidence/ple003-3/final/`; relatório em [PLE-003.3](PLE-003.3_REPORT.md). Nenhuma ferramenta, componente Windows ou dependência nova foi instalada. O Developer Lab é uma etapa futura, não uma opção desta versão.
+Evidência definitiva em `docs/evidence/ple003-3/final/`; relatório em [PLE-003.3](PLE-003.3_REPORT.md). Nenhuma ferramenta, componente Windows ou dependência nova foi instalada. O Developer Lab entrou nas etapas posteriores.
 
 
 ## Clone limpo e arquivos gerados — Git Hygiene

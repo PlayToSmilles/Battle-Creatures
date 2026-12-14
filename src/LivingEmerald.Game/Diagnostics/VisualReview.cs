@@ -10,7 +10,8 @@ namespace LivingEmerald.Game.Diagnostics;
 // Only initial positions, seed and normal player input differ between cases.
 internal sealed class VisualReview(string capturePath, WorldGeometry world,
     Dictionary<string, MoveDefinition> moves, SpeciesCatalog species,
-    IReadOnlyDictionary<string, SpriteSet> sprites, bool impactReview = false, bool movementReview = false, ProjectileAccuracySettings? accuracy = null)
+    IReadOnlyDictionary<string, SpriteSet> sprites, bool impactReview = false, bool movementReview = false,
+    ProjectileAccuracySettings? accuracy = null, bool newMovesReview = false)
 {
     private readonly string root = Path.Combine(Path.GetDirectoryName(capturePath)!, "sequences");
     private readonly List<object> results = [], events = [];
@@ -25,6 +26,17 @@ internal sealed class VisualReview(string capturePath, WorldGeometry world,
     public string CaseName => index >= 0 && index < Cases.Length ? Current.Name : "finished";
     public V? Pointer => !Finished && index >= 0 && Current.AimProbe ? new(300, 130) : null;
 
+    internal static SpeciesCatalog ExperimentalSpecies(SpeciesCatalog canonical)
+    {
+        // Neutral test attributes copied from the approved fixture, not proposed creature balance.
+        var template = canonical.Species.First(s => s.Id == canonical.PlayerId);
+        var treecko = template with { Id = "0252", Name = "Treecko", Element = Element.Grass, SecondaryElement = null,
+            MoveIds = ["pound", "leafage", "quick-attack", "leer"], SpriteDirectory = "sprites/0252", AnimationPath = "sprites/0252/AnimData.xml" };
+        var torchic = template with { Id = "0255", Name = "Torchic", Element = Element.Fire, SecondaryElement = null,
+            MoveIds = ["scratch", "ember", "peck", "growl"], SpriteDirectory = "sprites/0255", AnimationPath = "sprites/0255/AnimData.xml" };
+        return canonical with { Species = [.. canonical.Species.Where(s => s.Id is not ("0252" or "0255")), treecko, torchic] };
+    }
+
     public Battle BeginFrame(Battle previous, CombatEffects effects)
     {
         if (index < 0 || frame >= Current.Frames)
@@ -37,8 +49,9 @@ internal sealed class VisualReview(string capturePath, WorldGeometry world,
             effects.Clear(); resetAt = Current.FixedResetAt;
             if (effects.BurstCount != 0 || effects.MarkCount != 0 || effects.ShotCount != 0) throw new InvalidOperationException("VFX reset failed");
             clearChecks++; frame = 0; imageCount = 0; requestedFrames.Clear();
+            string playerId = Current.PlayerSpecies ?? species.PlayerId;
             previous = new(world, moves,
-                (species.Species.First(s => s.Id == species.PlayerId), sprites[species.PlayerId].Clips),
+                (species.Species.First(s => s.Id == playerId), sprites[playerId].Clips),
                 (species.Species.First(s => s.Id == species.EnemyId), sprites[species.EnemyId].Clips),
                 Current.Player, Current.Enemy, Current.Seed,
                 Current.Autonomous ? PlayerControlMode.Autonomous : PlayerControlMode.Manual, accuracy: accuracy);
@@ -81,14 +94,19 @@ internal sealed class VisualReview(string capturePath, WorldGeometry world,
             x = e.Position.X, y = e.Position.Y, dx = e.Direction.X, dy = e.Direction.Y,
             phaseTime = actor.PhaseTime, hitTime = clip.HitTime, hitFrame = clip.HitFrame,
             bodyFrame = clip.FrameAt(actor.PhaseTime, false), playerHP = battle.Player.HP, enemyHP = battle.Enemy.HP });
-        if ((e.MoveId == Current.Focus || (movementReview && e.Kind == "hit")) &&
+        if (newMovesReview)
+        {
+            if (e.MoveId == Current.Focus && e.SourceCombatantId == battle.Player.CombatantId && e.Kind is "execute" or "launch" or "wave" or "hit")
+                foreach (int offset in new[] { 0, 6, 12 }) requestedFrames.Add(frame + offset);
+        }
+        else if ((e.MoveId == Current.Focus || (movementReview && e.Kind == "hit")) &&
             (e.Kind is "prepare" or "launch" or "hit" or "miss" or "wave"))
             foreach (int offset in new[] { 0, 1, 2, 3, 4, 5, 6, 9, 12, 18, 24, 40 }) requestedFrames.Add(frame + offset);
         if (Current.ResetOnHit && resetAt < 0 && e.Kind == "hit" && e.HpLost > 0) resetAt = frame + 2;
     }
     public void Sample(Battle battle, ImpactFeedback feedback, SpriteSet playerSprites, SpriteSet enemySprites, V? pointer)
     {
-        if (!impactReview && !movementReview) return;
+        if (!impactReview && !movementReview && !newMovesReview) return;
         var p = playerSprites.Pose(battle.Player); var e = enemySprites.Pose(battle.Enemy);
         samples.Add(new { scenario = Current.Name, frame, battle.Time, battle.AdvancedTime, battle.HitstopRemaining, battle.PausedThisUpdate,
             player = new { x = battle.Player.Position.X, y = battle.Player.Position.Y, battle.Player.HP, battle.Player.PhaseTime,
@@ -109,7 +127,7 @@ internal sealed class VisualReview(string capturePath, WorldGeometry world,
     }
     public void Capture(RenderTarget2D target)
     {
-        if (Finished || (frame % 6 != 0 && !requestedFrames.Contains(frame) && frame != 1)) return;
+        if (Finished || (newMovesReview ? !requestedFrames.Contains(frame) : frame % 6 != 0 && !requestedFrames.Contains(frame) && frame != 1)) return;
         string folder = Path.Combine(root, Current.Name); Directory.CreateDirectory(folder);
         using var stream = File.Create(Path.Combine(folder, frame.ToString("D4") + ".png"));
         target.SaveAsPng(stream, target.Width, target.Height); imageCount++;
@@ -123,7 +141,7 @@ internal sealed class VisualReview(string capturePath, WorldGeometry world,
             completed = Finished, resetClearChecks = clearChecks, impactResetChecks = resetChecks,
             cases = Cases.Select(c => new { c.Name, c.Focus, c.Frames, playerX = c.Player.X, playerY = c.Player.Y,
                 enemyX = c.Enemy.X, enemyY = c.Enemy.Y, c.Seed, c.Slot, aimX = c.Aim.X, aimY = c.Aim.Y, c.EnemyHP, c.ResetOnHit, c.Repeat, c.AimProbe,
-                c.OrderAt, c.Autonomous, moveX = c.MovementInput.X, moveY = c.MovementInput.Y, c.MovementFrom, c.MovementUntil, c.FixedResetAt }),
+                c.OrderAt, c.Autonomous, moveX = c.MovementInput.X, moveY = c.MovementInput.Y, c.MovementFrom, c.MovementUntil, c.FixedResetAt, c.PlayerSpecies }),
             results, events, samples
         }, new JsonSerializerOptions { WriteIndented = true }));
     }
@@ -132,8 +150,18 @@ internal sealed class VisualReview(string capturePath, WorldGeometry world,
         V Aim = default, int Seed = 258, int Frames = 210, float EvadeAt = 0, V Evade = default,
         int EnemyHP = 160, bool ResetOnHit = false, bool Repeat = false, bool AimProbe = false,
         V MovementInput = default, int MovementFrom = 1, int MovementUntil = int.MaxValue, int OrderAt = 1,
-        bool Autonomous = false, int FixedResetAt = -1);
-    private ReviewCase[] Cases => movementReview ? MovementCases : impactReview ? ImpactCases : VfxCases;
+        bool Autonomous = false, int FixedResetAt = -1, string? PlayerSpecies = null);
+    private ReviewCase[] Cases => newMovesReview ? NewMoveCases : movementReview ? MovementCases : impactReview ? ImpactCases : VfxCases;
+    private static readonly ReviewCase[] NewMoveCases =
+    [
+        new("pound", "pound", new(170,135), new(208,135), 0, V.UnitX, Frames:150, PlayerSpecies:"0252"),
+        new("leafage", "leafage", new(170,135), new(220,135), 1, V.UnitX, Frames:150, PlayerSpecies:"0252"),
+        new("quick-attack", "quick-attack", new(170,135), new(208,135), 2, V.UnitX, Frames:150, PlayerSpecies:"0252"),
+        new("leer", "leer", new(170,135), new(220,135), 3, V.UnitX, Frames:150, PlayerSpecies:"0252"),
+        new("scratch", "scratch", new(170,135), new(208,135), 0, V.UnitX, Frames:150, PlayerSpecies:"0255"),
+        new("ember", "ember", new(170,135), new(220,135), 1, V.UnitX, Frames:150, PlayerSpecies:"0255"),
+        new("peck", "peck", new(170,135), new(208,135), 2, V.UnitX, Frames:150, PlayerSpecies:"0255")
+    ];
     private static readonly ReviewCase[] MovementCases =
     [
         new("water-retreat", "water-gun", new(220,135), new(300,135), 1, V.UnitX, Frames: 180, MovementInput: -V.UnitX),

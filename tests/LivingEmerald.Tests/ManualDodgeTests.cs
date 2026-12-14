@@ -251,9 +251,10 @@ public sealed class ManualDodgeTests
         var expected = VisualRegressionTests.ReplayDigest();
         var actual = VisualRegressionTests.ReplayDigest(b =>
         {
-            if (b.ControlMode == PlayerControlMode.Autonomous) Assert.False(b.TryManualDodge());
-            Assert.False(b.Enemy.IsManualDodging);
-            Assert.Equal(0, b.Player.ManualDodgeCooldown);
+            if (b.ControlMode != PlayerControlMode.Autonomous) return;
+            var state = (b.Player.DodgeRemaining, b.Player.DodgeCooldown, b.Player.DodgeDirection);
+            Assert.False(b.TryManualDodge());
+            Assert.Equal(state, (b.Player.DodgeRemaining, b.Player.DodgeCooldown, b.Player.DodgeDirection));
         });
         Assert.Equal(expected, actual);
     }
