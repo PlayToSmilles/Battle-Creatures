@@ -72,7 +72,7 @@ public sealed class DeveloperLabTests
         lab.Edit(0, "190");
         lab.Edit(1, input);
         Assert.Equal(Route.Apply, lab.Key(Keys.Enter));
-        Assert.Null(lab.Panel.Apply((_, _, _) => throw new InvalidOperationException("Factory must not be called.")));
+        Assert.Null(lab.Panel.Apply((_, _, _, _) => throw new InvalidOperationException("Factory must not be called.")));
         Assert.True(lab.Panel.IsOpen);
         Assert.Equal(180, active.Player.Moves[1].Definition.ProjectileSpeed);
         Assert.Equal(115, active.Player.Moves[2].Definition.ProjectileSpeed);
@@ -115,7 +115,7 @@ public sealed class DeveloperLabTests
 
         lab.Open();
         Assert.Equal(Route.Apply, lab.Click(new(350, 150)));
-        var active = Assert.IsType<Battle>(lab.Panel.Apply((moves, _, _) => CreateBattle(moves)));
+        var active = Assert.IsType<Battle>(lab.Panel.Apply((moves, _, _, _) => CreateBattle(moves)));
         Assert.Equal(150, lab.Original["water-gun"].ProjectileSpeed);
         Assert.Equal(180, active.Player.Moves[1].Definition.ProjectileSpeed);
         Assert.Equal(active.Player.MaxHP, active.Player.HP);
@@ -134,7 +134,7 @@ public sealed class DeveloperLabTests
         Assert.Equal(Route.Consumed, lab.Click(new(350, 163))); // Restore changes the draft only.
         Assert.Equal(180, active.Player.Moves[1].Definition.ProjectileSpeed);
         Assert.Equal(Route.Apply, lab.Click(new(350, 150)));
-        var restored = Assert.IsType<Battle>(lab.Panel.Apply((moves, _, _) => CreateBattle(moves)));
+        var restored = Assert.IsType<Battle>(lab.Panel.Apply((moves, _, _, _) => CreateBattle(moves)));
         Assert.Equal(150, restored.Player.Moves[1].Definition.ProjectileSpeed);
         Assert.Equal(115, restored.Player.Moves[2].Definition.ProjectileSpeed);
         Assert.Equal(88, restored.Enemy.Moves[2].Definition.ProjectileSpeed);
@@ -146,7 +146,7 @@ public sealed class DeveloperLabTests
         lab.Open();
         lab.Edit(0, "180");
         Assert.Equal(Route.Apply, lab.Key(Keys.Enter));
-        Assert.Null(lab.Panel.Apply((_, _, _) => throw new InvalidDataException()));
+        Assert.Null(lab.Panel.Apply((_, _, _, _) => throw new InvalidDataException()));
         Assert.True(lab.Panel.IsOpen);
         var corrected = lab.Apply();
         Assert.Equal(180, corrected.Player.Moves[1].Definition.ProjectileSpeed);
@@ -265,7 +265,7 @@ public sealed class DeveloperLabTests
         lab.Open();
         lab.EditField(id, section, field, text);
         Assert.Equal(Route.Apply, lab.Key(Keys.Enter));
-        Assert.Null(lab.Panel.Apply((_, _, _) => throw new InvalidOperationException("Invalid draft reached battle creation.")));
+        Assert.Null(lab.Panel.Apply((_, _, _, _) => throw new InvalidOperationException("Invalid draft reached battle creation.")));
         Assert.True(lab.Panel.IsOpen);
     }
 
@@ -382,7 +382,7 @@ public sealed class DeveloperLabTests
             var reopened = new Lab(files);
             reopened.Open();
             reopened.Click(new(395, 177)); // Load.
-            var battle = Assert.IsType<Battle>(reopened.Panel.Apply((moves, _, accuracy) =>
+            var battle = Assert.IsType<Battle>(reopened.Panel.Apply((moves, _, accuracy, _) =>
                 new(new(new(0, 0, 600, 300)), moves, BattleSpecies.Player(), BattleSpecies.Enemy(), new(200, 150), new(250, 150),
                     accuracy: accuracy)));
             Assert.Equal(saved.Accuracy, battle.Accuracy);
@@ -390,7 +390,7 @@ public sealed class DeveloperLabTests
 
             reopened.Open();
             reopened.Click(new(395, 162)); // Restore all.
-            var reset = Assert.IsType<Battle>(reopened.Panel.Apply((moves, _, accuracy) =>
+            var reset = Assert.IsType<Battle>(reopened.Panel.Apply((moves, _, accuracy, _) =>
                 new(new(new(0, 0, 600, 300)), moves, BattleSpecies.Player(), BattleSpecies.Enemy(), new(200, 150), new(250, 150),
                     accuracy: accuracy)));
             Assert.Equal(ProjectileAccuracySettings.Default, reset.Accuracy);
@@ -436,7 +436,7 @@ public sealed class DeveloperLabTests
         var lab = new Lab();
         lab.Open();
         lab.EditField("bubble", 6, 0, "25");
-        Assert.Null(lab.Panel.Apply((_, _, _) => throw new InvalidOperationException("Invalid angles reached the battle factory.")));
+        Assert.Null(lab.Panel.Apply((_, _, _, _) => throw new InvalidOperationException("Invalid angles reached the battle factory.")));
     }
 
     [Theory]
@@ -447,7 +447,7 @@ public sealed class DeveloperLabTests
         var lab = new Lab(); lab.Open();
         lab.EditField(id, 0, 2, "17"); // PP, including the zero-power Status move.
         int? applied = null;
-        Assert.NotNull(lab.Panel.Apply((moves, _, _) =>
+        Assert.NotNull(lab.Panel.Apply((moves, _, _, _) =>
         {
             applied = moves[id].PP;
             Assert.Equal(lab.Original[id].Presentation, moves[id].Presentation);
@@ -512,7 +512,7 @@ public sealed class DeveloperLabTests
         public Battle Apply()
         {
             Assert.Equal(Route.Apply, Click(new(350, 150)));
-            return Assert.IsType<Battle>(Panel.Apply((moves, _, _) => CreateBattle(moves)));
+            return Assert.IsType<Battle>(Panel.Apply((moves, _, _, _) => CreateBattle(moves)));
         }
     }
 }

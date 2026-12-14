@@ -1,5 +1,29 @@
 # Arquitetura
 
+## Combinações e perfis comportamentais — PLE-004.6C
+
+`MoveUtility` usa a mesma estimativa marginal de benefício para status e efeitos secundários. O valor de um efeito secundário é ponderado pela chance configurada e pela estimativa de contato. A avaliação considera estágios, expiração, PP, recarga e a janela de aproveitamento. Ao voltar a escolher um golpe, `AutonomousController` lê o estado resultante do combate. Uma ordem automática que entrou em alcance é reavaliada antes de comprometer o golpe, com a margem de troca da PLE-004.6B. O executor continua responsável por sorteios, contato e aplicação do efeito.
+
+`BehaviorProfile` identifica uma de quatro preferências validadas. Cada instância de `Fighter` recebe seu perfil ao ser criada em `Battle`. Os pesos orientam o custo de aproximação, a exposição e o valor estimado dos efeitos. `ThreatAssessment` mantém a mesma percepção e a esquiva segue as regras compartilhadas com o manual. A espécie, o catálogo de golpes e os arquivos de configuração existentes conservam seus formatos.
+
+O Lab guarda os perfis de duelo em um rascunho da sessão e aplica os dois ao recriar a batalha. A aba SIM guarda a seleção de cada inscrito em `SimulationSettings`, com alternância por semente e perfis junto das espécies inscritas. A exportação versão 7 inclui a dupla de perfis e contagens de efeitos por golpe. [Critérios e validação](PLE-004.6C_REPORT.md)
+
+## Posicionamento e defesa autônomos — PLE-004.6B
+
+`AutonomousController` conserva a seleção de golpes, a ordem e a cadência. `TacticalPosition` compara ficar e deslocar-se em direções locais com o mesmo `MoveUtility`, usando posições sondadas por `WorldGeometry`. Em movimento livre, a intenção de posicionamento é reavaliada a cada 0,28 s. A ordem criada pela IA pode mudar na próxima decisão de golpe quando houver ganho claro. Uma ordem explícita continua pertencendo ao jogador. Durante a ação comprometida, a translação já escolhida pode continuar até expirar, com o multiplicador da fase e a mira preservada.
+
+`ThreatAssessment` estima contato a partir de projéteis vivos e da direção comprometida de investidas observáveis. A avaliação usa a varredura de projéteis do `Battle`, a janela de investida e as consultas de geometria existentes. Primeiro procura uma passada normal. Uma esquiva autorizada é executada pelo mesmo caminho de 22 px, 0,16 s e recarga de 0,8 s que atende a tecla Espaço. A reação usa apenas a geometria e os eventos já visíveis.
+
+O Lab reaproveita a camada de IA para mostrar objetivo, direção, ameaça e decisão defensiva por combatente. `BattleSimulation` agrega esquivas pelo evento compartilhado e contabiliza contornos locais. [Critérios e validação](PLE-004.6B_REPORT.md)
+
+## Seleção autônoma de golpes — PLE-004.6A
+
+`AutonomousController` continua responsável pela cadência de decisão, pela ordem pendente e pela movimentação existente. Quando a seleção automática está habilitada e o combatente está livre, `MoveUtility` avalia os slots com o estado atual do duelo. Empates seguem a ordem dos slots. Aproximação e preparação continuam nos caminhos existentes de `AutonomousController` e `Battle.TryStart`.
+
+`MoveUtility` usa `Damage.Calculate` para estimar dano e comparar estágios hipotéticos. `Battle` e a IA compartilham o cálculo da duração de execução e a consulta da linha necessária à preparação. O executor continua calculando dano e efeitos no contato real. Os relógios de `Fighter`, a geometria de `WorldGeometry` e o RNG da batalha continuam sendo as fontes do estado, colisões e sorteios da execução.
+
+A camada **Estado e golpes da IA**, no Developer Lab, habilita uma fotografia da última decisão por combatente. `BattleDebugView` lê a fotografia; a seleção e o simulador continuam operando no Core. `BattleSimulation` usa o controlador em ambos os lados. Na arena, o rival escolhe os golpes e Tab preserva o modo em que o jogador dá ordens enquanto o movimento é autônomo. [Critérios e validação](PLE-004.6A_REPORT.md)
+
 ## Navegação da aplicação — PLE-004.5A/B/C
 
 `Screens/GameScreen.cs` contém os identificadores das quatro telas, os nós imutáveis ScreenState e a pilha concreta ScreenNavigation. Não é um framework de cenas: não há interfaces de telas, factories, DI, bus ou dependência de navegação no Core. MainMenuScreen executa entrada/desenho do menu; CharacterSelectionScreen executa a seleção e SettingsScreen edita preferências. PrototypeGame coordena a pilha e o ciclo da arena, preservando Battle e Lab.

@@ -142,13 +142,27 @@ Após concluir os novos golpes e cadastrar Treecko/Torchic:
 - [x] 486 testes aprovados, execução nativa Windows e publicação jogável. [Relatório](PLE-004.5C_REPORT.md).
 - [ ] Aprovação visual e funcional das configurações pelo responsável.
 
+**PLE-004.6 — Inteligência artificial**
+
+- [x] **PLE-004.6A — Seleção estratégica de golpes** implementada. Avaliação por utilidade, diagnóstico no Lab e comparação reproduzível. [Relatório para revisão](PLE-004.6A_REPORT.md).
+- [x] Aprovação técnica e visual da PLE-004.6A pelo responsável, registrada no pedido PLE-004.6B.
+- [x] **PLE-004.6B — Posicionamento estratégico e defesa** implementada. Movimento por utilidade, defesa com a esquiva compartilhada e ensaio comparativo. [Relatório para revisão](PLE-004.6B_REPORT.md).
+- [x] Aprovação técnica e visual da PLE-004.6B pelo responsável, registrada no pedido PLE-004.6C.
+- [x] **PLE-004.6C — Combinações e perfis comportamentais** implementada. Efeitos secundários na utilidade, quatro perfis por sessão do Lab e exportação versão 7. [Relatório para revisão](PLE-004.6C_REPORT.md).
+- [x] Aprovação técnica e visual da PLE-004.6C pelo responsável, registrada no pedido PLE-004.7A.
+
+**PLE-004.7 — Balanceamento**
+
+- [x] **PLE-004.7A — Investigação de balanceamento**. Referência canônica, 1.000 duelos entre espécies e 960 espelhos entre perfis, diagnóstico e propostas isoláveis. [Relatório para revisão](PLE-004.7A_REPORT.md).
+- [ ] Revisão do diagnóstico e aprovação dos ajustes a testar pelo responsável.
+- [ ] **PLE-004.7B — Ajustes controlados de balanceamento**, conforme propostas aprovadas e avaliação jogável.
+
 Separar navegação da aplicação, estado de combate e ferramentas de desenvolvimento; preservar o Core independente das interfaces. Reutilizar PixelCanvas, CombatAudio, catálogos, carregador gráfico e construção de Battle. Não antecipar gerenciamento complexo de telas, criação de personagem, níveis, progressão ou mundo aberto. A regressão, avaliação e publicação da v0.2.0 serão planejadas no marco pertinente.
 
 As etapas propostas dependem de aprovação individual. Trabalhar exclusivamente em develop/v0.2.0; não realizar commits/pushes automaticamente, modificar main ou alterar v0.1.0.
 
 ## Após revisão
 
-- Avaliar a seleção de golpes contra imunidades e o planejamento de combinações de efeitos e ataques pela IA.
 - Definir progressão por níveis, revisar os atributos provisórios de Mudkip e Squirtle e balancear duelos entre espécies futuras.
 - Manter a possibilidade de substituir os recursos visuais e sonoros do protótipo.
 

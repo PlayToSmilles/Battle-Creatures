@@ -163,9 +163,8 @@ public sealed class AudioTests
         Assert.Single(b.Events, e => e.Kind == "dodge"); b.Reset();
         b.Order(0); Assert.DoesNotContain(b.Events, e => e.Kind == "execute");
         for (int i = 0; i < 120; i++) b.Update(Battle.FixedStepSeconds);
-        Assert.Single(b.Events, e => e.Kind == "execute" && e.MoveId == "tackle");
-        var effect = b.Events.Single(e => e.Kind == "execute");
-        Assert.Equal(b.Player.CombatantId, effect.SourceCombatantId);
+        var effect = Assert.Single(b.Events, e => e.Kind == "execute" && e.SourceCombatantId == b.Player.CombatantId);
+        Assert.Equal("tackle", effect.MoveId);
     }
 
     [Fact]

@@ -13,12 +13,13 @@ public enum DamageCategory { Physical, Special, Status }
 public enum AttributeKind { Attack, Defense, Speed, SpecialAttack, SpecialDefense, Accuracy }
 public enum BrainState { Idle, Moving, Approaching, Repositioning, Preparing, Executing, Recovering, Dodging, Defeated }
 
-// Experimental manual mechanic, independent of species speed and the AI's existing reaction.
+// Shared directional dodge, independent of species speed.
 public static class ManualDodgeSettings
 {
     public const float Distance = 22;
     public const float Duration = .16f;
     public const float Cooldown = .8f;
+    public const float Speed = Distance / Duration;
 }
 
 public sealed record MoveDefinition(string Id, string Name, Element Element, int Power, float Range,
@@ -26,7 +27,10 @@ public sealed record MoveDefinition(string Id, string Name, Element Element, int
     string Animation, float ProjectileSpeed = 0, float ProjectileRadius = 0,
     AttributeKind? Debuff = null, float DebuffDuration = 0, int StageDelta = 0,
     ImpactSettings? Impact = null, MovementSettings? Movement = null,
-    DamageCategory DamageCategory = (DamageCategory)(-1), float DebuffChance = 100, MovePresentation? Presentation = null);
+    DamageCategory DamageCategory = (DamageCategory)(-1), float DebuffChance = 100, MovePresentation? Presentation = null)
+{
+    public float ExecutionDuration(AnimationClip clip) => Math.Max(Execution, (float)clip.Duration);
+}
 
 // Passive presentation references only. No simulation rule selects or interprets a style.
 public sealed record MovePresentation(string VisualStyle, string SoundSet);
@@ -166,7 +170,8 @@ public static class Damage
     public static int Calculate(Fighter attacker, Fighter defender, MoveDefinition move) =>
         Calculate(attacker, defender, move, out _);
 
-    internal static int Calculate(Fighter attacker, Fighter defender, MoveDefinition move, out float? effectiveness)
+    internal static int Calculate(Fighter attacker, Fighter defender, MoveDefinition move, out float? effectiveness,
+        (Fighter Fighter, AttributeKind Attribute, int Stage)? preview = null, float afterSeconds = 0)
     {
         effectiveness = null;
         if (move.Power == 0 || move.DamageCategory == DamageCategory.Status) return 0;
@@ -174,9 +179,20 @@ public static class Damage
         effectiveness = type;
         if (type == 0) return 0;
 
-        float attack = attacker.Effective(move.DamageCategory == DamageCategory.Physical ? AttributeKind.Attack : AttributeKind.SpecialAttack);
-        float defense = defender.Effective(move.DamageCategory == DamageCategory.Physical ? AttributeKind.Defense : AttributeKind.SpecialDefense);
+        float attack = Effective(attacker, move.DamageCategory == DamageCategory.Physical ? AttributeKind.Attack : AttributeKind.SpecialAttack);
+        float defense = Effective(defender, DefenseAttribute(move));
         float stab = attacker.Element == move.Element || attacker.SecondaryElement == move.Element ? 1.5f : 1;
         return Math.Max(1, (int)MathF.Floor(((2 * 12 / 5f + 2) * move.Power * attack / Math.Max(1, defense) / 50 + 2) * stab * type));
+
+        float Effective(Fighter fighter, AttributeKind attribute)
+        {
+            if (preview is { } change && change.Fighter == fighter && change.Attribute == attribute)
+                return fighter.EffectiveAtStage(attribute, change.Stage);
+            return afterSeconds <= 0 || fighter.EffectRemaining(attribute) > afterSeconds
+                ? fighter.Effective(attribute) : fighter.BaseAttribute(attribute);
+        }
     }
+
+    internal static AttributeKind DefenseAttribute(MoveDefinition move) =>
+        move.DamageCategory == DamageCategory.Physical ? AttributeKind.Defense : AttributeKind.SpecialDefense;
 }

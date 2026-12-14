@@ -98,7 +98,7 @@ public sealed class BattleDebugTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public void RepeatedProjectionDoesNotChangeBattleResults(bool mirror)
+    public void ProjectionAndAiReadoutsDoNotChangeBattleResults(bool mirror)
     {
         var moves = Moves();
         var world = new WorldGeometry(new(24, 82, 432, 118), [new(78, 100, 18, 13)]);
@@ -107,8 +107,10 @@ public sealed class BattleDebugTests
         var control = Create();
         var observed = Create();
         int projected = 0;
+        int decisions = 0;
         for (int i = 0; i < 600; i++)
         {
+            observed.CaptureAiDecisions = (i / 90) % 2 == 0;
             if (i % 100 == 0)
             {
                 control.SetManualAim(control.Enemy.Position - control.Player.Position);
@@ -117,6 +119,14 @@ public sealed class BattleDebugTests
             }
             control.Update(1f / 60);
             observed.Update(1f / 60);
+            Assert.Null(control.Enemy.LastAiDecision);
+            Assert.Null(control.Enemy.LastAiPosition);
+            if (observed.Enemy.LastAiDecision != null) decisions++;
+            if (!observed.CaptureAiDecisions)
+            {
+                Assert.Null(observed.Enemy.LastAiDecision);
+                Assert.Null(observed.Enemy.LastAiPosition);
+            }
             // Alternate rendering with the layers enabled and disabled during ongoing combat.
             if ((i / 10) % 2 == 0)
                 foreach (var shot in observed.Projectiles)
@@ -135,12 +145,14 @@ public sealed class BattleDebugTests
             observed.Events.Clear();
         }
         Assert.True(projected > 0);
+        Assert.True(decisions > 0);
         Assert.True(control.Hits > 0);
     }
 
     private static object Actor(Fighter fighter) =>
         (fighter.CombatantId, fighter.HP, fighter.Position, fighter.Velocity, fighter.Aim, fighter.State, fighter.PhaseTime,
-            fighter.Active?.Definition.Id, fighter.PendingSlot, fighter.Moves[1].PP, fighter.Moves[1].Cooldown, fighter.EscapeTime);
+            fighter.Active?.Definition.Id, fighter.PendingSlot, fighter.Moves[1].PP, fighter.Moves[1].Cooldown, fighter.EscapeTime,
+            fighter.DodgeRemaining, fighter.DodgeCooldown, fighter.DodgeDirection);
 
     private static object Shot(Projectile shot) => (shot.Owner.CombatantId, shot.Move.Id, shot.Position, shot.Distance, shot.Direction);
 

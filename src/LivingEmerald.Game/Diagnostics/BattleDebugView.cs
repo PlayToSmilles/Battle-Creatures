@@ -38,7 +38,7 @@ internal sealed class BattleDebugView(PixelCanvas canvas, int width, int height)
         (DebugLayer.Anchors, "ANCORAS DOS SPRITES", new(249, 157, 235)),
         (DebugLayer.State, "ESTADO DO COMBATENTE", BattlefieldView.Cream),
         (DebugLayer.Phase, "FASE DO ATAQUE", BattlefieldView.Cream),
-        (DebugLayer.Ai, "ESTADO DA IA", BattlefieldView.Cream),
+        (DebugLayer.Ai, "ESTADO E GOLPES DA IA", BattlefieldView.Cream),
         (DebugLayer.Speed, "VELOCIDADE EFETIVA", BattlefieldView.Cream),
         (DebugLayer.Slots, "PP E RECARGAS", BattlefieldView.Cream)
     ];
@@ -90,6 +90,11 @@ internal sealed class BattleDebugView(PixelCanvas canvas, int width, int height)
         }
         if (layers.HasFlag(DebugLayer.Movement))
             Arrow(actor.Position, actor.Velocity * .25f, ColorOf(DebugLayer.Movement));
+        if (layers.HasFlag(DebugLayer.Ai) && actor.Active == null && actor.LastAiPosition is { } plan && plan.Direction != Vector2.Zero)
+        {
+            Arrow(actor.Position, plan.Direction * 16, BattlefieldView.Teal);
+            Cross(plan.Goal, 2, BattlefieldView.Teal);
+        }
         if (!layers.HasFlag(DebugLayer.Anchors)) return;
         var anchors = sprites[actor.SpeciesId].CurrentAnchors(actor);
         // SpriteSet rounds the rendered feet to a logical pixel. VFX anchors retain fractional positions.
@@ -127,9 +132,31 @@ internal sealed class BattleDebugView(PixelCanvas canvas, int width, int height)
             Row(actor.Active is { } active ? Invariant($"{Phase(actor.State)} {actor.PhaseTime:0.00}S / {active.Definition.Name}") : "SEM ATAQUE ATIVO");
         if (layers.HasFlag(DebugLayer.Ai))
         {
-            string navigation = actor.DodgeTime > 0 ? "ESQUIVA" : actor.EscapeTime > 0 ? "DESVIO" : actor.State.ToString();
+            string navigation = actor.IsDodging ? "ESQUIVA" : actor.EscapeTime > 0 ? "DESVIO" : actor.State.ToString();
             string order = actor.PendingSlot is int pending ? $" / FILA {pending + 1}" : "";
-            Row(manual ? "CONTROLE MANUAL" + order : "IA " + navigation + order);
+            Row(manual ? "CONTROLE MANUAL" + order : $"{ProfileLabel(actor.Profile)} / {navigation}{order}");
+            if (!manual && actor.LastAiPosition is { } plan)
+            {
+                if (actor.Active == null)
+                    Row(Invariant($"{PositionKind(plan.Kind)} {plan.Goal.X:0},{plan.Goal.Y:0} {PositionReason(plan.Reason)} R {plan.ExposureCost:0.00}"));
+                if (plan.ContactSeconds is float time)
+                    Row(Invariant($"{plan.ThreatMove} {time:0.00}S {DefenseReason(plan.Defense)}"));
+            }
+            if (!manual && actor.LastAiDecision is { } decision)
+            {
+                string selected = decision.SelectedSlot is int chosen ? Invariant($"{chosen + 1}") : "-";
+                Row(Invariant($"{decision.Time:0.0}S / ESCOLHA {selected}{(decision.Retained ? " MANTEVE FILA" : "")}"));
+                Row(Invariant($"PESO EFEITO {decision.EffectWeight:0.00} APROX {decision.ApproachCost:0.00}"));
+                for (int i = 0; i < decision.Moves.Count; i++)
+                {
+                    var option = decision.Moves[i];
+                    string effect = option.ExpectedEffect > 0 ? Invariant($" EF {option.ExpectedEffect:0.0}") : "";
+                    Row(Invariant($"{i + 1} {actor.Moves[i].Definition.Name} {option.Score:0.0}{effect} {AiReason(option.Reason)}"),
+                        i == decision.SelectedSlot ? BattlefieldView.Teal : null);
+                }
+                if (decision.SelectedSlot is int slot && decision.Moves[slot].ExploitedDefense is { } defense)
+                    Row($"APROVEITA {StatEffect.Label(defense)} REDUZIDA", BattlefieldView.Teal);
+            }
         }
         if (layers.HasFlag(DebugLayer.Speed))
             Row(Invariant($"VEL {actor.Velocity.Length():0.0} PX/S"));
@@ -158,6 +185,44 @@ internal sealed class BattleDebugView(PixelCanvas canvas, int width, int height)
         BrainState.Executing => "EXEC",
         BrainState.Recovering => "RECUP",
         _ => state.ToString()
+    };
+
+    private static string AiReason(AiMoveReason reason) => reason switch
+    {
+        AiMoveReason.Ready => "PRONTO",
+        AiMoveReason.Approach => "DISTANTE",
+        AiMoveReason.BlockedLine => "OBSTACULO",
+        AiMoveReason.NoPP => "SEM PP",
+        AiMoveReason.Cooldown => "RECARGA",
+        AiMoveReason.Immune => "IMUNE",
+        _ => "SEM BENEFICIO"
+    };
+
+    internal static string ProfileLabel(BehaviorProfile profile) => profile switch
+    {
+        BehaviorProfile.Aggressive => "AGRESSIVO",
+        BehaviorProfile.Cautious => "CAUTELOSO",
+        BehaviorProfile.Strategic => "ESTRATEGICO",
+        _ => "EQUILIBRADO"
+    };
+
+    private static string PositionKind(AiPositionKind kind) => kind switch
+    {
+        AiPositionKind.Approach => "APROXIMA", AiPositionKind.Retreat => "RECUA", AiPositionKind.Circle => "LATERAL",
+        AiPositionKind.ClearLine => "BUSCA LINHA", AiPositionKind.Detour => "CONTORNA", AiPositionKind.Dodge => "ESQUIVA", _ => "MANTEM"
+    };
+
+    private static string PositionReason(AiPositionReason reason) => reason switch
+    {
+        AiPositionReason.Order => "ORDEM", AiPositionReason.Obstacle => "OBSTACULO", AiPositionReason.Threat => "AMEACA",
+        AiPositionReason.NoSpace => "SEM ESPACO", AiPositionReason.NoOpportunity => "SEM GOLPE", _ => "VANTAGEM"
+    };
+
+    private static string DefenseReason(AiDefenseReason reason) => reason switch
+    {
+        AiDefenseReason.WalkingSuffices => "PASSO BASTA", AiDefenseReason.Dodge => "ESQUIVOU",
+        AiDefenseReason.DodgeUnavailable => "ESQUIVA INDISP.", AiDefenseReason.NoSafeDodge => "SEM ROTA SEGURA",
+        AiDefenseReason.ReactionMissed => "SEM REACAO", _ => ""
     };
 
     private void Label(string value, int x, int y, int maxWidth, Color color)

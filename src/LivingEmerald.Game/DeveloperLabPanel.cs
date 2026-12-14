@@ -179,7 +179,8 @@ internal sealed partial class DeveloperLabPanel
         _ => false
     };
 
-    public Battle? Apply(Func<Dictionary<string, MoveDefinition>, SpeciesCatalog?, ProjectileAccuracySettings, Battle> createBattle)
+    public Battle? Apply(Func<Dictionary<string, MoveDefinition>, SpeciesCatalog?, ProjectileAccuracySettings,
+        (BehaviorProfile Player, BehaviorProfile Enemy), Battle> createBattle)
     {
         try
         {
@@ -187,12 +188,13 @@ internal sealed partial class DeveloperLabPanel
             var normalized = ReadDraft(candidate);
             var species = BuildSpeciesCandidate(candidate);
             var accuracy = BuildAccuracy();
-            var battle = createBattle(candidate, species, accuracy);
+            var battle = createBattle(candidate, species, accuracy, draftProfiles);
             activeAccuracy = accuracy;
             ReadAccuracyDraft(accuracy);
             active = candidate;
             draft = normalized;
             activeSpecies = species;
+            activeProfiles = draftProfiles;
             if (species != null) ReadSpeciesDraft(species);
             IsOpen = false;
             SetStatus("");
@@ -429,7 +431,7 @@ internal sealed partial class DeveloperLabPanel
 
     private void ReadEdit(IReadOnlySet<Keys> presses, Queue<char> text)
     {
-        if (simulationTab ? SimulationRunning || SimulationSpeciesChoice : ValueChoice) return;
+        if (simulationTab ? SimulationRunning || SimulationSelectsValue : ValueChoice) return;
         if (presses.Contains(Keys.Back) && !text.Contains('\b')) EditBackspace();
         foreach (var character in text)
         {
@@ -510,7 +512,7 @@ internal sealed partial class DeveloperLabPanel
         if (simulationTab)
         {
             if (Bounds(panel, Control.SectionPrevious).Contains(point)) return Control.SectionPrevious;
-            if (SimulationSpeciesChoice)
+            if (SimulationSelectsValue)
             {
                 if (Bounds(panel, Control.ValuePrevious).Contains(point)) return Control.ValuePrevious;
                 if (Bounds(panel, Control.ValueNext).Contains(point)) return Control.ValueNext;
@@ -604,14 +606,14 @@ internal sealed partial class DeveloperLabPanel
 
         void DrawSimulationControls()
         {
-            Text("SIMULACAO EM LOTE", 15, teal);
+            Text($"1 {BattleDebugView.ProfileLabel(simulationProfiles.First)} / 2 {BattleDebugView.ProfileLabel(simulationProfiles.Second)}", 15, teal);
             Text($"1 {SimulationSpecies(simulationFirst).Name} / 2 {SimulationSpecies(simulationSecond).Name}", 24, cream);
             Text($"{simulationNumbers[0]} LUTAS / LIM {simulationNumbers[2]}S / SEM {simulationNumbers[1]}", 34, cream);
             Selector(Control.SectionPrevious, Control.SectionNext, simulationFields[simulationField]);
             var field = Bounds(panel, Control.Value);
             canvas.Panel(field.X, field.Y, field.Width, field.Height, fill, focus == Control.Value ? teal : cream);
             canvas.Text(Clip(SimulationValue, (field.Width - 60) / 6), field.X + 5, field.Y + 3, cream);
-            if (SimulationSpeciesChoice)
+            if (SimulationSelectsValue)
             {
                 Button(Control.ValuePrevious, "<");
                 Button(Control.ValueNext, ">");
@@ -682,9 +684,9 @@ internal sealed partial class DeveloperLabPanel
         Selector(Control.FieldPrevious, Control.FieldNext, speciesTab ? SpeciesFieldName :
             AccuracySection ? accuracyFields[fieldIndex] : SelectedField.Label);
 
-        string origin = "ORIG " + (speciesTab ? DisplayValue(SpeciesComparison(originalSpecies!, SelectedSpecies)) :
+        string origin = "ORIG " + (speciesTab ? DisplayValue(SpeciesComparison(originalSpecies!, SelectedSpecies, default)) :
             AccuracySection ? AccuracyText(originalAccuracy, fieldIndex) : SelectedField.Read(Selected));
-        string activeLabel = "ATIVO " + (speciesTab ? DisplayValue(SpeciesComparison(activeSpecies!, ActiveSpecies)) :
+        string activeLabel = "ATIVO " + (speciesTab ? DisplayValue(SpeciesComparison(activeSpecies!, ActiveSpecies, activeProfiles)) :
             AccuracySection ? AccuracyText(activeAccuracy, fieldIndex) : SelectedField.Read(active[Selected.Id]));
         canvas.Text(Clip(origin, (panel.Width - 24) / 12), panel.X + 10, panel.Y + 76, cream);
         canvas.Text(Clip(activeLabel, (panel.Width - 24) / 12), panel.Center.X + 2, panel.Y + 76, teal);

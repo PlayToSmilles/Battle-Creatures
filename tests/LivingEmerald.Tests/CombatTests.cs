@@ -185,7 +185,8 @@ public sealed class CombatTests(ITestOutputHelper output)
         {
             if (b.Player.Active == null && b.Player.PendingSlot == null)
             {
-                foreach (int slot in new[] { 0, 1, 2 })
+                // Growl reduces the rival's physical pressure before the offensive orders.
+                foreach (int slot in new[] { 3, 0, 1, 2 })
                     if (b.Player.Moves[slot].Available) { b.Order(slot); break; }
             }
             b.Update(1f / 60);
@@ -198,7 +199,7 @@ public sealed class CombatTests(ITestOutputHelper output)
     {
         var results = new List<string>();
         bool won = false;
-        foreach (var priority in new[] { new[] { 1, 0, 2 }, new[] { 0, 1, 2 }, new[] { 3, 0, 1, 2 }, new[] { 2, 0, 1 } })
+        foreach (var priority in new[] { new[] { 1, 0, 2 }, new[] { 0, 1, 2 }, new[] { 3, 0, 1, 2 }, new[] { 2, 0, 1 }, new[] { 3, 1, 0, 2 } })
         {
             var template = Create();
             var b = new Battle(new WorldGeometry(new(24, 82, 432, 118),

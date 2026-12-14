@@ -13,6 +13,8 @@ public sealed class MoveSlot(MoveDefinition definition)
 public sealed class Fighter
 {
     public SpeciesDefinition Species { get; }
+    public BehaviorProfile Profile { get; }
+    internal BehaviorPreferences Preferences { get; }
     public string CombatantId { get; }
     public string Name => Species.Name;
     public string SpeciesId => Species.Id;
@@ -33,18 +35,26 @@ public sealed class Fighter
     public BrainState State { get; internal set; }
     public MoveSlot[] Moves { get; }
     public int? PendingSlot { get; internal set; }
+    internal bool AutomaticOrder { get; set; }
     public MoveSlot? Active { get; internal set; }
     public float PhaseTime { get; internal set; }
     public float HurtTime { get; internal set; }
     public float DefeatedTime { get; internal set; }
-    public float DodgeTime { get; internal set; }
-    public Vector2 DodgeDirection { get; internal set; }
-    public float ManualDodgeRemaining { get; internal set; }
-    public float ManualDodgeCooldown { get; private set; }
-    public Vector2 ManualDodgeDirection { get; private set; }
-    public bool IsManualDodging => ManualDodgeRemaining > 0;
+    public float DodgeRemaining { get; internal set; }
+    public float DodgeCooldown { get; private set; }
+    public Vector2 DodgeDirection { get; private set; }
+    public bool IsDodging => DodgeRemaining > 0;
+    public float ManualDodgeRemaining => DodgeRemaining;
+    public float ManualDodgeCooldown => DodgeCooldown;
+    public Vector2 ManualDodgeDirection => DodgeDirection;
+    public bool IsManualDodging => IsDodging;
     public float ReactionClock { get; internal set; }
     public float DecisionClock { get; internal set; } = 1.4f;
+    public AiDecision? LastAiDecision { get; internal set; }
+    public AiPositionDecision? LastAiPosition { get; internal set; }
+    internal TacticalMove PositionPlan { get; set; }
+    internal float PositionUntil { get; set; }
+    internal float DefendUntil { get; set; }
     internal float BlockedTime { get; set; }
     public float EscapeTime { get; internal set; }
     internal Vector2 EscapeDirection { get; set; }
@@ -74,23 +84,23 @@ public sealed class Fighter
     internal void Push(Vector2 direction, float distance)
     {
         if (Defeated || distance <= 0) return;
-        CancelManualDodge();
+        CancelDodge();
         KnockbackDirection = WorldGeometry.NormalizeMovement(direction);
         knockbackDistance = Math.Clamp(distance, 0, 24);
         knockbackElapsed = 0; KnockbackRemaining = KnockbackDuration;
     }
     internal void ClearPush() { KnockbackRemaining = 0; KnockbackDirection = Vector2.Zero; }
-    internal void BeginManualDodge(Vector2 direction)
+    internal void BeginDodge(Vector2 direction)
     {
-        ManualDodgeDirection = direction;
-        ManualDodgeRemaining = ManualDodgeSettings.Duration;
-        ManualDodgeCooldown = ManualDodgeSettings.Cooldown;
+        DodgeDirection = direction;
+        DodgeRemaining = ManualDodgeSettings.Duration;
+        DodgeCooldown = ManualDodgeSettings.Cooldown;
         Facing = direction; Velocity = Vector2.Zero; State = BrainState.Dodging;
     }
-    internal void CancelManualDodge()
+    internal void CancelDodge()
     {
-        if (!IsManualDodging) return;
-        ManualDodgeRemaining = 0;
+        if (!IsDodging) return;
+        DodgeRemaining = 0;
         Velocity = Vector2.Zero;
         if (!Defeated) State = BrainState.Idle;
     }
@@ -109,9 +119,11 @@ public sealed class Fighter
     }
 
     public Fighter(string combatantId, SpeciesDefinition species, Vector2 position, Vector2 facing,
-        IReadOnlyDictionary<string, MoveDefinition> moves, Dictionary<string, AnimationClip> animations)
+        IReadOnlyDictionary<string, MoveDefinition> moves, Dictionary<string, AnimationClip> animations,
+        BehaviorProfile profile = BehaviorProfile.Balanced)
     {
         CombatantId = combatantId; Species = species; Position = position; Facing = facing; HP = MaxHP;
+        Profile = profile; Preferences = BehaviorPreferences.For(profile);
         Effects = effects.AsReadOnly();
         Moves = species.MoveIds.Select(id => new MoveSlot(moves[id])).ToArray();
         if (Moves.Length != 4) throw new ArgumentException("Exactly four slots required");
@@ -124,16 +136,23 @@ public sealed class Fighter
         AttributeKind.SpecialAttack => SpecialAttack, AttributeKind.SpecialDefense => SpecialDefense,
         _ => throw new ArgumentOutOfRangeException(nameof(kind))
     };
-    public int Stage(AttributeKind kind) => effects.FirstOrDefault(e => e.Kind == kind)?.Stage ?? 0;
-    public float EffectRemaining(AttributeKind kind) => effects.FirstOrDefault(e => e.Kind == kind)?.Remaining ?? 0;
+    public int Stage(AttributeKind kind) => FindEffect(kind)?.Stage ?? 0;
+    public float EffectRemaining(AttributeKind kind) => FindEffect(kind)?.Remaining ?? 0;
     public float Multiplier(AttributeKind kind) => StatEffect.Factor(Stage(kind));
-    public float Effective(AttributeKind kind) => BaseAttribute(kind) * Multiplier(kind);
+    public float Effective(AttributeKind kind) => EffectiveAtStage(kind, Stage(kind));
+    internal float EffectiveAtStage(AttributeKind kind, int stage) => BaseAttribute(kind) * StatEffect.Factor(stage);
+    private StatEffect? FindEffect(AttributeKind kind)
+    {
+        foreach (var effect in effects)
+            if (effect.Kind == kind) return effect;
+        return null;
+    }
     public StatChange ApplyEffect(AttributeKind kind, int delta, float duration)
     {
         if (!StatEffect.IsValidChange(kind, delta, duration))
             throw new ArgumentOutOfRangeException(nameof(delta), "Atributo, delta e duracao invalidos.");
-        int before = Stage(kind), after = Math.Clamp(before + delta, StatEffect.MinStage, StatEffect.MaxStage);
-        float remaining = after == 0 ? 0 : Math.Max(EffectRemaining(kind), duration);
+        int before = Stage(kind), after = StatEffect.StageAfter(before, delta);
+        float remaining = StatEffect.RemainingAfter(after, EffectRemaining(kind), duration);
         effects.RemoveAll(e => e.Kind == kind);
         if (after != 0) effects.Add(new(kind, after, remaining));
         return new(kind, before, after, remaining, after == 0 ? StatChangeKind.Neutralized :
@@ -143,12 +162,12 @@ public sealed class Fighter
     {
         HP = Math.Clamp(HP - Math.Max(0, damage), 0, MaxHP);
         HurtTime = .28f;
-        if (Defeated) { CancelManualDodge(); State = BrainState.Defeated; Active = null; PendingSlot = null; Velocity = Vector2.Zero; }
+        if (Defeated) { CancelDodge(); State = BrainState.Defeated; Active = null; PendingSlot = null; AutomaticOrder = false; Velocity = Vector2.Zero; }
     }
     internal void Tick(float dt, List<CombatEvent>? events = null)
     {
-        ManualDodgeCooldown = Math.Max(0, ManualDodgeCooldown - dt);
-        if (ManualDodgeCooldown < 1e-6f) ManualDodgeCooldown = 0;
+        DodgeCooldown = Math.Max(0, DodgeCooldown - dt);
+        if (DodgeCooldown < 1e-6f) DodgeCooldown = 0;
         foreach (var slot in Moves) slot.Cooldown = Math.Max(0, slot.Cooldown - dt);
         for (int i = effects.Count - 1; i >= 0; i--)
         {
@@ -170,6 +189,8 @@ public sealed class Fighter
 public sealed record StatEffect(AttributeKind Kind, int Stage, float Remaining)
 {
     public const int MinStage = -2, MaxStage = 2;
+    internal static int StageAfter(int before, int delta) => Math.Clamp(before + delta, MinStage, MaxStage);
+    internal static float RemainingAfter(int stage, float remaining, float duration) => stage == 0 ? 0 : Math.Max(remaining, duration);
     public static bool IsValidChange(AttributeKind kind, int delta, float duration) => Enum.IsDefined(kind) &&
         delta != 0 && delta >= MinStage && delta <= MaxStage && float.IsFinite(duration) && duration > 0;
     public static float Factor(int stage) => stage switch

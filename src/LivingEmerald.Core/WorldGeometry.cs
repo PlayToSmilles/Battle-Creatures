@@ -14,17 +14,27 @@ public sealed class WorldGeometry(Box bounds, IEnumerable<Box>? obstacles = null
 {
     public Box Bounds { get; } = bounds;
     public Box[] Obstacles { get; } = obstacles?.ToArray() ?? [];
-    public bool Blocked(Vector2 p, float radius) => p.X - radius < Bounds.X || p.Y - radius < Bounds.Y ||
-        p.X + radius > Bounds.Right || p.Y + radius > Bounds.Bottom || Obstacles.Any(o => o.IntersectsCircle(p, radius));
+    public bool Blocked(Vector2 p, float radius)
+    {
+        if (p.X - radius < Bounds.X || p.Y - radius < Bounds.Y || p.X + radius > Bounds.Right || p.Y + radius > Bounds.Bottom)
+            return true;
+        foreach (var obstacle in Obstacles)
+            if (obstacle.IntersectsCircle(p, radius)) return true;
+        return false;
+    }
 
     public static Vector2 NormalizeMovement(Vector2 direction) => direction.LengthSquared() > 1e-6f ? Vector2.Normalize(direction) : Vector2.Zero;
     public void MoveFighter(Fighter actor, Fighter other, Vector2 direction, float speed, float dt)
     {
         var previous = actor.Position;
-        actor.Position = Move(previous, actor.ConstrainMovement(NormalizeMovement(direction) * speed * actor.MovementMultiplier * dt), actor.Radius, other.Position, other.Radius);
+        actor.Position = PreviewMovement(actor, other, direction, speed, dt);
         actor.Velocity = (actor.Position - previous) / dt;
         if (actor.Active == null && actor.Velocity.LengthSquared() > 1) actor.Facing = NormalizeMovement(actor.Velocity);
     }
+
+    internal Vector2 PreviewMovement(Fighter actor, Fighter other, Vector2 direction, float speed, float seconds) =>
+        Move(actor.Position, actor.ConstrainMovement(NormalizeMovement(direction) * speed * actor.MovementMultiplier * seconds),
+            actor.Radius, other.Position, other.Radius);
 
     public float Clearance(Vector2 p, float radius)
     {
@@ -55,10 +65,13 @@ public sealed class WorldGeometry(Box bounds, IEnumerable<Box>? obstacles = null
         return true;
     }
 
-    public static bool SegmentHitsCircle(Vector2 a, Vector2 b, Vector2 center, float radius)
+    public static bool SegmentHitsCircle(Vector2 a, Vector2 b, Vector2 center, float radius) =>
+        DistanceSquaredToSegment(a, b, center) <= radius * radius;
+
+    internal static float DistanceSquaredToSegment(Vector2 a, Vector2 b, Vector2 point)
     {
         var delta = b - a;
-        float t = delta.LengthSquared() < 1e-8f ? 0 : Math.Clamp(Vector2.Dot(center - a, delta) / delta.LengthSquared(), 0, 1);
-        return Vector2.DistanceSquared(a + delta * t, center) <= radius * radius;
+        float t = delta.LengthSquared() < 1e-8f ? 0 : Math.Clamp(Vector2.Dot(point - a, delta) / delta.LengthSquared(), 0, 1);
+        return Vector2.DistanceSquared(a + delta * t, point);
     }
 }

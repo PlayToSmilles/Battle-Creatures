@@ -116,6 +116,8 @@ public sealed class MovementDuringAttackTests
     {
         var manual = Create(); var auto = Create(mode: PlayerControlMode.Autonomous);
         Commit(manual, manual.Player, 1, phase); Commit(auto, auto.Player, 1, phase);
+        auto.Player.PositionPlan = new(AiPositionKind.Approach, AiPositionReason.Order, Vector2.UnitX, auto.Player.Position + new Vector2(10, 0));
+        auto.Player.PositionUntil = TacticalPosition.Interval;
         manual.SetManualMovement(Vector2.UnitX); manual.Update(Dt); auto.Update(Dt);
         Assert.Equal(manual.Player.Position, auto.Player.Position); Assert.Equal(manual.Player.State, auto.Player.State);
         Assert.Equal(Vector2.UnitX, auto.Player.Facing); Assert.Equal(Vector2.UnitX, auto.Player.Aim);
@@ -123,7 +125,10 @@ public sealed class MovementDuringAttackTests
     [Theory] [InlineData(BrainState.Preparing, .5f)] [InlineData(BrainState.Executing, .35f)] [InlineData(BrainState.Recovering, 1f)]
     public void EnemyUsesSameProfileWithoutChangingCommittedState(BrainState phase, float factor)
     {
-        var b = Create(); Commit(b, b.Enemy, 1, phase); var start = b.Enemy.Position; b.Update(Dt);
+        var b = Create(); Commit(b, b.Enemy, 1, phase); var start = b.Enemy.Position;
+        b.Enemy.PositionPlan = new(AiPositionKind.Approach, AiPositionReason.Order, -Vector2.UnitX, start - new Vector2(10, 0));
+        b.Enemy.PositionUntil = TacticalPosition.Interval;
+        b.Update(Dt);
         Assert.Equal(start.X - 44 * factor / 60, b.Enemy.Position.X, 4);
         Assert.Equal(phase, b.Enemy.State); Assert.Equal(Vector2.UnitX, b.Enemy.Aim); Assert.Equal(Vector2.UnitX, b.Enemy.Facing);
     }

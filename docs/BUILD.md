@@ -1,5 +1,35 @@
 # Build e execução em Windows e Linux
 
+## Combinações e perfis no Developer Lab — PLE-004.6C
+
+```bash
+./artifacts/linux-ple004-6c/LivingEmerald.Game --developer-lab
+```
+
+No painel **F1 → Espécies → Duelo**, selecione **Perfil do jogador** e **Perfil do rival** pelos mesmos controles usados para escolher as espécies. **Aplicar e reiniciar** ativa os perfis na sessão, e **R** conserva os perfis aplicados. O jogador continua dando as ordens ao alternar para o modo autônomo com **Tab**. Para ver a IA escolhendo golpes, observe o rival ou rode um lote na aba **SIM**.
+
+Em **Debug → Estado e golpes da IA**, a leitura mostra o perfil, os pesos de aproximação e efeitos e a contribuição esperada `EF` por alternativa. A linha de posicionamento mostra o peso de risco `R`. A linha `APROVEITA` aparece quando o golpe escolhido prevê ganho sobre uma defesa reduzida no instante do contato. Na aba **SIM**, escolha **Perfil do primeiro** e **Perfil do segundo**. O JSON da versão 7 identifica os perfis em `settings` e conta `effectsApplied` por golpe. Os arquivos de espécies e golpes conservam seu formato e os perfis comportamentais do duelo ficam na sessão. [Relatório e reprodução](PLE-004.6C_REPORT.md)
+
+## Posicionamento e defesa no Developer Lab — PLE-004.6B
+
+```bash
+./artifacts/linux-ple004-6b/LivingEmerald.Game --developer-lab
+```
+
+Em **F1 → Debug**, ligue **Estado e golpes da IA** e feche o painel. A leitura mostra o objetivo e o motivo do movimento. A seta indica a direção e a cruz marca a posição sondada. Diante de uma ameaça, a linha adicional mostra o golpe, o tempo estimado até contato e a resposta. A aba **SIM** exporta as contagens de esquivas e recuperações de navegação junto das métricas de combate. [Cenários para avaliação e resultados](PLE-004.6B_REPORT.md)
+
+## Seleção de golpes no Developer Lab — PLE-004.6A
+
+Use a publicação Linux x64 autocontida a partir da raiz do repositório.
+
+```bash
+./artifacts/linux-ple004-6a/LivingEmerald.Game --developer-lab
+```
+
+Abra o painel com **F1**, escolha **Debug** e ligue **Estado e golpes da IA**. Feche o painel para avançar a batalha. A leitura do rival mostra o instante da última decisão, a escolha destacada e os quatro slots com pontuação e motivo. `DISTANTE` e `OBSTACULO` identificam ações que podem exigir aproximação. `SEM PP`, `RECARGA`, `IMUNE` e `SEM BENEFICIO` identificam alternativas descartadas. O botão **Desligar tudo** limpa a captura.
+
+Para trocar o rival, escolha **Espécies → Duelo → Rival** e use **Aplicar e reiniciar**. Para observar os dois lados selecionando golpes automaticamente, execute um lote na aba **SIM** e exporte o JSON. A reprodução em lote para o comparativo encontra-se no [relatório da etapa](PLE-004.6A_REPORT.md).
+
 ## Configurações do jogo — PLE-004.5C
 
 ```powershell

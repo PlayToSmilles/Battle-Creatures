@@ -6,10 +6,12 @@ namespace LivingEmerald.Game;
 
 internal sealed partial class DeveloperLabPanel
 {
-    private enum Choice { None, Element, SecondaryElement, Move, Species }
+    private enum Choice { None, Element, SecondaryElement, Move, Species, Profile }
     private const string NoSecondaryElement = "Nenhum";
     private static readonly string[] elements = Enum.GetNames<Element>();
     private static readonly string[] optionalElements = [NoSecondaryElement, .. elements];
+    private static readonly string[] behaviorChoices = Enum.GetNames<BehaviorProfile>();
+    private static readonly string[] duelFields = ["JOGADOR", "RIVAL", "PERFIL DO JOGADOR", "PERFIL DO RIVAL"];
     private sealed record SpeciesField(string Label, Func<SpeciesDefinition, string> Read,
         Func<SpeciesDefinition, string, SpeciesDefinition> Edit, Choice Choices = Choice.None);
 
@@ -36,6 +38,7 @@ internal sealed partial class DeveloperLabPanel
     private SpeciesCatalog? activeSpecies;
     private Dictionary<(string Id, SpeciesField Field), string> speciesDraft = [];
     private string draftPlayer = "", draftEnemy = "";
+    private (BehaviorProfile Player, BehaviorProfile Enemy) draftProfiles, activeProfiles;
     private bool speciesTab;
     private int speciesIndex, speciesSection, speciesField;
 
@@ -43,24 +46,31 @@ internal sealed partial class DeveloperLabPanel
     private SpeciesDefinition ActiveSpecies => activeSpecies!.Species.First(s => s.Id == SelectedSpecies.Id);
     private SpeciesField CurrentSpeciesField => speciesSection == 1 ? loadout[speciesField] : attributes[speciesField];
     private Choice CurrentChoice => speciesTab
-        ? speciesSection == 2 ? Choice.Species : CurrentSpeciesField.Choices : Choice.None;
+        ? speciesSection == 2 ? (speciesField < 2 ? Choice.Species : Choice.Profile) : CurrentSpeciesField.Choices : Choice.None;
     private string SpeciesSectionName => speciesSection switch { 1 => "GOLPES EQUIPADOS", 2 => "DUELO", _ => "ATRIBUTOS" };
-    private string SpeciesFieldName => speciesSection == 2 ? speciesField == 0 ? "JOGADOR" : "RIVAL" : CurrentSpeciesField.Label;
+    private string SpeciesFieldName => speciesSection == 2 ? duelFields[speciesField] : CurrentSpeciesField.Label;
 
     private string SpeciesValue
     {
-        get => speciesSection == 2 ? speciesField == 0 ? draftPlayer : draftEnemy : SpeciesText(SelectedSpecies, CurrentSpeciesField);
+        get => speciesSection != 2 ? SpeciesText(SelectedSpecies, CurrentSpeciesField) : speciesField switch
+        {
+            0 => draftPlayer, 1 => draftEnemy, 2 => draftProfiles.Player.ToString(), _ => draftProfiles.Enemy.ToString()
+        };
         set
         {
             if (speciesSection != 2) speciesDraft[(SelectedSpecies.Id, CurrentSpeciesField)] = value;
             else if (speciesField == 0) draftPlayer = value;
-            else draftEnemy = value;
+            else if (speciesField == 1) draftEnemy = value;
+            else if (speciesField == 2) draftProfiles.Player = Enum.Parse<BehaviorProfile>(value);
+            else draftProfiles.Enemy = Enum.Parse<BehaviorProfile>(value);
         }
     }
 
-    private string SpeciesComparison(SpeciesCatalog catalog, SpeciesDefinition species) => speciesSection == 2
-        ? speciesField == 0 ? catalog.PlayerId : catalog.EnemyId
-        : CurrentSpeciesField.Read(species);
+    private string SpeciesComparison(SpeciesCatalog catalog, SpeciesDefinition species,
+        (BehaviorProfile Player, BehaviorProfile Enemy) behaviors) => speciesSection != 2 ? CurrentSpeciesField.Read(species) : speciesField switch
+        {
+            0 => catalog.PlayerId, 1 => catalog.EnemyId, 2 => behaviors.Player.ToString(), _ => behaviors.Enemy.ToString()
+        };
 
     private static SpeciesField Stat(string label, Func<SpeciesDefinition, float> read,
         Func<SpeciesDefinition, float, SpeciesDefinition> edit) =>
@@ -70,7 +80,7 @@ internal sealed partial class DeveloperLabPanel
         speciesDraft.TryGetValue((species.Id, field), out var text) ? text : field.Read(species);
 
     private bool SpeciesPending => originalSpecies != null &&
-        (draftPlayer != activeSpecies!.PlayerId || draftEnemy != activeSpecies.EnemyId ||
+        (draftPlayer != activeSpecies!.PlayerId || draftEnemy != activeSpecies.EnemyId || draftProfiles != activeProfiles ||
         originalSpecies.Species.Zip(activeSpecies.Species).Any(pair =>
             attributes.Concat(loadout).Any(attribute => SpeciesText(pair.First, attribute) != attribute.Read(pair.Second))));
 
@@ -87,7 +97,7 @@ internal sealed partial class DeveloperLabPanel
                 speciesField = 0;
                 break;
             case Control.FieldNext:
-                int count = speciesSection switch { 1 => loadout.Length, 2 => 2, _ => attributes.Length };
+                int count = speciesSection switch { 1 => loadout.Length, 2 => duelFields.Length, _ => attributes.Length };
                 speciesField = Wrap(speciesField + step, count);
                 break;
             case Control.Value when CurrentChoice != Choice.None:
@@ -95,6 +105,7 @@ internal sealed partial class DeveloperLabPanel
                 {
                     Choice.Move => original.Select(move => move.Id).ToArray(),
                     Choice.Species => originalSpecies!.Species.Select(species => species.Id).ToArray(),
+                    Choice.Profile => behaviorChoices,
                     Choice.SecondaryElement => optionalElements,
                     _ => elements
                 };
@@ -108,6 +119,7 @@ internal sealed partial class DeveloperLabPanel
     {
         Choice.Move => active[value].Name,
         Choice.Species => SpeciesText(originalSpecies!.Species.First(s => s.Id == value), attributes[0]),
+        Choice.Profile => BattleDebugView.ProfileLabel(Enum.Parse<BehaviorProfile>(value)),
         _ => value
     };
 
@@ -160,6 +172,7 @@ internal sealed partial class DeveloperLabPanel
             speciesDraft.Clear();
             draftPlayer = originalSpecies!.PlayerId;
             draftEnemy = originalSpecies.EnemyId;
+            draftProfiles = default;
         }
         else foreach (var field in attributes.Concat(loadout)) speciesDraft.Remove((SelectedSpecies.Id, field));
         SetStatus(all ? "Especies e duelo restaurados no rascunho." : "Especie restaurada no rascunho.");

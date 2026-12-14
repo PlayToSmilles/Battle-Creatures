@@ -259,7 +259,7 @@ public sealed class AttributeStageTests
         var runner = new BattleSimulation(new(4, 258, 8), new(new(0, 0, 480, 270), [], 160, 130, 210, 130),
             moves, BattleSpecies.Player(), BattleSpecies.Enemy());
         var first = runner.Run(); var second = runner.Run();
-        Assert.Equal(5, first.FormatVersion); Assert.Equal(first.Battles, second.Battles);
+        Assert.Equal(7, first.FormatVersion); Assert.Equal(first.Battles, second.Battles);
         Assert.Equal(2, visible.Player.Stage(AttributeKind.SpecialDefense));
         Assert.Equal(5, visible.Player.EffectRemaining(AttributeKind.SpecialDefense));
         Assert.Equal(-1, moves["growl"].StageDelta);

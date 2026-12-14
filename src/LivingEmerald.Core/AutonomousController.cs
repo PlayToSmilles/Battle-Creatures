@@ -4,79 +4,129 @@ namespace LivingEmerald.Core;
 
 internal static class AutonomousController
 {
+    internal const float EscapeDuration = .65f;
+
     public static void Think(Battle battle, Fighter actor, Fighter target, bool enemy, bool autoSelect, float dt, Random random)
     {
         actor.Velocity = Vector2.Zero;
         if (actor.Defeated || target.Defeated) return;
+        if (actor.IsDodging) { battle.AdvanceDodge(actor, target, dt); return; }
         if (actor.Active != null)
         {
-            if (actor.MovementMultiplier > 0) Reposition(battle, actor, target, enemy, dt);
-            return; // No new decisions, dodge or order while committed.
+            if (actor.MovementMultiplier > 0 && battle.Time < actor.PositionUntil && actor.PositionPlan.Direction != Vector2.Zero)
+                Move(battle, actor, target, actor.PositionPlan.Direction, actor.MoveSpeed, dt);
+            return;
         }
         if (battle.Time < .8f) { actor.State = BrainState.Idle; return; }
 
-        // React only to already visible projectiles, periodically and with imperfect probability.
-        // Neither controller reads the other fighter's pending order, move selection or future aim.
+        bool observedThreat = false;
         if (actor.ReactionClock <= 0)
         {
-            actor.ReactionClock = .32f;
-            var threat = battle.Projectiles.FirstOrDefault(p => p.Owner != actor &&
-                Vector2.Distance(p.Position, actor.Position) < 64 &&
-                WorldGeometry.SegmentHitsCircle(p.Position, p.Position + p.Direction * 55, actor.Position, actor.Radius + p.Move.ProjectileRadius + 3));
-            if (threat != null && random.NextDouble() < .38)
+            actor.ReactionClock = ThreatAssessment.ReactionInterval;
+            if (ThreatAssessment.Find(battle, actor, target) is { } threat)
             {
-                actor.DodgeTime = .28f;
-                actor.DodgeDirection = new(-threat.Direction.Y, threat.Direction.X);
-                if (random.Next(2) == 0) actor.DodgeDirection *= -1;
+                observedThreat = true;
+                var (walk, safeWalk) = ThreatAssessment.Evade(battle, actor, target, threat, actor.MoveSpeed, threat.Duration, enemy);
+                var reason = AiDefenseReason.WalkingSuffices;
+                if (!safeWalk)
+                {
+                    if (!battle.CanDodge(actor, autonomous: true)) reason = AiDefenseReason.DodgeUnavailable;
+                    else
+                    {
+                        var (dodge, safeDodge) = ThreatAssessment.Evade(battle, actor, target, threat, ManualDodgeSettings.Speed,
+                            ManualDodgeSettings.Duration, enemy);
+                        if (!safeDodge) reason = AiDefenseReason.NoSafeDodge;
+                        else if (random.NextDouble() >= .38) reason = AiDefenseReason.ReactionMissed;
+                        else if (battle.TryDodge(actor, dodge.Direction, autonomous: true))
+                        {
+                            actor.PositionUntil = actor.DefendUntil = 0;
+                            actor.EscapeTime = actor.BlockedTime = 0;
+                            Capture(battle, actor, dodge with { Kind = AiPositionKind.Dodge }, threat, AiDefenseReason.Dodge);
+                            battle.AdvanceDodge(actor, target, dt);
+                            return;
+                        }
+                    }
+                }
+                if (walk.Direction != Vector2.Zero)
+                {
+                    actor.PositionPlan = walk;
+                    actor.DefendUntil = battle.Time + threat.Duration;
+                    actor.PositionUntil = 0;
+                    actor.EscapeTime = actor.BlockedTime = 0;
+                }
+                Capture(battle, actor, walk, threat, reason);
             }
         }
-        if (actor.DodgeTime > 0)
+        if (battle.Time < actor.DefendUntil)
         {
-            actor.DodgeTime -= dt; actor.State = BrainState.Dodging;
-            Move(battle, actor, target, actor.DodgeDirection, actor.MoveSpeed * 1.65f, dt); return;
+            actor.State = BrainState.Repositioning;
+            battle.World.MoveFighter(actor, target, actor.PositionPlan.Direction, actor.MoveSpeed, dt);
+            return;
+        }
+        if (actor.DefendUntil > 0)
+        {
+            actor.DefendUntil = 0;
+            actor.PositionPlan = default;
         }
 
-        if (autoSelect && actor.PendingSlot == null && actor.DecisionClock <= 0)
+        bool selectedNow = autoSelect && (actor.PendingSlot == null || actor.AutomaticOrder) && actor.DecisionClock <= 0;
+        if (selectedNow)
         {
             actor.DecisionClock = 1.05f + (float)random.NextDouble() * .65f;
-            var available = Enumerable.Range(0, 4).Where(i => actor.Moves[i].Available).ToArray();
-            if (available.Length > 0)
-            {
-                // Mix ranges and categories; no knowledge of the player's command.
-                int chosen = available[random.Next(available.Length)];
-                actor.PendingSlot = chosen;
-            }
+            SelectOrder(battle, actor, target);
         }
         if (actor.PendingSlot is int slot)
         {
             var move = actor.Moves[slot].Definition;
-            if (Battle.InRange(actor, target, move) && battle.World.ClearLine(actor.Position, target.Position, 3))
-            { battle.TryStart(actor, target); return; }
-            actor.State = BrainState.Approaching;
-            Move(battle, actor, target, WorldGeometry.NormalizeMovement(target.Position - actor.Position), actor.MoveSpeed, dt); return;
+            if (Battle.InRange(actor, target, move) && battle.HasTargetLine(actor, target))
+            {
+                // Refresh an automatic order at the transition from approach to commitment.
+                if (!selectedNow && actor.AutomaticOrder) SelectOrder(battle, actor, target);
+                if (actor.PendingSlot is int ready && Battle.InRange(actor, target, actor.Moves[ready].Definition))
+                { battle.TryStart(actor, target); return; }
+            }
         }
-        Reposition(battle, actor, target, enemy, dt);
+        if (battle.Time >= actor.PositionUntil)
+        {
+            actor.PositionPlan = TacticalPosition.Choose(battle, actor, target, enemy);
+            actor.PositionUntil = battle.Time + TacticalPosition.Interval;
+            if (!observedThreat) Capture(battle, actor, actor.PositionPlan);
+        }
+        if (actor.PositionPlan.Direction == Vector2.Zero)
+        {
+            actor.State = BrainState.Idle;
+            actor.EscapeTime = actor.BlockedTime = 0;
+            actor.Facing = WorldGeometry.NormalizeMovement(target.Position - actor.Position);
+            return;
+        }
+        actor.State = actor.PendingSlot.HasValue ? BrainState.Approaching :
+            actor.PositionPlan.Kind == AiPositionKind.Approach ? BrainState.Moving : BrainState.Repositioning;
+        Move(battle, actor, target, actor.PositionPlan.Direction, actor.MoveSpeed, dt);
     }
 
-    private static void Reposition(Battle battle, Fighter actor, Fighter target, bool enemy, float dt)
+    private static void SelectOrder(Battle battle, Fighter actor, Fighter target)
     {
-        var delta = target.Position - actor.Position;
-        float distance = delta.Length();
-        var toward = WorldGeometry.NormalizeMovement(delta);
-        bool committed = actor.Active != null;
-        if (distance > 125)
+        int? previous = actor.PendingSlot;
+        actor.PendingSlot = MoveUtility.Select(battle, actor, target, previous);
+        actor.AutomaticOrder = actor.PendingSlot.HasValue;
+        if (actor.PendingSlot != previous) actor.PositionUntil = 0;
+    }
+
+    private static void Capture(Battle battle, Fighter actor, TacticalMove move, ObservedThreat? threat = null,
+        AiDefenseReason defense = AiDefenseReason.None)
+    {
+        if (battle.CaptureAiDecisions)
+            actor.LastAiPosition = new(move.Kind, move.Reason, move.Direction, move.Goal, threat?.Move, threat?.ContactSeconds, defense,
+                actor.Preferences.ExposureCost);
+    }
+
+    private static void CaptureDetour(Battle battle, Fighter actor, Fighter target, Vector2 direction, float speed)
+    {
+        if (battle.CaptureAiDecisions && actor.Active == null)
         {
-            if (!committed) actor.State = BrainState.Moving;
-            Move(battle, actor, target, toward, actor.MoveSpeed, dt); return;
+            var goal = battle.World.PreviewMovement(actor, target, direction, speed, actor.EscapeTime);
+            Capture(battle, actor, new(AiPositionKind.Detour, AiPositionReason.Obstacle, direction, goal));
         }
-        // Orbit and maintain space; brief pauses communicate that these are autonomous creatures.
-        if (((int)(battle.Time * 1.6f) + (enemy ? 1 : 0)) % 6 == 0)
-        { if (!committed) { actor.State = BrainState.Idle; actor.Facing = toward; } return; }
-        if (!committed) actor.State = BrainState.Repositioning;
-        float sign = enemy ? -1 : 1;
-        var tangent = new Vector2(-toward.Y, toward.X) * sign;
-        var direction = tangent * .7f + toward * Math.Clamp((distance - 78) / 36, -1.3f, 1.3f);
-        Move(battle, actor, target, direction, actor.MoveSpeed * .78f, dt);
     }
 
     internal static void Move(Battle battle, Fighter actor, Fighter target, Vector2 direction, float speed, float dt)
@@ -96,15 +146,17 @@ internal static class AutonomousController
             if (actor.BlockedTime >= .18f)
             {
                 direction = FindSpace(battle, actor, target, direction);
-                actor.EscapeDirection = direction; actor.EscapeTime = .65f; actor.BlockedTime = 0;
+                actor.EscapeDirection = direction; actor.EscapeTime = EscapeDuration; actor.BlockedTime = 0;
                 actor.NavigationRecoveries++;
+                CaptureDetour(battle, actor, target, direction, speed);
             }
             else if (progress < lookAhead * .3f)
             {
                 // Slide locally while waiting to establish a persistent blockage.
                 float best = -1;
                 var desired = direction;
-                foreach (float angle in new[] { 0f, .7854f, -.7854f, 1.5708f, -1.5708f })
+                ReadOnlySpan<float> angles = [0f, .7854f, -.7854f, 1.5708f, -1.5708f];
+                foreach (float angle in angles)
                 {
                     var candidateDirection = Vector2.Transform(desired, Matrix3x2.CreateRotation(angle));
                     var end = battle.World.Move(actor.Position, candidateDirection * speed * dt, actor.Radius, target.Position, target.Radius);

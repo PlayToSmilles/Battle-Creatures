@@ -10,10 +10,14 @@ internal sealed partial class DeveloperLabPanel
             Control.SimulationTab, Control.DebugTab, Control.MovesTab, Control.SpeciesTab];
 
     private static readonly string[] simulationFields =
-        ["PRIMEIRO COMBATENTE", "SEGUNDO COMBATENTE", "QUANTIDADE DE BATALHAS", "SEMENTE INICIAL", "LIMITE EM SEGUNDOS"];
+        ["PRIMEIRO COMBATENTE", "SEGUNDO COMBATENTE", "QUANTIDADE DE BATALHAS", "SEMENTE INICIAL", "LIMITE EM SEGUNDOS",
+            "PERFIL DO PRIMEIRO", "PERFIL DO SEGUNDO"];
+    private const int FirstProfileField = 5;
+    private const int SecondProfileField = FirstProfileField + 1;
 
     private readonly string[] simulationNumbers = ["100", "258", "60"];
     private string simulationFirst = "", simulationSecond = "";
+    private (BehaviorProfile First, BehaviorProfile Second) simulationProfiles;
     private bool simulationTab;
     private int simulationField, completed, requested;
     private Task<BattleSimulationResult>? simulationTask;
@@ -22,6 +26,8 @@ internal sealed partial class DeveloperLabPanel
 
     private bool SimulationRunning => simulationTask != null;
     private bool SimulationSpeciesChoice => simulationField < 2;
+    private bool SimulationProfileChoice => simulationField >= FirstProfileField;
+    private bool SimulationSelectsValue => SimulationSpeciesChoice || SimulationProfileChoice;
 
     private SpeciesDefinition SimulationSpecies(string id) => activeSpecies!.Species.First(s => s.Id == id);
 
@@ -31,11 +37,13 @@ internal sealed partial class DeveloperLabPanel
         {
             0 => SimulationSpecies(simulationFirst).Name,
             1 => SimulationSpecies(simulationSecond).Name,
+            FirstProfileField => BattleDebugView.ProfileLabel(simulationProfiles.First),
+            SecondProfileField => BattleDebugView.ProfileLabel(simulationProfiles.Second),
             _ => simulationNumbers[simulationField - 2]
         };
         set
         {
-            if (!SimulationSpeciesChoice) simulationNumbers[simulationField - 2] = value;
+            if (!SimulationSelectsValue) simulationNumbers[simulationField - 2] = value;
         }
     }
 
@@ -47,7 +55,16 @@ internal sealed partial class DeveloperLabPanel
             simulationField = Wrap(simulationField + step, simulationFields.Length);
             return;
         }
-        if (focus != Control.Value || !SimulationSpeciesChoice) return;
+        if (focus != Control.Value || !SimulationSelectsValue) return;
+        if (SimulationProfileChoice)
+        {
+            var choice = simulationField == FirstProfileField ? simulationProfiles.First : simulationProfiles.Second;
+            var next = Enum.Parse<BehaviorProfile>(behaviorChoices[Wrap(Array.IndexOf(behaviorChoices, choice.ToString()) + step,
+                behaviorChoices.Length)]);
+            if (simulationField == FirstProfileField) simulationProfiles.First = next;
+            else simulationProfiles.Second = next;
+            return;
+        }
         var roster = activeSpecies!.Species;
         string id = simulationField == 0 ? simulationFirst : simulationSecond;
         int index = roster.IndexOf(SimulationSpecies(id));
@@ -66,7 +83,7 @@ internal sealed partial class DeveloperLabPanel
                 !int.TryParse(simulationNumbers[1], NumberStyles.Integer, CultureInfo.InvariantCulture, out int seed) ||
                 !int.TryParse(simulationNumbers[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out int limit))
                 throw new InvalidDataException("Use numeros inteiros de ate 32 bits.");
-            var setup = new SimulationSettings(count, seed, limit);
+            var setup = new SimulationSettings(count, seed, limit, simulationProfiles.First, simulationProfiles.Second);
             var runner = build(setup, active, SimulationSpecies(simulationFirst), SimulationSpecies(simulationSecond), activeAccuracy);
             var cancellation = new CancellationTokenSource();
             simulationResult = null;

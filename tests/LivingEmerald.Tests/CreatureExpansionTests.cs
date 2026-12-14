@@ -172,7 +172,7 @@ public sealed class CreatureExpansionTests
         public Battle Apply()
         {
             Assert.Equal(Route.Apply, Click(350,150));
-            return Assert.IsType<Battle>(Panel.Apply((moves, species, _) => { LastCatalog = species; return Create(moves, species!); }));
+            return Assert.IsType<Battle>(Panel.Apply((moves, species, _, _) => { LastCatalog = species; return Create(moves, species!); }));
         }
     }
 }
